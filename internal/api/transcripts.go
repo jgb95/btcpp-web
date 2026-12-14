@@ -163,6 +163,25 @@ func (s *server) searchTranscripts(w http.ResponseWriter, r *http.Request) {
 	}
 	ctx, cancel := context.WithTimeout(r.Context(), 5*time.Second)
 	defer cancel()
+	if kind == "suggest" {
+		if s.suggest == nil {
+			s.writeError(w, r, 503, "unavailable", "Suggestions unavailable.")
+			return
+		}
+		terms := []string{}
+		if len([]rune(q)) >= 2 {
+			terms, err = s.suggest(ctx, q, conference, language)
+			if err != nil {
+				s.internalError(w, r, "suggest transcript terms", err)
+				return
+			}
+			if terms == nil {
+				terms = []string{}
+			}
+		}
+		s.writePublic(w, r, 200, map[string][]string{"suggestions": terms})
+		return
+	}
 	if kind != "search" {
 		if s.discover == nil {
 			s.writeError(w, r, 503, "unavailable", "Transcript discovery is temporarily unavailable.")

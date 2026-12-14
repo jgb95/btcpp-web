@@ -11,6 +11,103 @@
     }
   ],
   "paths": {
+    "/transcripts/suggest": {
+      "get": {
+        "operationId": "suggestTranscriptTerms",
+        "summary": "Suggest talk titles and topics",
+        "description": "Up to six literal suggestions. A single character returns an empty list.",
+        "security": [],
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "description": "Partial title, topic or keyword."
+          },
+          {
+            "name": "conference",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "description": "Exact conference tag, e.g. berlin24."
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "en",
+              "maxLength": 32
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matching terms",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "suggestions"
+                      ],
+                      "properties": {
+                        "suggestions": {
+                          "type": "array",
+                          "maxItems": 6,
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid query, language, page size, or mismatched/stale cursor"
+          },
+          "429": {
+            "description": "Public API rate limit exceeded"
+          },
+          "500": {
+            "description": "Database or internal error"
+          },
+          "503": {
+            "description": "Transcript service unavailable"
+          }
+        }
+      },
+      "options": {
+        "operationId": "suggestTranscriptTermsPreflight",
+        "summary": "Public read CORS preflight",
+        "security": [],
+        "responses": {
+          "204": {
+            "description": "Read-only CORS headers; no credentials permitted"
+          }
+        }
+      }
+    },
     "/transcripts/talks": {
       "get": {
         "operationId": "discoverTalks",

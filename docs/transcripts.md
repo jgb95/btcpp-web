@@ -257,3 +257,10 @@ the BIP324 negative control. Compare top-five results for the same queries
 before and after import. Only expand to `--all` after review and verifying
 the eligible public English dataset. Generated results, request files and
 keys must stay outside version control. Search never calls a model.
+
+## Autocomplete
+
+`GET /api/v1/transcripts/suggest?q=BIP3&conference=atx22` returns up to six
+strings in `data.suggestions` from public titles, numbered terms and current
+analysis topics and keywords. Send two or more characters. The language
+defaults to English. No transcript body scan or external inference is needed.

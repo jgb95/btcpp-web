@@ -33,6 +33,7 @@ import (
 const publicCacheControl = "public, max-age=60, stale-while-revalidate=300"
 
 type server struct {
+	suggest                     func(context.Context, string, string, string) ([]string, error)
 	discover                    func(context.Context, string, string, string, int, int, bool) ([]getters.PublicSection, error)
 	searchTranscriptPassages    func(context.Context, string, string, string, int, int) ([]getters.PublicTranscriptPassage, error)
 	readTranscriptPage          func(context.Context, string, string, int, int) (*getters.PublicTranscriptInfo, []getters.PublicTranscriptPassage, error)
@@ -89,6 +90,9 @@ type principalContextKey struct{}
 // Register installs API v1 before the website's broad conference routes.
 func Register(root *mux.Router, app *config.AppContext) {
 	s := &server{
+		suggest: func(ctx context.Context, q, c, l string) ([]string, error) {
+			return getters.SuggestTranscriptTerms(ctx, app, q, c, l)
+		},
 		discover: func(ctx context.Context, q, conference, language string, limit, offset int, talks bool) ([]getters.PublicSection, error) {
 			return getters.DiscoverTranscripts(ctx, app, q, conference, language, limit, offset, talks)
 		},
@@ -237,7 +241,7 @@ func (s *server) register(r *mux.Router) {
 	r.HandleFunc("/badge-grants/{grantID}/accepted", s.badgeGrantAccepted).Methods(http.MethodPost)
 	r.HandleFunc("/badge-grants/{grantID}/revoked", s.badgeGrantRevoked).Methods(http.MethodPost)
 	r.HandleFunc("/recordings", s.recordings).Methods(http.MethodGet)
-	for _, kind := range []string{"talks", "sections"} {
+	for _, kind := range []string{"talks", "sections", "suggest"} {
 		path := "/transcripts/" + kind
 		r.HandleFunc(path, transcriptCORS(s.searchTranscripts)).Methods(http.MethodGet, http.MethodOptions)
 		r.HandleFunc(path, s.transcriptMethodNotAllowed)
@@ -492,7 +496,7 @@ func (s *server) middleware(next http.Handler) http.Handler {
 		// errors. Scope this to the two read routes, never the account APIs.
 		if (r.Method == http.MethodGet || r.Method == http.MethodOptions) && mux.CurrentRoute(r) != nil {
 			path, _ := mux.CurrentRoute(r).GetPathTemplate()
-			if path == "/api/v1/transcripts/talks" || path == "/api/v1/transcripts/sections" || path == "/api/v1/transcripts/search" || path == "/api/v1/transcripts/{transcriptID}" {
+			if path == "/api/v1/transcripts/suggest" || path == "/api/v1/transcripts/talks" || path == "/api/v1/transcripts/sections" || path == "/api/v1/transcripts/search" || path == "/api/v1/transcripts/{transcriptID}" {
 				transcriptCORSHeaders(w)
 			}
 		}
@@ -612,6 +616,7 @@ func (s *server) bootstrap(w http.ResponseWriter, r *http.Request) {
 			"conferences":               "/api/v1/conferences",
 			"people":                    "/api/v1/people",
 			"recordings":                "/api/v1/recordings",
+			"transcript_suggest":        "/api/v1/transcripts/suggest",
 			"transcript_talks":          "/api/v1/transcripts/talks",
 			"transcript_sections":       "/api/v1/transcripts/sections",
 			"transcript_search":         "/api/v1/transcripts/search",

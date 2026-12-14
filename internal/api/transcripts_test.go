@@ -230,3 +230,18 @@ func TestTranscriptDiscovery(t *testing.T) {
 		}
 	}
 }
+
+func TestTranscriptSuggestions(t *testing.T) {
+	router := transcriptTestRouter(&server{suggest: func(_ context.Context, q, c, l string) ([]string, error) {
+		if q != "BIP3" || c != "atx22" || l != "en" {
+			t.Fatal("filters")
+		}
+		return []string{"BIP32"}, nil
+	}})
+	for q, want := range map[string]string{"BIP+3": `["BIP32"]`, "B": `[]`} {
+		w := transcriptRequest(router, "/api/v1/transcripts/suggest?conference=atx22&q="+q)
+		if w.Code != 200 || !strings.Contains(w.Body.String(), want) || w.Header().Get("Access-Control-Allow-Origin") != "*" {
+			t.Fatal(w.Body.String())
+		}
+	}
+}

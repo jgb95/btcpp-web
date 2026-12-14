@@ -149,3 +149,31 @@ func DiscoverTranscripts(ctx context.Context, app *config.AppContext, q, confere
 	}
 	return out, rows.Err()
 }
+
+// SuggestTranscriptTerms only scans public titles and current topic metadata.
+// A literal substring avoids special query syntax while the visitor is typing.
+func SuggestTranscriptTerms(ctx context.Context, app *config.AppContext, q, conference, language string) ([]string, error) {
+	rows, err := app.DB.Query(ctx, `
+ WITH candidates AS (
+ SELECT d.title,a.analysis
+ FROM public_transcript_inputs d JOIN recording_transcripts t ON t.id=d.id AND t.language=d.language
+ LEFT JOIN recordings r ON r.id=t.recording_id
+ LEFT JOIN conf_talks ct ON ct.id=r.conf_talk_id
+ LEFT JOIN conferences c ON c.id=ct.conference_id
+ LEFT JOIN recording_transcript_analysis a ON a.transcript_id=d.id AND a.language=d.language
+  AND a.revision=d.revision AND a.input_title=d.title AND a.input_description=d.description
+ WHERE d.language=$3 AND ($2='' OR coalesce(c.tag,t.event_tag)=$2)
+ ), terms AS (
+ SELECT title term FROM candidates
+ UNION ALL SELECT jsonb_array_elements_text(analysis->'topics') FROM candidates
+ UNION ALL SELECT jsonb_array_elements_text(analysis->'keywords') FROM candidates
+ UNION ALL SELECT (regexp_matches(title,'\m(?:BIP|BOLT)[0-9]{1,4}\M','gi'))[1] FROM candidates
+ )
+ SELECT min(term) FROM terms WHERE strpos(lower(term),lower($1))>0 AND length(term)<=200
+ GROUP BY lower(term) ORDER BY starts_with(lower(term),lower($1)) DESC,count(*) DESC,length(lower(term)),lower(term) LIMIT 6`, q, conference, language)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	return pgx.CollectRows(rows, pgx.RowTo[string])
+}
