@@ -3,7 +3,7 @@
   "info": {
     "title": "Bitcoin++ API",
     "version": "1.0.0",
-    "description": "Bitcoin++ public data and scoped account, talk, schedule, and recording API. OAuth access tokens and personal access tokens use the same scope and live-role checks."
+    "description": "Bitcoin++ public data and scoped account, talk, schedule, and recording API. OAuth access tokens and personal access tokens use the same scope and live-role checks. Public timed transcript search and paginated retrieval support independent search and retrieval clients."
   },
   "servers": [
     {
@@ -11,6 +11,382 @@
     }
   ],
   "paths": {
+    "/transcripts/talks": {
+      "get": {
+        "operationId": "discoverTalks",
+        "summary": "Rank recordings with a best section",
+        "description": "One best section per recording. An intro means a metadata-only result.",
+        "security": [],
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "description": "English PostgreSQL web search syntax; BIP 32 and BOLT-12 normalize to BIP32 and BOLT12."
+          },
+          {
+            "name": "conference",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "description": "Exact conference tag, e.g. berlin24."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 50,
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Opaque continuation from meta.next_cursor; keep query and filters unchanged."
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "en",
+              "maxLength": 32
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ranked matches",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DiscoveryResponse"
+                },
+                "examples": {
+                  "default": {
+                    "$ref": "#/components/examples/discovery"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid query, language, page size, or mismatched/stale cursor"
+          },
+          "429": {
+            "description": "Public API rate limit exceeded"
+          },
+          "500": {
+            "description": "Database or internal error"
+          },
+          "503": {
+            "description": "Transcript service unavailable"
+          }
+        }
+      },
+      "options": {
+        "operationId": "discoverTalksPreflight",
+        "summary": "Public read CORS preflight",
+        "security": [],
+        "responses": {
+          "204": {
+            "description": "Read-only CORS headers; no credentials permitted"
+          }
+        }
+      }
+    },
+    "/transcripts/sections": {
+      "get": {
+        "operationId": "discoverSections",
+        "summary": "Find timestamped chapters and spoken passages",
+        "description": "Multiple matches per recording. Excludes metadata-only introductions. Times use the published video clock. Verify cuts before editing.",
+        "security": [],
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "description": "English PostgreSQL web search syntax; BIP 32 and BOLT-12 normalize to BIP32 and BOLT12."
+          },
+          {
+            "name": "conference",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "description": "Exact conference tag, e.g. berlin24."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 50,
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Opaque continuation from meta.next_cursor; keep query and filters unchanged."
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "en",
+              "maxLength": 32
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ranked matches",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DiscoveryResponse"
+                },
+                "examples": {
+                  "default": {
+                    "$ref": "#/components/examples/discovery"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid query, language, page size, or mismatched/stale cursor"
+          },
+          "429": {
+            "description": "Public API rate limit exceeded"
+          },
+          "500": {
+            "description": "Database or internal error"
+          },
+          "503": {
+            "description": "Transcript service unavailable"
+          }
+        }
+      },
+      "options": {
+        "operationId": "discoverSectionsPreflight",
+        "summary": "Public read CORS preflight",
+        "security": [],
+        "responses": {
+          "204": {
+            "description": "Read-only CORS headers; no credentials permitted"
+          }
+        }
+      }
+    },
+    "/transcripts/search": {
+      "get": {
+        "operationId": "searchTranscripts",
+        "summary": "Search timed transcript passages",
+        "description": "Anonymous read-only access. CORS permits browser GETs without credentials. Original recognition and local provenance are excluded. Pagination is capped at offset 100000. Search ordering is deterministic within an unchanged index; restart if the corpus changes. Transcript continuation cursors reject changed revisions.",
+        "security": [],
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "description": "English PostgreSQL web search syntax; BIP 32 and BOLT-12 normalize to BIP32 and BOLT12."
+          },
+          {
+            "name": "conference",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "description": "Exact conference tag, e.g. berlin24."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 50,
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Opaque continuation from meta.next_cursor; keep query and filters unchanged."
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "en",
+              "maxLength": 32
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matching public timed passages",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TranscriptSearchResponse"
+                },
+                "examples": {
+                  "default": {
+                    "$ref": "#/components/examples/searchTranscripts"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid query, language, page size, or mismatched/stale cursor"
+          },
+          "429": {
+            "description": "Public API rate limit exceeded"
+          },
+          "500": {
+            "description": "Database or internal error"
+          },
+          "503": {
+            "description": "Transcript service unavailable"
+          }
+        }
+      },
+      "options": {
+        "operationId": "searchTranscriptsPreflight",
+        "summary": "Public read CORS preflight",
+        "security": [],
+        "responses": {
+          "204": {
+            "description": "Read-only CORS headers; no credentials permitted"
+          }
+        }
+      }
+    },
+    "/transcripts/{transcript_id}": {
+      "get": {
+        "operationId": "getTranscript",
+        "summary": "Retrieve a public transcript in pages",
+        "description": "Anonymous read-only access. CORS permits browser GETs without credentials. Original recognition and local provenance are excluded. Pagination is capped at offset 100000. Search ordering is deterministic within an unchanged index; restart if the corpus changes. Transcript continuation cursors reject changed revisions.",
+        "security": [],
+        "parameters": [
+          {
+            "name": "transcript_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Recording UUID, or youtube:<video ID> for verified standalone channel videos."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 50,
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Opaque continuation from meta.next_cursor; keep query and filters unchanged."
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "en",
+              "maxLength": 32
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public transcript metadata and a page of passages",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TranscriptResponse"
+                },
+                "examples": {
+                  "default": {
+                    "$ref": "#/components/examples/getTranscript"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid query, language, page size, or mismatched/stale cursor"
+          },
+          "429": {
+            "description": "Public API rate limit exceeded"
+          },
+          "500": {
+            "description": "Database or internal error"
+          },
+          "503": {
+            "description": "Transcript service unavailable"
+          },
+          "404": {
+            "description": "Transcript missing or not public, without distinguishing private records"
+          }
+        }
+      },
+      "options": {
+        "operationId": "getTranscriptPreflight",
+        "summary": "Public read CORS preflight",
+        "security": [],
+        "responses": {
+          "204": {
+            "description": "Read-only CORS headers; no credentials permitted"
+          }
+        }
+      }
+    },
     "/services/{service}/closure": {
   "get": {
     "operationId": "getServiceClosure",
@@ -728,6 +1104,127 @@
       }
     },
     "examples": {
+      "discovery": {
+        "summary": "Synthetic public transcript example",
+        "value": {
+          "data": {
+            "query": "BIP32",
+            "conference": "",
+            "language": "en",
+            "matches": [
+              {
+                "transcript": {
+                  "id": "00000000-0000-4000-8000-000000000001",
+                  "recording_id": "00000000-0000-4000-8000-000000000001",
+                  "talk_id": "00000000-0000-4000-8000-000000000002",
+                  "title": "Transcript API example",
+                  "conference_tag": "example",
+                  "event_name": "Example conference",
+                  "language": "en",
+                  "status": "machine_corrected",
+                  "source": "youtube_captions",
+                  "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "updated_at": "2026-12-14T12:00:00Z",
+                  "video_url": "https://youtu.be/NCVA8N8JL9U",
+                  "transcript_url": "/api/v1/transcripts/00000000-0000-4000-8000-000000000001?language=en"
+                },
+                "summary": "",
+                "section": {
+                  "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                  "kind": "passage",
+                  "first_ordinal": 0,
+                  "last_ordinal": 0,
+                  "start_ms": 12000,
+                  "end_ms": 19000,
+                  "timestamp_url": "https://www.youtube.com/watch?v=NCVA8N8JL9U&t=12",
+                  "title": "",
+                  "summary": "",
+                  "excerpt": "Example passage about BIP32."
+                }
+              }
+            ]
+          },
+          "meta": {
+            "request_id": "example-request",
+            "limit": 20
+          }
+        }
+      },
+      "searchTranscripts": {
+        "summary": "Synthetic public transcript example",
+        "value": {
+          "data": {
+            "query": "BIP32",
+            "conference": "",
+            "language": "en",
+            "matches": [
+              {
+                "transcript": {
+                  "id": "00000000-0000-4000-8000-000000000001",
+                  "recording_id": "00000000-0000-4000-8000-000000000001",
+                  "talk_id": "00000000-0000-4000-8000-000000000002",
+                  "title": "Transcript API example",
+                  "conference_tag": "example",
+                  "event_name": "Example conference",
+                  "language": "en",
+                  "status": "machine_corrected",
+                  "source": "youtube_captions",
+                  "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "updated_at": "2026-12-14T12:00:00Z",
+                  "video_url": "https://youtu.be/NCVA8N8JL9U",
+                  "transcript_url": "/api/v1/transcripts/00000000-0000-4000-8000-000000000001?language=en"
+                },
+                "segment": {
+                  "ordinal": 0,
+                  "start_ms": 12000,
+                  "end_ms": 19000,
+                  "text": "Example passage about BIP32.",
+                  "timestamp_url": "https://www.youtube.com/watch?v=NCVA8N8JL9U&t=12"
+                }
+              }
+            ]
+          },
+          "meta": {
+            "request_id": "example-request",
+            "limit": 20
+          }
+        }
+      },
+      "getTranscript": {
+        "summary": "Synthetic public transcript example",
+        "value": {
+          "data": {
+            "transcript": {
+              "id": "00000000-0000-4000-8000-000000000001",
+              "recording_id": "00000000-0000-4000-8000-000000000001",
+              "talk_id": "00000000-0000-4000-8000-000000000002",
+              "title": "Transcript API example",
+              "conference_tag": "example",
+              "event_name": "Example conference",
+              "language": "en",
+              "status": "machine_corrected",
+              "source": "youtube_captions",
+              "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "updated_at": "2026-12-14T12:00:00Z",
+              "video_url": "https://youtu.be/NCVA8N8JL9U",
+              "transcript_url": "/api/v1/transcripts/00000000-0000-4000-8000-000000000001?language=en"
+            },
+            "segments": [
+              {
+                "ordinal": 0,
+                "start_ms": 12000,
+                "end_ms": 19000,
+                "text": "Example passage about BIP32.",
+                "timestamp_url": "https://www.youtube.com/watch?v=NCVA8N8JL9U&t=12"
+              }
+            ]
+          },
+          "meta": {
+            "request_id": "example-request",
+            "limit": 50
+          }
+        }
+      },
       "listConferences": {
         "summary": "Published conferences",
         "value": {
@@ -923,6 +1420,325 @@
       }
     },
     "schemas": {
+      "Transcript": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "conference_tag",
+          "event_name",
+          "language",
+          "source",
+          "video_url",
+          "transcript_url",
+          "recording_id",
+          "talk_id",
+          "status",
+          "revision",
+          "updated_at"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "conference_tag": {
+            "type": "string"
+          },
+          "event_name": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "video_url": {
+            "type": "string"
+          },
+          "transcript_url": {
+            "type": "string"
+          },
+          "recording_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "talk_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "machine_corrected",
+              "reviewed"
+            ]
+          },
+          "revision": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "TranscriptSegment": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ordinal",
+          "start_ms",
+          "end_ms",
+          "text",
+          "timestamp_url"
+        ],
+        "properties": {
+          "ordinal": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "start_ms": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "end_ms": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "text": {
+            "type": "string"
+          },
+          "timestamp_url": {
+            "type": "string"
+          }
+        }
+      },
+      "TranscriptMatch": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "transcript",
+          "segment"
+        ],
+        "properties": {
+          "transcript": {
+            "$ref": "#/components/schemas/Transcript"
+          },
+          "segment": {
+            "$ref": "#/components/schemas/TranscriptSegment"
+          }
+        }
+      },
+      "DiscoverySection": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "first_ordinal",
+          "last_ordinal",
+          "start_ms",
+          "end_ms",
+          "timestamp_url",
+          "title",
+          "summary",
+          "excerpt"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "intro",
+              "chapter",
+              "passage"
+            ]
+          },
+          "first_ordinal": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "last_ordinal": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "start_ms": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "end_ms": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "timestamp_url": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "excerpt": {
+            "type": "string"
+          }
+        }
+      },
+      "DiscoveryMatch": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "transcript",
+          "section",
+          "summary"
+        ],
+        "properties": {
+          "transcript": {
+            "$ref": "#/components/schemas/Transcript"
+          },
+          "section": {
+            "$ref": "#/components/schemas/DiscoverySection"
+          },
+          "summary": {
+            "type": "string"
+          }
+        }
+      },
+      "Discovery": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "query",
+          "conference",
+          "language",
+          "matches"
+        ],
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "conference": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "matches": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DiscoveryMatch"
+            }
+          }
+        }
+      },
+      "DiscoveryResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "data",
+          "meta"
+        ],
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Discovery"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        }
+      },
+      "TranscriptSearch": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "query",
+          "conference",
+          "language",
+          "matches"
+        ],
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "conference": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "matches": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TranscriptMatch"
+            }
+          }
+        }
+      },
+      "TranscriptPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "transcript",
+          "segments"
+        ],
+        "properties": {
+          "transcript": {
+            "$ref": "#/components/schemas/Transcript"
+          },
+          "segments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TranscriptSegment"
+            }
+          }
+        }
+      },
+      "TranscriptSearchResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "data",
+          "meta"
+        ],
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/TranscriptSearch"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        }
+      },
+      "TranscriptResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "data",
+          "meta"
+        ],
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/TranscriptPage"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        }
+      },
       "NewsletterPreference": {
         "type": "object",
         "additionalProperties": false,

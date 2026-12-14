@@ -1,0 +1,62 @@
+-- Only spoken hits count towards concentration. Metadata is repeated on every
+-- segment in the passage index, so filter it out before computing windows.
+WITH docs AS MATERIALIZED (
+ SELECT d.id,a.analysis,
+    to_tsvector('english',translate(d.title,'/-','  ')) @@ q AS title_hit,
+    to_tsvector('english',d.description) @@ q AS description_hit,
+    coalesce(to_tsvector('english',a.analysis->>'topics') @@ q,false) AS topic_hit,
+    coalesce(to_tsvector('english',concat(a.analysis->>'summary',' ',a.analysis->>'keywords')) @@ q,false) AS detail_hit
+ FROM public_transcript_inputs d
+ JOIN recording_transcripts t ON t.id=d.id AND t.language=d.language
+ LEFT JOIN recordings r ON r.id=t.recording_id
+ LEFT JOIN conf_talks ct ON ct.id=r.conf_talk_id
+ LEFT JOIN conferences c ON c.id=ct.conference_id
+ LEFT JOIN recording_transcript_analysis a ON a.transcript_id=d.id AND a.language=d.language
+   AND a.revision=d.revision AND a.input_title=d.title AND a.input_description=d.description
+ CROSS JOIN websearch_to_tsquery('english',$1) q
+ WHERE d.language=$3 AND ($2='' OR coalesce(c.tag,t.event_tag)=$2)
+), spoken AS MATERIALIZED (
+ SELECT s.transcript_id id,s.ordinal,s.start_ms,
+   lag(s.start_ms) OVER (PARTITION BY s.transcript_id ORDER BY s.ordinal) AS previous
+ FROM recording_transcript_segments s
+ WHERE s.language=$3 AND s.search_document @@ websearch_to_tsquery('english',$1)
+ AND ts_filter(s.search_document,'{B}') @@ websearch_to_tsquery('english',$1)
+), windows AS (
+ SELECT id,ordinal,
+   sum((previous IS NULL OR start_ms-previous>60000)::int) OVER (PARTITION BY id ORDER BY ordinal) AS cluster,
+   count(*) OVER focus AS hits,max(ordinal) OVER focus AS last
+ FROM spoken JOIN docs USING(id)
+ WINDOW focus AS (PARTITION BY id ORDER BY start_ms RANGE BETWEEN CURRENT ROW AND 120000 FOLLOWING)
+), chapters AS (
+ SELECT d.id,x.first_ordinal AS first,x.last_ordinal AS last,x.title,x.summary,
+   1 AS hits,'chapter' AS kind
+ FROM docs d CROSS JOIN LATERAL jsonb_to_recordset(d.analysis->'sections')
+ AS x(first_ordinal int,last_ordinal int,title text,summary text,topics jsonb)
+ WHERE to_tsvector('english',concat_ws(' ',x.title,x.summary,x.topics::text)) @@ websearch_to_tsquery('english',$1)
+), peaks AS (
+ SELECT DISTINCT ON(id,cluster) id,ordinal AS first,last,'' AS title,'' AS summary,hits,'passage' AS kind
+ FROM windows ORDER BY id,cluster,hits DESC,ordinal
+), candidates AS (
+ SELECT * FROM chapters
+ UNION ALL
+ SELECT * FROM peaks p WHERE NOT EXISTS
+ (SELECT FROM chapters ch WHERE ch.id=p.id AND ch.first<=p.last AND ch.last>=p.first)
+ UNION ALL
+ SELECT id,0,0,'','',0,'intro' FROM docs
+ WHERE $6 AND (title_hit OR description_hit OR topic_hit OR detail_hit)
+), scored AS (
+ SELECT k.*,d.analysis->>'summary' AS overview,
+   (CASE WHEN $6 THEN 12*title_hit::int+10*topic_hit::int+4*description_hit::int+2*detail_hit::int ELSE 0 END
+    + CASE kind WHEN 'chapter' THEN 9 WHEN 'passage' THEN least(hits,6)+1 ELSE 0 END) AS score
+ FROM candidates k JOIN docs d USING(id)
+), ranked AS (
+ SELECT *,row_number() OVER(PARTITION BY id ORDER BY score DESC,first,kind) AS num FROM scored
+), page AS MATERIALIZED (
+ SELECT * FROM ranked WHERE NOT $6 OR num=1 ORDER BY score DESC,id,first,kind LIMIT $4 OFFSET $5
+)
+SELECT /* public columns */,k.first,k.last,b.start_ms,e.end_ms,k.kind,k.title,k.summary,coalesce(k.overview,''),left(b.text,320)
+FROM page k JOIN recording_transcripts t ON t.id=k.id AND t.language=$3
+JOIN recording_transcript_segments b ON b.transcript_id=k.id AND b.language=$3 AND b.ordinal=k.first
+JOIN recording_transcript_segments e ON e.transcript_id=k.id AND e.language=$3 AND e.ordinal=k.last
+/* tables */
+ORDER BY k.score DESC,k.id,k.first,k.kind

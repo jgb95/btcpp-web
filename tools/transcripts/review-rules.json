@@ -1,0 +1,7 @@
+[
+  {"pattern":"\\bbibs\\b", "suggestion":"BIPs", "source":"https://github.com/bitcoin/bips", "reason":"Possible acronym misrecognition; confirm against audio."},
+  {"pattern":"\\bup[ -]?cat\\b", "suggestion":"OP_CAT", "source":"https://bitcoinops.org/en/topics/op_cat/", "reason":"Possible opcode misrecognition; confirm against audio."},
+  {"pattern":"\\b(?:shot|shaw|shah)[ -]?(?:256|512)\\b", "suggestion":"SHA-256 or SHA-512", "source":"https://github.com/bitcoin/bitcoin", "reason":"Possible hash-function misrecognition; confirm the algorithm and number."},
+  {"pattern":"\\bcash[ -]+you\\b", "suggestion":"Cashu", "source":"https://cashu.space/", "reason":"Possible protocol-name misrecognition; confirm against audio."},
+  {"pattern":"\\b(?:fetty|fettty|feddy)[ -]?mint\\b", "suggestion":"Fedimint", "source":"https://fedimint.org/", "reason":"Possible project-name misrecognition; confirm against audio."}
+]

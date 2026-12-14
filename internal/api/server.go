@@ -33,6 +33,9 @@ import (
 const publicCacheControl = "public, max-age=60, stale-while-revalidate=300"
 
 type server struct {
+	discover                    func(context.Context, string, string, string, int, int, bool) ([]getters.PublicSection, error)
+	searchTranscriptPassages    func(context.Context, string, string, string, int, int) ([]getters.PublicTranscriptPassage, error)
+	readTranscriptPage          func(context.Context, string, string, int, int) (*getters.PublicTranscriptInfo, []getters.PublicTranscriptPassage, error)
 	loadServiceClosure          func(context.Context, string) (*getters.ServiceClosurePlan, error)
 	listVerifiedPGPKeys         func(string) ([]*types.PersonPGPKey, error)
 	app                         *config.AppContext
@@ -86,6 +89,15 @@ type principalContextKey struct{}
 // Register installs API v1 before the website's broad conference routes.
 func Register(root *mux.Router, app *config.AppContext) {
 	s := &server{
+		discover: func(ctx context.Context, q, conference, language string, limit, offset int, talks bool) ([]getters.PublicSection, error) {
+			return getters.DiscoverTranscripts(ctx, app, q, conference, language, limit, offset, talks)
+		},
+		searchTranscriptPassages: func(ctx context.Context, q, conference, language string, limit, offset int) ([]getters.PublicTranscriptPassage, error) {
+			return getters.SearchPublicTranscriptPassages(ctx, app, q, conference, language, limit, offset)
+		},
+		readTranscriptPage: func(ctx context.Context, id, language string, limit, offset int) (*getters.PublicTranscriptInfo, []getters.PublicTranscriptPassage, error) {
+			return getters.ReadPublicTranscriptPage(ctx, app, id, language, limit, offset)
+		},
 		loadServiceClosure: func(ctx context.Context, service string) (*getters.ServiceClosurePlan, error) {
 			return getters.GetServiceClosurePlan(ctx, app, service)
 		},
@@ -225,6 +237,15 @@ func (s *server) register(r *mux.Router) {
 	r.HandleFunc("/badge-grants/{grantID}/accepted", s.badgeGrantAccepted).Methods(http.MethodPost)
 	r.HandleFunc("/badge-grants/{grantID}/revoked", s.badgeGrantRevoked).Methods(http.MethodPost)
 	r.HandleFunc("/recordings", s.recordings).Methods(http.MethodGet)
+	for _, kind := range []string{"talks", "sections"} {
+		path := "/transcripts/" + kind
+		r.HandleFunc(path, transcriptCORS(s.searchTranscripts)).Methods(http.MethodGet, http.MethodOptions)
+		r.HandleFunc(path, s.transcriptMethodNotAllowed)
+	}
+	r.HandleFunc("/transcripts/search", transcriptCORS(s.searchTranscripts)).Methods(http.MethodGet, http.MethodOptions)
+	r.HandleFunc("/transcripts/search", s.transcriptMethodNotAllowed)
+	r.HandleFunc("/transcripts/{transcriptID}", transcriptCORS(s.transcript)).Methods(http.MethodGet, http.MethodOptions)
+	r.HandleFunc("/transcripts/{transcriptID}", s.transcriptMethodNotAllowed)
 	r.HandleFunc("/recordings/{recordingID}", s.recording).Methods(http.MethodGet)
 	r.HandleFunc("/conferences/{tag}/broadcast", s.putConferenceBroadcast).Methods(http.MethodPut)
 	r.HandleFunc("/recordings/{recordingID}/broadcast", s.putRecordingBroadcast).Methods(http.MethodPut)
@@ -467,6 +488,14 @@ func profileBadgeContains(tags nostr.Tags, grant *types.OrganizationBadgeGrant) 
 
 func (s *server) middleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		// Public transcript clients also need readable rate-limit and negotiation
+		// errors. Scope this to the two read routes, never the account APIs.
+		if (r.Method == http.MethodGet || r.Method == http.MethodOptions) && mux.CurrentRoute(r) != nil {
+			path, _ := mux.CurrentRoute(r).GetPathTemplate()
+			if path == "/api/v1/transcripts/talks" || path == "/api/v1/transcripts/sections" || path == "/api/v1/transcripts/search" || path == "/api/v1/transcripts/{transcriptID}" {
+				transcriptCORSHeaders(w)
+			}
+		}
 		id := requestid.From(r.Context())
 		if id == "" {
 			id = requestid.New()
@@ -583,6 +612,9 @@ func (s *server) bootstrap(w http.ResponseWriter, r *http.Request) {
 			"conferences":               "/api/v1/conferences",
 			"people":                    "/api/v1/people",
 			"recordings":                "/api/v1/recordings",
+			"transcript_talks":          "/api/v1/transcripts/talks",
+			"transcript_sections":       "/api/v1/transcripts/sections",
+			"transcript_search":         "/api/v1/transcripts/search",
 			"recording_broadcast_plans": "/api/v1/recording-broadcast-plans",
 			"shop_inventory_variants":   "/api/v1/shop/inventory/variants",
 			"shop_inventory_sales":      "/api/v1/shop/inventory/sales",

@@ -1,0 +1,151 @@
+package getters
+
+import (
+	"context"
+	_ "embed"
+	"fmt"
+	"strings"
+	"time"
+
+	"btcpp-web/internal/config"
+	"btcpp-web/internal/transcripts"
+	"github.com/jackc/pgx/v5"
+)
+
+// PublicTranscriptInfo contains only public metadata, never local source paths,
+// original recognition text, correction logs, or provider credentials.
+type PublicTranscriptInfo struct {
+	ID, RecordingID, TalkID, Title, ConferenceTag, EventName string
+	Language, Status, VideoURL, Source, Revision             string
+	UpdatedAt                                                time.Time
+}
+
+type PublicTranscriptPassage struct {
+	Transcript              PublicTranscriptInfo
+	Ordinal, StartMS, EndMS int
+	Text                    string
+}
+
+const transcriptPublicColumns = `t.id,coalesce(r.id::text,''),coalesce(ct.id::text,''),
+ coalesce(nullif(r.talk_name,''),p.title,t.title),coalesce(c.tag,t.event_tag),
+ coalesce(c.description,event_conf.description,nullif(t.event_name,''),'bitcoin++ recordings'),
+ t.language,t.status,t.video_url,t.source,t.content_sha256,t.updated_at`
+
+func scanTranscriptInfo(row pgx.Row, t *PublicTranscriptInfo, rest ...any) error {
+	args := []any{&t.ID, &t.RecordingID, &t.TalkID, &t.Title, &t.ConferenceTag, &t.EventName,
+		&t.Language, &t.Status, &t.VideoURL, &t.Source, &t.Revision, &t.UpdatedAt}
+	return row.Scan(append(args, rest...)...)
+}
+
+func validTranscriptPage(limit, offset int) bool {
+	return limit >= 1 && limit <= 100 && offset >= 0 && offset <= 100000
+}
+
+// SearchPublicTranscriptPassages returns limit+1 rows so callers can paginate
+// without loading the corpus. Multiple matching passages from one talk are useful
+// to both ordinary search clients and retrieval systems.
+func SearchPublicTranscriptPassages(ctx context.Context, app *config.AppContext, query, conference, language string, limit, offset int) ([]PublicTranscriptPassage, error) {
+	query = transcripts.NormalizeQuery(query)
+	if query == "" || len([]rune(query)) > 200 || len(conference) > 100 || !validTranscriptPage(limit, offset) {
+		return nil, fmt.Errorf("invalid transcript search")
+	}
+	rows, err := app.DB.Query(ctx, `SELECT `+transcriptPublicColumns+`,s.ordinal,s.start_ms,s.end_ms,s.text
+ FROM recording_transcript_segments s `+publicTranscriptJoins+`
+ AND s.language=$3 AND ($2='' OR coalesce(c.tag,t.event_tag)=$2)
+ AND s.search_document @@ websearch_to_tsquery('english',$1)
+ ORDER BY ts_rank_cd(ts_filter(s.search_document,'{B}'),websearch_to_tsquery('english',$1)) DESC,
+ ts_rank_cd(s.search_document,websearch_to_tsquery('english',$1)) DESC,t.id,s.ordinal
+ LIMIT $4 OFFSET $5`, query, strings.TrimSpace(conference), language, limit+1, offset)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := make([]PublicTranscriptPassage, 0)
+	for rows.Next() {
+		var p PublicTranscriptPassage
+		if err := scanTranscriptInfo(rows, &p.Transcript, &p.Ordinal, &p.StartMS, &p.EndMS, &p.Text); err != nil {
+			return nil, err
+		}
+		out = append(out, p)
+	}
+	return out, rows.Err()
+}
+
+// ReadPublicTranscriptPage uses one SQL statement so metadata, revision, and
+// passages come from the same database snapshot, even during a reimport.
+// A missing or nonpublic transcript returns nil with no distinguishing detail.
+func ReadPublicTranscriptPage(ctx context.Context, app *config.AppContext, id, language string, limit, offset int) (*PublicTranscriptInfo, []PublicTranscriptPassage, error) {
+	if !validTranscriptPage(limit, offset) {
+		return nil, nil, fmt.Errorf("invalid transcript page")
+	}
+	rows, err := app.DB.Query(ctx, `SELECT `+transcriptPublicColumns+`,s.ordinal,s.start_ms,s.end_ms,s.text
+ FROM recording_transcripts t `+publicTranscriptTables+`
+ LEFT JOIN LATERAL (SELECT ordinal,start_ms,end_ms,text FROM recording_transcript_segments
+ WHERE transcript_id=t.id AND language=t.language ORDER BY ordinal LIMIT $3 OFFSET $4) s ON true
+ `+publicTranscriptWhere+` AND t.id=$1 AND t.language=$2 ORDER BY s.ordinal`, id, language, limit+1, offset)
+	if err != nil {
+		return nil, nil, err
+	}
+	defer rows.Close()
+	var info *PublicTranscriptInfo
+	out := make([]PublicTranscriptPassage, 0)
+	for rows.Next() {
+		var t PublicTranscriptInfo
+		var ordinal, start, end *int
+		var body *string
+		if err := scanTranscriptInfo(rows, &t, &ordinal, &start, &end, &body); err != nil {
+			return nil, nil, err
+		}
+		info = &t
+		if ordinal != nil {
+			out = append(out, PublicTranscriptPassage{Transcript: t, Ordinal: *ordinal, StartMS: *start, EndMS: *end, Text: *body})
+		}
+	}
+	return info, out, rows.Err()
+}
+
+//go:embed discovery.sql
+var discoverySQL string
+
+type PublicSection struct {
+	Transcript                              PublicTranscriptInfo
+	First, Last, StartMS, EndMS             int
+	Kind, Title, Summary, Overview, Excerpt string
+}
+
+// Expand only unambiguous whole-query aliases. Never expand related concepts
+// or rewrite quoted/negated web searches.
+func discoveryQuery(q string) string {
+	q = transcripts.NormalizeQuery(q)
+	for _, group := range [][]string{{"BIP32", "HD wallets", "hierarchical deterministic wallets"}, {"PSBT", "partially signed bitcoin transaction"}, {"RBF", "replace by fee"}, {"HTLC", "hash time locked contract"}} {
+		for _, name := range group {
+			if strings.EqualFold(name, q) {
+				return `"` + strings.Join(group, `" OR "`) + `"`
+			}
+		}
+	}
+	return q
+}
+
+func DiscoverTranscripts(ctx context.Context, app *config.AppContext, q, conference, language string, limit, offset int, talks bool) ([]PublicSection, error) {
+	if !validTranscriptPage(limit, offset) || len([]rune(q)) > 200 || strings.TrimSpace(q) == "" {
+		return nil, fmt.Errorf("invalid discovery query")
+	}
+	sql := strings.NewReplacer("/* public columns */", transcriptPublicColumns, "/* tables */", publicTranscriptTables).Replace(discoverySQL)
+	// Common terms and rare identifiers need very different index plans.
+	// Replan per search instead of reusing a generic prepared plan.
+	rows, err := app.DB.Query(ctx, sql, pgx.QueryExecModeExec, discoveryQuery(q), conference, language, limit+1, offset, talks)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := []PublicSection{}
+	for rows.Next() {
+		var x PublicSection
+		if err := scanTranscriptInfo(rows, &x.Transcript, &x.First, &x.Last, &x.StartMS, &x.EndMS, &x.Kind, &x.Title, &x.Summary, &x.Overview, &x.Excerpt); err != nil {
+			return nil, err
+		}
+		out = append(out, x)
+	}
+	return out, rows.Err()
+}

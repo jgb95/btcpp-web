@@ -1,0 +1,202 @@
+package getters
+
+import (
+	"context"
+	"encoding/json"
+	"strings"
+	"testing"
+
+	"btcpp-web/internal/transcripts"
+)
+
+func TestDatabaseSmokeTranscriptImportAndVisibility(t *testing.T) {
+	app := databaseSmokeContext(t)
+	ctx := context.Background()
+	confID, tag := insertSmokeConference(t, app)
+	if _, err := app.DB.Exec(ctx, `UPDATE conferences SET publication_status='published' WHERE id=$1::uuid`, confID); err != nil {
+		t.Fatal(err)
+	}
+	var talkID, recordingID string
+	if err := app.DB.QueryRow(ctx, `INSERT INTO conf_talks(conference_id) VALUES($1::uuid) RETURNING id::text`, confID).Scan(&talkID); err != nil {
+		t.Fatal(err)
+	}
+	video := "https://youtu.be/NCVA8N8JL9U"
+	if err := app.DB.QueryRow(ctx, `INSERT INTO recordings(conf_talk_id,talk_name,youtube_url) VALUES($1::uuid,'Transcript fixture',$2) RETURNING id::text`, talkID, video).Scan(&recordingID); err != nil {
+		t.Fatal(err)
+	}
+	doc := transcripts.Document{RecordingID: recordingID, Language: "en", VideoURL: video, Source: "youtube_captions", SourceSHA256: strings.Repeat("a", 64), GlossarySHA256: strings.Repeat("b", 64), Status: "machine_corrected", Clock: "published_video", Corrections: json.RawMessage(`[]`), Segments: []transcripts.Segment{{StartMS: 12000, EndMS: 19000, Text: "TranscriptFixtureToken BIP32 channels <script>alert(1)</script>", OriginalText: "transcriptfixturetoken BIP 32"}}}
+	for i := 0; i < 2; i++ {
+		if err := ImportTranscript(ctx, app, doc, false); err != nil {
+			t.Fatal(err)
+		}
+	}
+	doc.Title = "UniqueTranscriptTitleFixture"
+	doc.Speakers = []string{"UniqueTranscriptSpeakerFixture"}
+	if err := ImportTranscript(ctx, app, doc, false); err != nil {
+		t.Fatal(err)
+	}
+	for _, query := range []string{doc.Title, doc.Speakers[0], "channel"} {
+		matches, err := SearchPublicTranscriptPassages(ctx, app, query, tag, "en", 10, 0)
+		if err != nil || len(matches) != 1 {
+			t.Fatalf("metadata search %q: %+v %v", query, matches, err)
+		}
+	}
+	doc.Title = "UniqueTranscriptFixture Detailed Title"
+	doc.Segments = append(doc.Segments, transcripts.Segment{StartMS: 30000, EndMS: 35000, Text: "Detailed title", OriginalText: "Detailed title"})
+	if err := ImportTranscript(ctx, app, doc, false); err != nil {
+		t.Fatal(err)
+	}
+	titleMatches, titleErr := SearchPublicTranscriptPassages(ctx, app, doc.Title, tag, "en", 10, 0)
+	if titleErr != nil || len(titleMatches) != 2 {
+		t.Fatalf("passage search should return both matching passages: %+v %v", titleMatches, titleErr)
+	}
+	firstInfo, firstPage, err := ReadPublicTranscriptPage(ctx, app, recordingID, "en", 1, 0)
+	if err != nil || firstInfo == nil || firstInfo.TalkID != talkID || len(firstInfo.Revision) != 64 || len(firstPage) != 2 || firstPage[0].Ordinal != 0 {
+		t.Fatalf("metadata and lookahead: %+v %+v %v", firstInfo, firstPage, err)
+	}
+	_, secondPage, err := ReadPublicTranscriptPage(ctx, app, recordingID, "en", 1, 1)
+	if err != nil || len(secondPage) != 1 || secondPage[0].Ordinal != 1 {
+		t.Fatalf("ordered continuation: %+v %v", secondPage, err)
+	}
+	_, emptyPage, err := ReadPublicTranscriptPage(ctx, app, recordingID, "en", 1, 2)
+	if err != nil || len(emptyPage) != 0 {
+		t.Fatalf("end of transcript: %+v %v", emptyPage, err)
+	}
+	foreign, err := SearchPublicTranscriptPassages(ctx, app, doc.Title, tag, "fr", 10, 0)
+	if err != nil || len(foreign) != 0 {
+		t.Fatalf("language filter leaked: %+v %v", foreign, err)
+	}
+	foreign, err = SearchPublicTranscriptPassages(ctx, app, doc.Title, tag+"-other", "en", 10, 0)
+	if err != nil || len(foreign) != 0 {
+		t.Fatalf("event filter leaked: %+v %v", foreign, err)
+	}
+	doc.Segments = doc.Segments[:1]
+	if err := ImportTranscript(ctx, app, doc, false); err != nil {
+		t.Fatal(err)
+	}
+	matches, err := SearchPublicTranscriptPassages(ctx, app, "TranscriptFixtureToken BIP 32", tag, "en", 10, 0)
+	if err != nil || len(matches) != 1 || matches[0].StartMS != 12000 {
+		t.Fatalf("search: %+v, %v", matches, err)
+	}
+	info, segments, err := ReadPublicTranscriptPage(ctx, app, recordingID, "en", 10, 0)
+	if err != nil || len(segments) != 1 || info == nil || info.Status != "machine_corrected" {
+		t.Fatalf("transcript: %+v %+v %v", segments, info, err)
+	}
+	for _, change := range []struct{ name, sql, reset string }{
+		{"draft", `UPDATE conferences SET publication_status='draft' WHERE id=$1::uuid`, `UPDATE conferences SET publication_status='published' WHERE id=$1::uuid`},
+		{"scheduled", `UPDATE recordings SET publish_at=now()+interval '1 day' WHERE conf_talk_id IN(SELECT id FROM conf_talks WHERE conference_id=$1::uuid)`, `UPDATE recordings SET publish_at=NULL WHERE conf_talk_id IN(SELECT id FROM conf_talks WHERE conference_id=$1::uuid)`},
+		{"archived", `UPDATE conf_talks SET archived_at=now() WHERE conference_id=$1::uuid`, `UPDATE conf_talks SET archived_at=NULL WHERE conference_id=$1::uuid`},
+		{"replaced video", `UPDATE recordings SET youtube_url='https://youtu.be/abcdefghijk' WHERE conf_talk_id IN(SELECT id FROM conf_talks WHERE conference_id=$1::uuid)`, `UPDATE recordings SET youtube_url='https://youtu.be/NCVA8N8JL9U' WHERE conf_talk_id IN(SELECT id FROM conf_talks WHERE conference_id=$1::uuid)`},
+	} {
+		t.Run(change.name, func(t *testing.T) {
+			if _, err := app.DB.Exec(ctx, change.sql, confID); err != nil {
+				t.Fatal(err)
+			}
+			sections, err := DiscoverTranscripts(ctx, app, "TranscriptFixtureToken", tag, "en", 10, 0, false)
+			if err != nil || len(sections) != 0 {
+				t.Fatalf("visibility: %v %v", sections, err)
+			}
+			matches, err := SearchPublicTranscriptPassages(ctx, app, "TranscriptFixtureToken", tag, "en", 10, 0)
+			if err != nil || len(matches) != 0 {
+				t.Fatalf("hidden recording leaked: %+v %v", matches, err)
+			}
+			info, segments, err := ReadPublicTranscriptPage(ctx, app, recordingID, "en", 10, 0)
+			if err != nil || len(segments) != 0 || info != nil {
+				t.Fatalf("hidden transcript leaked: %+v %v", segments, err)
+			}
+			if _, err := app.DB.Exec(ctx, change.reset, confID); err != nil {
+				t.Fatal(err)
+			}
+		})
+	}
+	doc.Status = "reviewed"
+	if err := ImportTranscript(ctx, app, doc, false); err != nil {
+		t.Fatal(err)
+	}
+	if err := ImportTranscript(ctx, app, doc, false); err != nil {
+		t.Fatalf("unchanged reviewed import was not idempotent: %v", err)
+	}
+	doc.Segments[0].Text = "Reviewed replacement"
+	if ImportTranscript(ctx, app, doc, false) == nil {
+		t.Fatal("overwrote reviewed transcript")
+	}
+	if err := ImportTranscript(ctx, app, doc, true); err != nil {
+		t.Fatal(err)
+	}
+	_, segments, err = ReadPublicTranscriptPage(ctx, app, recordingID, "en", 10, 0)
+	if err != nil || segments[0].Text != "Reviewed replacement" {
+		t.Fatalf("explicit replacement failed: %+v %v", segments, err)
+	}
+	doc.VideoURL = "https://youtu.be/abcdefghijk"
+	if ImportTranscript(ctx, app, doc, true) == nil {
+		t.Fatal("imported captions for wrong video")
+	}
+	channelDoc := doc
+	channelDoc.RecordingID = ""
+	channelDoc.VideoID = "abcdefghijk"
+	channelDoc.ChannelID = transcripts.BitcoinPlusPlusChannel
+	channelDoc.Visibility = "public"
+	channelDoc.Title = "Unlinked channel fixture"
+	channelDoc.EventTag = tag
+	channelDoc.Status = "machine_corrected"
+	channelDoc.Segments[0].Text = "UnlinkedTranscriptSearchFixture"
+	t.Cleanup(func() {
+		_, _ = app.DB.Exec(context.Background(), `DELETE FROM recording_transcripts WHERE id=$1`, channelDoc.Key())
+	})
+	if err := ImportTranscript(ctx, app, channelDoc, false); err != nil {
+		t.Fatal(err)
+	}
+	matches, err = SearchPublicTranscriptPassages(ctx, app, "UnlinkedTranscriptSearchFixture", tag, "en", 10, 0)
+	if err != nil || len(matches) != 1 || matches[0].Transcript.RecordingID != "" || matches[0].Transcript.VideoURL != channelDoc.VideoURL {
+		t.Fatalf("unlinked video search: %+v %v", matches, err)
+	}
+	info, segments, err = ReadPublicTranscriptPage(ctx, app, channelDoc.Key(), "en", 10, 0)
+	if err != nil || info == nil || info.RecordingID != "" || len(segments) != 1 {
+		t.Fatalf("standalone retrieval: %+v %+v %v", info, segments, err)
+	}
+	channelDoc.Title = "UniqueTranscriptRankingToken"
+	channelDoc.Segments = []transcripts.Segment{
+		{StartMS: 1000, EndMS: 2000, Text: "Opening metadata match only", OriginalText: "Opening metadata match only"},
+		{StartMS: 3000, EndMS: 4000, Text: "UniqueTranscriptRankingToken", OriginalText: "UniqueTranscriptRankingToken"},
+	}
+	if err := ImportTranscript(ctx, app, channelDoc, false); err != nil {
+		t.Fatal(err)
+	}
+	matches, err = SearchPublicTranscriptPassages(ctx, app, "UniqueTranscriptRankingToken", tag, "en", 10, 0)
+	if err != nil || len(matches) != 2 || matches[0].Ordinal != 1 {
+		t.Fatalf("body matches should precede metadata-only matches: %+v %v", matches, err)
+	}
+
+	find := func(query string, talks bool, n int) []PublicSection {
+		t.Helper()
+		rows, err := DiscoverTranscripts(ctx, app, query, tag, "en", 5, 0, talks)
+		if err != nil || len(rows) != n {
+			t.Fatalf("%s: %v %v", query, rows, err)
+		}
+		return rows
+	}
+	if find(channelDoc.Title, true, 1)[0].StartMS != 3000 {
+		t.Fatal("expected spoken match")
+	}
+	_, err = app.DB.Exec(ctx, `INSERT INTO recording_transcript_analysis
+ SELECT id,language,revision,repeat('f',64),'fixture','1',title,description,
+ '{"topics":["DeepTopic"],"summary":"Example","sections":[{"title":"Nonce reuse","topics":["Nonce reuse"],"summary":"Example","first_ordinal":0,"last_ordinal":1}]}'
+ FROM public_transcript_inputs WHERE id=$1`, channelDoc.Key())
+	if err != nil {
+		t.Fatal(err)
+	}
+	find("DeepTopic", true, 1)
+	find("DeepTopic", false, 0)
+	x := find("nonce reuse", false, 1)[0]
+	if x.Kind != "chapter" || x.StartMS != 1000 || x.EndMS != 4000 {
+		t.Fatal(x)
+	}
+	channelDoc.Title = "BIP32/BIP44/BIP39"
+	if err := ImportTranscript(ctx, app, channelDoc, false); err != nil {
+		t.Fatal(err)
+	}
+	find("nonce reuse", false, 0)
+	find("BIP 32", true, 1)
+	find("BIP324", true, 0)
+	find("HD wallets", true, 1)
+}

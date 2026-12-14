@@ -48,7 +48,9 @@ submitted/public projects, confirmed teammates, and finalized/published award
 results are anonymous. Draft, withdrawn, disqualified, or unfinalized data is
 not part of the public representation.
 
-Transcripts, captions, and SRT artifacts are not part of the initial API.
+Timed transcript search and paginated text are an additive v1 extension;
+see [the transcript API guide](transcripts.md). Raw captions and SRT artifacts
+remain outside the public API.
 They will be designed and implemented in a dedicated feature sprint.
 
 ## Representations and privacy
@@ -209,6 +211,7 @@ never bypass absolute safety ceilings or grant admin authorization.
   recent authentication.
 - API CORS is denied by default. OAuth token and revocation CORS is limited to
   web origins derived from the requesting client's registered redirect URIs.
+  Public read-only transcript routes permit anonymous browser GETs with CORS.
 - JSON mutation bodies have bounded limits and reject unknown fields.
 - Logs include request ID, route template, status, latency, authenticated
   person ID, and token ID where appropriate.
@@ -266,7 +269,7 @@ OIDC discovery, and federated logout are not advertised.
 
 ## Deferred features
 
-- transcripts, captions, and SRT files;
+- raw captions and SRT files;
 - L402, MPP, payments, and paid API entitlements;
 - OpenID Connect ID tokens and JWKS;
 - tickets, QR/check-in authority, and Wallet passes;

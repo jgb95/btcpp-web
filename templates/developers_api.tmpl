@@ -41,6 +41,7 @@
               <a href="#conferences" data-docs-search-item data-search-label="Conferences API">Conferences</a>
               <a href="#people" data-docs-search-item data-search-label="People API">People</a>
               <a href="#recordings" data-docs-search-item data-search-label="Recordings API">Recordings</a>
+              <a href="#transcripts" data-docs-search-item data-search-label="Transcript search API">Transcripts</a>
               <a href="#shop-accounting" data-docs-search-item data-search-label="Shop accounting API">Shop accounting</a>
               <a href="#hackathons" data-docs-search-item data-search-label="Hackathons API">Hackathons</a>
               <a href="#account" data-docs-search-item data-search-label="Account and talks API">Account + talks</a>
@@ -66,7 +67,7 @@
 
           <section id="quick-start" class="api-reference__section" data-docs-section>
             <h2>Quick start</h2>
-            <p>The stable base URL is <code>https://btcpp.dev/api/v1</code>. Public reads need no credentials and return only data already published on the website.</p>
+            <p>The stable base URL is <code>https://btcpp.dev/api/v1</code>. Public reads need no credentials and expose published event data and verified public channel recordings.</p>
             <div class="api-reference__inline-code" data-copyable>
               <button type="button" data-copy-code>Copy</button>
               <pre><code>curl -H 'Accept: application/json' \
@@ -104,6 +105,18 @@
               <button type="button" data-api-endpoint="broadcast-plans" data-docs-search-item data-search-label="GET recording broadcast plans — Incremental stream scheduler feed"><span>GET</span><code>/recording-broadcast-plans?updated_after=…</code><small>Poll changed stream schedules</small></button>
               <button type="button" data-api-endpoint="recording-update" data-docs-search-item data-search-label="PUT talk recording — Update recording metadata"><span class="is-put">PUT</span><code>/conferences/{tag}/talks/{talk_id}/recording</code><small>Update recording metadata</small></button>
               <button type="button" data-api-endpoint="broadcast-update" data-docs-search-item data-search-label="PUT recording broadcast — Start or stop live playback"><span class="is-put">PUT</span><code>/recordings/{recording_id}/broadcast</code><small>Start, heartbeat, or stop HLS playback</small></button>
+            </div>
+          </section>
+
+          <section id="transcripts" class="api-reference__section" data-docs-section>
+            <h2>Transcript search</h2>
+            <p>Search public transcript passages anonymously, then follow <code>transcript_url</code> to retrieve the full timed text in pages. Build your own search interface or retrieval system using stable transcript and talk IDs, millisecond timestamps, and playable timestamp links.</p>
+            <p>Use <code>q</code>, optional <code>conference</code> and <code>language</code> filters, and the returned <code>meta.next_cursor</code>. Text marked <code>machine_corrected</code> may contain errors. Browser clients may read these two endpoints with CORS; account endpoints retain their existing restrictions.</p>
+            <div class="api-reference__endpoints">
+              <button type="button" data-api-endpoint="transcript-talks" data-docs-search-item data-search-label="GET transcript talks — Rank recordings with a best section"><span>GET</span><code>/transcripts/talks?q=BIP32</code><small>Rank recordings with a best section</small></button>
+              <button type="button" data-api-endpoint="transcript-sections" data-docs-search-item data-search-label="GET transcript sections — Find timestamped chapters and spoken passages"><span>GET</span><code>/transcripts/sections?q=BIP32</code><small>Find timestamped chapters and spoken passages</small></button>
+              <button type="button" data-api-endpoint="transcript-search" data-docs-search-item data-search-label="GET transcript search — Find matching timed passages"><span>GET</span><code>/transcripts/search?q=BIP32</code><small>Search timed passages</small></button>
+              <button type="button" data-api-endpoint="transcript" data-docs-search-item data-search-label="GET transcript — Read paginated timed text"><span>GET</span><code>/transcripts/{transcript_id}</code><small>Retrieve transcript passages</small></button>
             </div>
           </section>
 

@@ -959,7 +959,7 @@ func TestUnknownAPIRouteReturnsJSONErrorWithRequestID(t *testing.T) {
 	}
 }
 
-func TestOpenAPIContractListsEveryV1RouteAndNoTranscriptSurface(t *testing.T) {
+func TestOpenAPIContractListsEveryV1Route(t *testing.T) {
 	document := openAPIV1
 	var contract struct {
 		Paths map[string]json.RawMessage `json:"paths"`
@@ -988,6 +988,8 @@ func TestOpenAPIContractListsEveryV1RouteAndNoTranscriptSurface(t *testing.T) {
 		"/organizations/{organization_id}",
 		"/recordings",
 		"/recordings/{recording_id}",
+		"/transcripts/search", "/transcripts/talks", "/transcripts/sections",
+		"/transcripts/{transcript_id}",
 		"/hackathons/{competition_id}",
 		"/hackathons/{competition_id}/projects",
 		"/hackathons/{competition_id}/projects/{project_id}",
@@ -1001,9 +1003,6 @@ func TestOpenAPIContractListsEveryV1RouteAndNoTranscriptSurface(t *testing.T) {
 		if _, ok := contract.Paths[path]; !ok {
 			t.Errorf("OpenAPI contract is missing %s", path)
 		}
-	}
-	if strings.Contains(strings.ToLower(string(document)), "transcript") {
-		t.Fatal("initial OpenAPI contract must not expose transcripts")
 	}
 }
 
@@ -1053,6 +1052,7 @@ func TestOpenAPIContractIncludesDocumentationExamples(t *testing.T) {
 	}
 
 	expectedSchemas := map[string]string{
+		"searchTranscripts": "TranscriptSearchResponse", "getTranscript": "TranscriptResponse",
 		"listConferences": "ConferenceListResponse", "getConference": "ConferenceResponse", "getConferenceAgenda": "AgendaResponse",
 		"listConferenceSpeakers": "PersonSummaryListResponse", "listPeople": "PersonSummaryListResponse", "getPerson": "PersonResponse",
 		"listRecordings": "RecordingListResponse", "listRecordingCandidates": "RecordingCandidateListResponse",
@@ -1085,6 +1085,15 @@ func TestOpenAPIContractIncludesDocumentationExamples(t *testing.T) {
 	assertOpenAPIExample[[]personSummaryDTO](t, contract.Components.Examples, "listPeople")
 	assertOpenAPIExample[personDTO](t, contract.Components.Examples, "getPerson")
 	assertOpenAPIExample[[]recordingDTO](t, contract.Components.Examples, "listRecordings")
+	for _, op := range []string{"discoverTalks", "discoverSections"} {
+		if wiredExamples[op] != "discovery" || wiredSchemas[op] != "#/components/schemas/DiscoveryResponse" {
+			t.Fatalf("missing contract for %s", op)
+		}
+	}
+	assertOpenAPIExampleSchema(t, contract.Components.Examples["discovery"].Value, "DiscoveryResponse", contract.Components.Schemas)
+	assertOpenAPIExample[discoveryDTO](t, contract.Components.Examples, "discovery")
+	assertOpenAPIExample[transcriptSearchDTO](t, contract.Components.Examples, "searchTranscripts")
+	assertOpenAPIExample[transcriptPageDTO](t, contract.Components.Examples, "getTranscript")
 	assertOpenAPIExample[[]recordingCandidateDTO](t, contract.Components.Examples, "listRecordingCandidates")
 	assertOpenAPIExample[[]recordingBroadcastPlanDTO](t, contract.Components.Examples, "listRecordingBroadcastPlans")
 	assertOpenAPIExample[recordingAdminDTO](t, contract.Components.Examples, "putConferenceTalkRecording")

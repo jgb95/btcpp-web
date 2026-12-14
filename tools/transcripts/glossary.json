@@ -1,0 +1,6640 @@
+{
+  "version": 1,
+  "terms": [
+    {
+      "term": "/rootzoll",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "/rootzoll",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "0xB10C",
+      "source": "https://btcpp.dev/api/v1/conferences/atx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "0xB10C",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "0xB10C",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "2140",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "256 Foundation",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "2pECDSA",
+      "source": "https://bitcoinops.org/en/topics/multisignature/",
+      "kind": "topic"
+    },
+    {
+      "term": "@brqgoo",
+      "source": "https://btcpp.dev/api/v1/conferences/atx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "@brqgoo",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "[[alloc] init]",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "[[alloc] init]",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "[[alloc] init]",
+      "source": "https://btcpp.dev/api/v1/conferences/vegas/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Aaron",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Aaron Feickert",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Abdullahi",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Abiodun Awoyemi",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Accidental confiscation",
+      "source": "https://bitcoinops.org/en/topics/accidental-confiscation/",
+      "kind": "topic"
+    },
+    {
+      "term": "Accountable Computing Contracts",
+      "source": "https://bitcoinops.org/en/topics/acc/",
+      "kind": "topic"
+    },
+    {
+      "term": "ACINQ",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Adam Bartha",
+      "source": "https://btcpp.dev/api/v1/conferences/vienna/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Adam Gibson (@waxwing)",
+      "source": "https://btcpp.dev/api/v1/conferences/cdmx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Adam Gibson (@waxwing)",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Adaptor signatures",
+      "source": "https://bitcoinops.org/en/topics/adaptor-signatures/",
+      "kind": "topic"
+    },
+    {
+      "term": "Addr v2",
+      "source": "https://bitcoinops.org/en/topics/addr-v2/",
+      "kind": "topic"
+    },
+    {
+      "term": "Address reuse",
+      "source": "https://bitcoinops.org/en/topics/output-linking/",
+      "kind": "topic"
+    },
+    {
+      "term": "Ady Shimony",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Africa Free Routing",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Alby",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Alby",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Alejandro Espejo and Sandro",
+      "source": "https://btcpp.dev/api/v1/conferences/cdmx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Alekos Filini",
+      "source": "https://btcpp.dev/api/v1/conferences/taipei/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Aleksa Jovanovic",
+      "source": "https://btcpp.dev/api/v1/conferences/toronto/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Aleksei Moskvin",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Alex Bergeron",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Alex Gleason",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Alex Gleason",
+      "source": "https://btcpp.dev/api/v1/conferences/taipei/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Alex Lewin",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Alex Lewin",
+      "source": "https://btcpp.dev/api/v1/conferences/ba24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Alex Lewin",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Alex Lewin",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Alex Lewin",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Alex Lewin",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Alex Lewin",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Alex Lewin",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Alex Lewin",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Alex Lewin",
+      "source": "https://btcpp.dev/api/v1/conferences/taipei/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Alex Lewin",
+      "source": "https://btcpp.dev/api/v1/conferences/toronto/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Alex Myers",
+      "source": "https://btcpp.dev/api/v1/conferences/atx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Alex Pruden",
+      "source": "https://btcpp.dev/api/v1/conferences/vegas/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Alexander Brandao",
+      "source": "https://btcpp.dev/api/v1/conferences/vienna/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Allen Farrington",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Allen Farrington",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Alpen Labs",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Alpen Labs",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Alpen Labs",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa26/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Alpen Labs",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Alpen Labs",
+      "source": "https://btcpp.dev/api/v1/conferences/toronto/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "AMBOSS Technologies",
+      "source": "https://btcpp.dev/api/v1/conferences/ba24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "AMBOSS Technologies",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "AmityAge",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "AMP",
+      "source": "https://bitcoinops.org/en/topics/atomic-multipath/",
+      "kind": "topic"
+    },
+    {
+      "term": "Anant Tapadia",
+      "source": "https://btcpp.dev/api/v1/conferences/taipei/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Ancestor feerate mining",
+      "source": "https://bitcoinops.org/en/topics/cpfp/",
+      "kind": "topic"
+    },
+    {
+      "term": "Anchor outputs",
+      "source": "https://bitcoinops.org/en/topics/anchor-outputs/",
+      "kind": "topic"
+    },
+    {
+      "term": "Anchorage Digital",
+      "source": "https://btcpp.dev/api/v1/conferences/durham/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "AnchorWatch",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "AnchorWatch",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Andrew Poelstra",
+      "source": "https://btcpp.dev/api/v1/conferences/atx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Andrew Poelstra",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Andrew Toth",
+      "source": "https://btcpp.dev/api/v1/conferences/toronto/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Anduro",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Anduro",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Anita",
+      "source": "https://btcpp.dev/api/v1/conferences/vienna/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Anmol Sharma",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Annex",
+      "source": "https://bitcoinops.org/en/topics/annex/",
+      "kind": "topic"
+    },
+    {
+      "term": "anon75964",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "anon75964",
+      "source": "https://btcpp.dev/api/v1/conferences/cdmx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Anonymity networks",
+      "source": "https://bitcoinops.org/en/topics/anonymity-networks/",
+      "kind": "topic"
+    },
+    {
+      "term": "Anti fee sniping",
+      "source": "https://bitcoinops.org/en/topics/fee-sniping/",
+      "kind": "topic"
+    },
+    {
+      "term": "Antoine Poinsot",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Antoine Riard",
+      "source": "https://btcpp.dev/api/v1/conferences/vienna/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Ariel Futoransky",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Arik",
+      "source": "https://btcpp.dev/api/v1/conferences/atx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Arik",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Ark",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Ark",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Ark",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Ark Labs",
+      "source": "https://btcpp.dev/api/v1/conferences/atx22/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Ark Labs",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Ark Labs",
+      "source": "https://btcpp.dev/api/v1/conferences/vienna/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Ark protocol",
+      "source": "https://bitcoinops.org/en/topics/ark/",
+      "kind": "topic"
+    },
+    {
+      "term": "Arklabs",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Asher Pembroke",
+      "source": "https://btcpp.dev/api/v1/conferences/atx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Asher Pembroke",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Asher Pembroke",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Asher Pembroke",
+      "source": "https://btcpp.dev/api/v1/conferences/cdmx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Asher Pembroke",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Asher Pembroke",
+      "source": "https://btcpp.dev/api/v1/conferences/vegas/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "ASICBoost",
+      "source": "https://bitcoinops.org/en/topics/asicboost/",
+      "kind": "topic"
+    },
+    {
+      "term": "AssumeUTXO",
+      "source": "https://bitcoinops.org/en/topics/assumeutxo/",
+      "kind": "topic"
+    },
+    {
+      "term": "Async payments",
+      "source": "https://bitcoinops.org/en/topics/async-payments/",
+      "kind": "topic"
+    },
+    {
+      "term": "Atomic multipath payments (AMPs)",
+      "source": "https://bitcoinops.org/en/topics/atomic-multipath/",
+      "kind": "topic"
+    },
+    {
+      "term": "Attributable failures",
+      "source": "https://bitcoinops.org/en/topics/attributable-failures/",
+      "kind": "topic"
+    },
+    {
+      "term": "Austin Kelsay",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Austin Kelsay",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Austin Krauss",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Author of Bitcoin: A Work in Progress",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa26/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Ava Chow",
+      "source": "https://btcpp.dev/api/v1/conferences/taipei/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "AVERAGE_GARY",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "A₿del ∞/21M",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "B4OS",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "B4OS",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Babylon Labs",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Base AMP",
+      "source": "https://bitcoinops.org/en/topics/multipath-payments/",
+      "kind": "topic"
+    },
+    {
+      "term": "Base58",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Base58",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Base58⛓🔓",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Basic Bitcoin Lisp Language (bll)",
+      "source": "https://bitcoinops.org/en/topics/basic-bitcoin-lisp-language/",
+      "kind": "topic"
+    },
+    {
+      "term": "Batching",
+      "source": "https://bitcoinops.org/en/topics/payment-batching/",
+      "kind": "topic"
+    },
+    {
+      "term": "BDK",
+      "source": "https://btcpp.dev/api/v1/conferences/ba24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "BDK",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa26/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "BDK Foundation",
+      "source": "https://btcpp.dev/api/v1/conferences/toronto/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Bech32",
+      "source": "https://bitcoinops.org/en/topics/bech32/",
+      "kind": "topic"
+    },
+    {
+      "term": "Bech32(m)",
+      "source": "https://bitcoinops.org/en/topics/bech32/",
+      "kind": "topic"
+    },
+    {
+      "term": "Bech32m",
+      "source": "https://bitcoinops.org/en/topics/bech32/",
+      "kind": "topic"
+    },
+    {
+      "term": "Ben Arc",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Ben Arc",
+      "source": "https://btcpp.dev/api/v1/conferences/vienna/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Ben Knab",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Ben Woosley",
+      "source": "https://btcpp.dev/api/v1/conferences/atx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Ben Woosley",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Ben Woosley",
+      "source": "https://btcpp.dev/api/v1/conferences/ba24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Benjamin Carman",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Benjamin Carman",
+      "source": "https://btcpp.dev/api/v1/conferences/cdmx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Benjamin Carman",
+      "source": "https://btcpp.dev/api/v1/conferences/vegas/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Berat Yılmaz",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Best in Slot",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Betterhash",
+      "source": "https://bitcoinops.org/en/topics/pooled-mining/",
+      "kind": "topic"
+    },
+    {
+      "term": "Bianca Rampazzo",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "bilthon",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Binari",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "BIP125",
+      "source": "https://bitcoinops.org/en/topics/replace-by-fee/",
+      "kind": "topic"
+    },
+    {
+      "term": "BIP151",
+      "source": "https://bitcoinops.org/en/topics/v2-p2p-transport/",
+      "kind": "topic"
+    },
+    {
+      "term": "BIP152",
+      "source": "https://bitcoinops.org/en/topics/compact-block-relay/",
+      "kind": "topic"
+    },
+    {
+      "term": "BIP156",
+      "source": "https://bitcoinops.org/en/topics/dandelion/",
+      "kind": "topic"
+    },
+    {
+      "term": "BIP157",
+      "source": "https://bitcoinops.org/en/topics/compact-block-filters/",
+      "kind": "topic"
+    },
+    {
+      "term": "BIP158",
+      "source": "https://bitcoinops.org/en/topics/compact-block-filters/",
+      "kind": "topic"
+    },
+    {
+      "term": "BIP173",
+      "source": "https://bitcoinops.org/en/topics/bech32/",
+      "kind": "topic"
+    },
+    {
+      "term": "BIP174",
+      "source": "https://bitcoinops.org/en/topics/psbt/",
+      "kind": "topic"
+    },
+    {
+      "term": "BIP21",
+      "source": "https://bitcoinops.org/en/topics/bip21/",
+      "kind": "topic"
+    },
+    {
+      "term": "BIP32",
+      "source": "https://bitcoinops.org/en/topics/hd-key-generation/",
+      "kind": "topic"
+    },
+    {
+      "term": "BIP321",
+      "source": "https://bitcoinops.org/en/topics/bip21/",
+      "kind": "topic"
+    },
+    {
+      "term": "BIP322",
+      "source": "https://bitcoinops.org/en/topics/generic-signmessage/",
+      "kind": "topic"
+    },
+    {
+      "term": "BIP324",
+      "source": "https://bitcoinops.org/en/topics/v2-p2p-transport/",
+      "kind": "topic"
+    },
+    {
+      "term": "BIP331",
+      "source": "https://bitcoinops.org/en/topics/package-relay/",
+      "kind": "topic"
+    },
+    {
+      "term": "BIP37",
+      "source": "https://bitcoinops.org/en/topics/transaction-bloom-filtering/",
+      "kind": "topic"
+    },
+    {
+      "term": "BIP54",
+      "source": "https://bitcoinops.org/en/topics/consensus-cleanup-soft-fork/",
+      "kind": "topic"
+    },
+    {
+      "term": "BIP70 payment protocol",
+      "source": "https://bitcoinops.org/en/topics/bip70-payment-protocol/",
+      "kind": "topic"
+    },
+    {
+      "term": "BIP79",
+      "source": "https://bitcoinops.org/en/topics/payjoin/",
+      "kind": "topic"
+    },
+    {
+      "term": "BIP8",
+      "source": "https://bitcoinops.org/en/topics/soft-fork-activation/",
+      "kind": "topic"
+    },
+    {
+      "term": "BIP9",
+      "source": "https://bitcoinops.org/en/topics/soft-fork-activation/",
+      "kind": "topic"
+    },
+    {
+      "term": "BIP93",
+      "source": "https://bitcoinops.org/en/topics/codex32/",
+      "kind": "topic"
+    },
+    {
+      "term": "Bipa",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Bit for Bit Services",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin23/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "bit-aloo",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Bitaxe",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Bitaxe",
+      "source": "https://btcpp.dev/api/v1/conferences/durham/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Bitcoin",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Bitcoin",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Bitcoin Core",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Bitcoin Core",
+      "source": "https://btcpp.dev/api/v1/conferences/ba24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Bitcoin Design Community",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Bitcoin Design Foundation",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Bitcoin Design Foundation / Cashu",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Bitcoin Dev",
+      "source": "https://btcpp.dev/api/v1/conferences/ba24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Bitcoin Dev Kit",
+      "source": "https://btcpp.dev/api/v1/conferences/toronto/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Bitcoin Dev Kit ; Vinteum",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa26/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Bitcoin Devops",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "bitcoin devops",
+      "source": "https://btcpp.dev/api/v1/conferences/ba24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "bitcoin devops",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin23/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "bitcoin devops",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "bitcoin devops",
+      "source": "https://btcpp.dev/api/v1/conferences/taipei/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Bitcoin Explorer",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Bitcoin For Fairness",
+      "source": "https://btcpp.dev/api/v1/conferences/vienna/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Bitcoin Inc",
+      "source": "https://btcpp.dev/api/v1/conferences/vegas/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Bitcoin Keeper, Bitcoin Tribe, Bitcoin4India",
+      "source": "https://btcpp.dev/api/v1/conferences/taipei/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Bitcoin Magazine",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Bitcoin Magazine",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Bitcoin Mechanic",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Bitcoin Mechanic",
+      "source": "https://btcpp.dev/api/v1/conferences/cdmx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Bitcoin Nairobi",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Bitcoin OG",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Bitcoin Park",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Bitcoin Policy Institute",
+      "source": "https://btcpp.dev/api/v1/conferences/vegas/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Bitcoin Rails",
+      "source": "https://btcpp.dev/api/v1/conferences/toronto/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Bitcoin URI scheme",
+      "source": "https://bitcoinops.org/en/topics/bip21/",
+      "kind": "topic"
+    },
+    {
+      "term": "Bitcoin Veterans",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "bitcoin++",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "bitcoin++",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "bitcoin++",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "bitcoin++",
+      "source": "https://btcpp.dev/api/v1/conferences/ba24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "bitcoin++",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin23/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "bitcoin++",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "bitcoin++",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "bitcoin++",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "bitcoin++",
+      "source": "https://btcpp.dev/api/v1/conferences/cdmx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "bitcoin++",
+      "source": "https://btcpp.dev/api/v1/conferences/durham/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "bitcoin++",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "bitcoin++",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa26/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "bitcoin++",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "bitcoin++",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "bitcoin++",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "bitcoin++",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "bitcoin++",
+      "source": "https://btcpp.dev/api/v1/conferences/taipei/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "bitcoin++",
+      "source": "https://btcpp.dev/api/v1/conferences/toronto/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "bitcoin++",
+      "source": "https://btcpp.dev/api/v1/conferences/vegas/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "bitcoin++",
+      "source": "https://btcpp.dev/api/v1/conferences/vienna/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "bitcoin-core",
+      "source": "https://btcpp.dev/api/v1/conferences/ba24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "bitcoin-core contributor",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "bitcoin/bitcoin",
+      "source": "https://btcpp.dev/api/v1/conferences/taipei/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "BitcoinDevKit",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa26/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Bitcoiner",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "bitcoinj",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Bitcredit Protocol",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Bitcredit Protocol",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "BITCREDIT PROTOCOL",
+      "source": "https://btcpp.dev/api/v1/conferences/vienna/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Bitdesigners Africa",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "BitEscrow",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "BitEscrow Inc.",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Bitfinex",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "bithumb",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Bitika",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Bitkey",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "BitPolito",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "BitPolito",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "BitScript",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Bitshala",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Bitspace",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "BitSpenda",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "BitVM",
+      "source": "https://bitcoinops.org/en/topics/acc/",
+      "kind": "topic"
+    },
+    {
+      "term": "BitVMX Principal Engineer at Fairgate",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Black Box",
+      "source": "https://btcpp.dev/api/v1/conferences/atx22/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "BlindBit",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Blinded paths",
+      "source": "https://bitcoinops.org/en/topics/rendez-vous-routing/",
+      "kind": "topic"
+    },
+    {
+      "term": "bllsh",
+      "source": "https://bitcoinops.org/en/topics/basic-bitcoin-lisp-language/",
+      "kind": "topic"
+    },
+    {
+      "term": "Block",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Block",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Block",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Block",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Block 1,983,702 problem",
+      "source": "https://bitcoinops.org/en/topics/duplicate-transactions/",
+      "kind": "topic"
+    },
+    {
+      "term": "Block explorers",
+      "source": "https://bitcoinops.org/en/topics/block-explorers/",
+      "kind": "topic"
+    },
+    {
+      "term": "Block Inc.",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Block withholding",
+      "source": "https://bitcoinops.org/en/topics/block-withholding/",
+      "kind": "topic"
+    },
+    {
+      "term": "blockrise",
+      "source": "https://btcpp.dev/api/v1/conferences/vienna/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Blockstream",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Blockstream",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Blockstream",
+      "source": "https://btcpp.dev/api/v1/conferences/ba24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Blockstream",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin23/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Blockstream",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Blockstream",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Blockstream // Greenlight",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Blockstream // Greenlight",
+      "source": "https://btcpp.dev/api/v1/conferences/ba24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Blockstream // Greenlight",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Blockstream // Liquid",
+      "source": "https://btcpp.dev/api/v1/conferences/ba24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Blockstream Research",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Blockstream Research",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Blockstream Research",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Bloom filters",
+      "source": "https://bitcoinops.org/en/topics/transaction-bloom-filtering/",
+      "kind": "topic"
+    },
+    {
+      "term": "BLS signatures",
+      "source": "https://bitcoinops.org/en/topics/bls-signatures/",
+      "kind": "topic"
+    },
+    {
+      "term": "bluematt",
+      "source": "https://btcpp.dev/api/v1/conferences/vienna/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Boardwalk",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "BOB",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Bob McElrath",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Bob Scully",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "boerst",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "BOLT12",
+      "source": "https://bitcoinops.org/en/topics/offers/",
+      "kind": "topic"
+    },
+    {
+      "term": "Boltz",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Boltz",
+      "source": "https://btcpp.dev/api/v1/conferences/vienna/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Boomerang payments",
+      "source": "https://bitcoinops.org/en/topics/redundant-overpayments/",
+      "kind": "topic"
+    },
+    {
+      "term": "Brad Stachurski",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Braidpool",
+      "source": "https://bitcoinops.org/en/topics/pooled-mining/",
+      "kind": "topic"
+    },
+    {
+      "term": "Braidpool",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Brandon Black (reardencode)",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Brandon Black (reardencode)",
+      "source": "https://btcpp.dev/api/v1/conferences/vegas/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Brandon Green",
+      "source": "https://btcpp.dev/api/v1/conferences/vegas/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Breno Brito",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Bright Kportiklah",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Brink",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Brink",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Brink",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Brink",
+      "source": "https://btcpp.dev/api/v1/conferences/toronto/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Bruno Garcia",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Bruno Garcia",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "BTC Lisp",
+      "source": "https://bitcoinops.org/en/topics/basic-bitcoin-lisp-language/",
+      "kind": "topic"
+    },
+    {
+      "term": "BTClock (and Satsback.com)",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "BTCPay Server",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "BTCPay Server",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "BTCPayServer",
+      "source": "https://btcpp.dev/api/v1/conferences/taipei/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "BTrust",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "BTrust — Contributing to Validating Lightning Signer (VLS)",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Btrust/Payjoin",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "BubbleNet",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Buck Perley",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Buck Perley",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Buck Perley",
+      "source": "https://btcpp.dev/api/v1/conferences/vegas/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Bull Bitcoin",
+      "source": "https://btcpp.dev/api/v1/conferences/taipei/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Bustapay",
+      "source": "https://bitcoinops.org/en/topics/payjoin/",
+      "kind": "topic"
+    },
+    {
+      "term": "c03rad0r",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "c=",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Calle",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Calle",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Calle",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Calle",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Calle",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Calson",
+      "source": "https://btcpp.dev/api/v1/conferences/taipei/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "calvadev⚡",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Calvin Kim",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Calvin Kim",
+      "source": "https://btcpp.dev/api/v1/conferences/taipei/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Calvin Kim",
+      "source": "https://btcpp.dev/api/v1/conferences/toronto/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Carl Dong",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Carla Kirk-Cohen",
+      "source": "https://btcpp.dev/api/v1/conferences/ba24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Casa",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Casa",
+      "source": "https://btcpp.dev/api/v1/conferences/toronto/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Cashu",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin23/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Cashu",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Cashu",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Cashu",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Cashu",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Cashu",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Chad Curtis",
+      "source": "https://btcpp.dev/api/v1/conferences/taipei/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Chaincode",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa26/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Chaincode Labs",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Chaincode Labs",
+      "source": "https://btcpp.dev/api/v1/conferences/ba24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Chainway Labs - Citrea",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Chainway Labs - Citrea",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Channel announcements",
+      "source": "https://bitcoinops.org/en/topics/channel-announcements/",
+      "kind": "topic"
+    },
+    {
+      "term": "Channel commitment upgrades",
+      "source": "https://bitcoinops.org/en/topics/channel-commitment-upgrades/",
+      "kind": "topic"
+    },
+    {
+      "term": "Channel factories",
+      "source": "https://bitcoinops.org/en/topics/channel-factories/",
+      "kind": "topic"
+    },
+    {
+      "term": "Channel jamming attacks",
+      "source": "https://bitcoinops.org/en/topics/channel-jamming-attacks/",
+      "kind": "topic"
+    },
+    {
+      "term": "Char",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Char",
+      "source": "https://btcpp.dev/api/v1/conferences/vegas/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "char.network",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "char.network",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa26/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Child pays for parent (CPFP)",
+      "source": "https://bitcoinops.org/en/topics/cpfp/",
+      "kind": "topic"
+    },
+    {
+      "term": "Chris Guida",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Chris Guida",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Chris Guida",
+      "source": "https://btcpp.dev/api/v1/conferences/ba24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Chris Guida",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Chris Guida",
+      "source": "https://btcpp.dev/api/v1/conferences/cdmx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Chris Guida",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Chris Guida",
+      "source": "https://btcpp.dev/api/v1/conferences/taipei/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Chris Guida",
+      "source": "https://btcpp.dev/api/v1/conferences/toronto/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Chris Seedor",
+      "source": "https://btcpp.dev/api/v1/conferences/vienna/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Christian Decker",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Christian Decker",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Christian Lewe",
+      "source": "https://btcpp.dev/api/v1/conferences/atx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Christian Lewe",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Christian Lewe",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Christian Lewe",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Christian Lewe",
+      "source": "https://btcpp.dev/api/v1/conferences/toronto/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Christopher Calicott",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Citadel FOSS",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Citrea",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Citrea",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Citrea",
+      "source": "https://btcpp.dev/api/v1/conferences/vegas/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Clams Tech",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Clara",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Claudia Diaz",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Client-side validation",
+      "source": "https://bitcoinops.org/en/topics/client-side-validation/",
+      "kind": "topic"
+    },
+    {
+      "term": "CLTV expiry delta",
+      "source": "https://bitcoinops.org/en/topics/cltv-expiry-delta/",
+      "kind": "topic"
+    },
+    {
+      "term": "Cluster mempool",
+      "source": "https://bitcoinops.org/en/topics/cluster-mempool/",
+      "kind": "topic"
+    },
+    {
+      "term": "Codex32",
+      "source": "https://bitcoinops.org/en/topics/codex32/",
+      "kind": "topic"
+    },
+    {
+      "term": "Coin selection",
+      "source": "https://bitcoinops.org/en/topics/coin-selection/",
+      "kind": "topic"
+    },
+    {
+      "term": "Coinicarus",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Coinjoin",
+      "source": "https://bitcoinops.org/en/topics/coinjoin/",
+      "kind": "topic"
+    },
+    {
+      "term": "Coinpools",
+      "source": "https://bitcoinops.org/en/topics/joinpools/",
+      "kind": "topic"
+    },
+    {
+      "term": "CoinsureNZ",
+      "source": "https://btcpp.dev/api/v1/conferences/cdmx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Coinswap",
+      "source": "https://bitcoinops.org/en/topics/coinswap/",
+      "kind": "topic"
+    },
+    {
+      "term": "Compact block filters",
+      "source": "https://bitcoinops.org/en/topics/compact-block-filters/",
+      "kind": "topic"
+    },
+    {
+      "term": "Compact block relay",
+      "source": "https://bitcoinops.org/en/topics/compact-block-relay/",
+      "kind": "topic"
+    },
+    {
+      "term": "conduition",
+      "source": "https://btcpp.dev/api/v1/conferences/toronto/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Conor Okus",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Conor Okus",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Consensus cleanup soft fork",
+      "source": "https://bitcoinops.org/en/topics/consensus-cleanup-soft-fork/",
+      "kind": "topic"
+    },
+    {
+      "term": "core-lightning",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "core-lightning",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "core-lightning",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Countersign",
+      "source": "https://bitcoinops.org/en/topics/countersign/",
+      "kind": "topic"
+    },
+    {
+      "term": "Covenants",
+      "source": "https://bitcoinops.org/en/topics/covenants/",
+      "kind": "topic"
+    },
+    {
+      "term": "Covert ASICBoost",
+      "source": "https://bitcoinops.org/en/topics/asicboost/",
+      "kind": "topic"
+    },
+    {
+      "term": "Cozinha de Pedra",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa26/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "CPFP carve out",
+      "source": "https://bitcoinops.org/en/topics/cpfp-carve-out/",
+      "kind": "topic"
+    },
+    {
+      "term": "Cross-input signature aggregation (CISA)",
+      "source": "https://bitcoinops.org/en/topics/cross-input-signature-aggregation/",
+      "kind": "topic"
+    },
+    {
+      "term": "CVE-2012-2459",
+      "source": "https://bitcoinops.org/en/topics/cve/",
+      "kind": "topic"
+    },
+    {
+      "term": "CVE-2013-2292",
+      "source": "https://bitcoinops.org/en/topics/cve/",
+      "kind": "topic"
+    },
+    {
+      "term": "CVE-2015-3641",
+      "source": "https://bitcoinops.org/en/topics/cve/",
+      "kind": "topic"
+    },
+    {
+      "term": "CVE-2015-6031",
+      "source": "https://bitcoinops.org/en/topics/cve/",
+      "kind": "topic"
+    },
+    {
+      "term": "CVE-2017-12842",
+      "source": "https://bitcoinops.org/en/topics/cve/",
+      "kind": "topic"
+    },
+    {
+      "term": "CVE-2017-18350",
+      "source": "https://bitcoinops.org/en/topics/cve/",
+      "kind": "topic"
+    },
+    {
+      "term": "CVE-2018-17144",
+      "source": "https://bitcoinops.org/en/topics/cve-2018-17144/",
+      "kind": "topic"
+    },
+    {
+      "term": "CVE-2018-17145",
+      "source": "https://bitcoinops.org/en/topics/cve/",
+      "kind": "topic"
+    },
+    {
+      "term": "CVE-2020-14198",
+      "source": "https://bitcoinops.org/en/topics/cve/",
+      "kind": "topic"
+    },
+    {
+      "term": "CVE-2020-26895",
+      "source": "https://bitcoinops.org/en/topics/cve/",
+      "kind": "topic"
+    },
+    {
+      "term": "CVE-2020-26896",
+      "source": "https://bitcoinops.org/en/topics/cve/",
+      "kind": "topic"
+    },
+    {
+      "term": "CVE-2021-31876",
+      "source": "https://bitcoinops.org/en/topics/cve/",
+      "kind": "topic"
+    },
+    {
+      "term": "CVE-2023-39910",
+      "source": "https://bitcoinops.org/en/topics/cve/",
+      "kind": "topic"
+    },
+    {
+      "term": "CVE-2024-52911",
+      "source": "https://bitcoinops.org/en/topics/cve/",
+      "kind": "topic"
+    },
+    {
+      "term": "CVEs (various)",
+      "source": "https://bitcoinops.org/en/topics/cve/",
+      "kind": "topic"
+    },
+    {
+      "term": "Cypherpunk",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Cypherpunk",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "D++",
+      "source": "https://btcpp.dev/api/v1/conferences/atx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "D++",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Dada Devs",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Dan Gould",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Dan Gould",
+      "source": "https://btcpp.dev/api/v1/conferences/taipei/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Dana Wallet",
+      "source": "https://btcpp.dev/api/v1/conferences/taipei/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Dandelion",
+      "source": "https://bitcoinops.org/en/topics/dandelion/",
+      "kind": "topic"
+    },
+    {
+      "term": "Daniel Buchner",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Danny Morabito",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Danny Morabito",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Dario Anongba Varela",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "David Novák",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "David Rodriguez",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "David Tse",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "David Vorick",
+      "source": "https://btcpp.dev/api/v1/conferences/cdmx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "David Zell",
+      "source": "https://btcpp.dev/api/v1/conferences/vegas/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Davidson Souza",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Decentralised Consensus Systems FZCO",
+      "source": "https://btcpp.dev/api/v1/conferences/vienna/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Default minimum transaction relay feerates",
+      "source": "https://bitcoinops.org/en/topics/default-minimum-transaction-relay-feerates/",
+      "kind": "topic"
+    },
+    {
+      "term": "Delegation",
+      "source": "https://bitcoinops.org/en/topics/signer-delegation/",
+      "kind": "topic"
+    },
+    {
+      "term": "Descriptors",
+      "source": "https://bitcoinops.org/en/topics/output-script-descriptors/",
+      "kind": "topic"
+    },
+    {
+      "term": "Dhananjay Purohit",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Difficulty adjustment algorithms",
+      "source": "https://bitcoinops.org/en/topics/difficulty-adjustment-algorithms/",
+      "kind": "topic"
+    },
+    {
+      "term": "Discreet Log Contracts (DLCs)",
+      "source": "https://bitcoinops.org/en/topics/discreet-log-contracts/",
+      "kind": "topic"
+    },
+    {
+      "term": "Discrete log equivalency (DLEQ)",
+      "source": "https://bitcoinops.org/en/topics/discrete-log-equivalency/",
+      "kind": "topic"
+    },
+    {
+      "term": "Distributed Lab",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "DIYbitcoin",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Djuri Baars",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Dominik Harz",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Dread",
+      "source": "https://btcpp.dev/api/v1/conferences/atx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Dread",
+      "source": "https://btcpp.dev/api/v1/conferences/ba24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Dual funding",
+      "source": "https://bitcoinops.org/en/topics/dual-funding/",
+      "kind": "topic"
+    },
+    {
+      "term": "Dulce Villarreal",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Duplex micropayment channels",
+      "source": "https://bitcoinops.org/en/topics/duplex-micropayment-channels/",
+      "kind": "topic"
+    },
+    {
+      "term": "Duplicate inputs vulnerability",
+      "source": "https://bitcoinops.org/en/topics/cve-2018-17144/",
+      "kind": "topic"
+    },
+    {
+      "term": "Duplicate transactions",
+      "source": "https://bitcoinops.org/en/topics/duplicate-transactions/",
+      "kind": "topic"
+    },
+    {
+      "term": "Dust",
+      "source": "https://bitcoinops.org/en/topics/uneconomical-outputs/",
+      "kind": "topic"
+    },
+    {
+      "term": "Dust attacks",
+      "source": "https://bitcoinops.org/en/topics/output-linking/",
+      "kind": "topic"
+    },
+    {
+      "term": "Dusty Daemon",
+      "source": "https://btcpp.dev/api/v1/conferences/atx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Dusty Daemon",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Dusty Daemon",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Dusty Daemon",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Dusty Daemon",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Dusty Daemon",
+      "source": "https://btcpp.dev/api/v1/conferences/cdmx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Ecash",
+      "source": "https://bitcoinops.org/en/topics/ecash/",
+      "kind": "topic"
+    },
+    {
+      "term": "Eclipse attacks",
+      "source": "https://bitcoinops.org/en/topics/eclipse-attacks/",
+      "kind": "topic"
+    },
+    {
+      "term": "Edil Medeiros",
+      "source": "https://btcpp.dev/api/v1/conferences/toronto/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Edouard Paris",
+      "source": "https://btcpp.dev/api/v1/conferences/taipei/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Egge",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Egge",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Egge",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "ek",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "ek",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Ekrem BAL",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Ekrem BAL",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Ekrem BAL",
+      "source": "https://btcpp.dev/api/v1/conferences/vegas/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "El Tor",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Electrum",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Elias Rohrer",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Elias Rohrer",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Elias Rohrer",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Elizabeth Musanga",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Elle Mouton",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Eltoo",
+      "source": "https://bitcoinops.org/en/topics/eltoo/",
+      "kind": "topic"
+    },
+    {
+      "term": "eltordev",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Endogenous fees",
+      "source": "https://bitcoinops.org/en/topics/fee-sourcing/",
+      "kind": "topic"
+    },
+    {
+      "term": "Entropy",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Ephemeral anchors",
+      "source": "https://bitcoinops.org/en/topics/ephemeral-anchors/",
+      "kind": "topic"
+    },
+    {
+      "term": "Ephemeral dust",
+      "source": "https://bitcoinops.org/en/topics/ephemeral-anchors/",
+      "kind": "topic"
+    },
+    {
+      "term": "EPICENTER",
+      "source": "https://btcpp.dev/api/v1/conferences/vienna/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Eric Sirion",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Eric Sirion",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Eric Sirion",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Eric Sirion",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Erick Cestari",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Erick Cestari",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Erik",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Erik",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Erik De Smedt",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Erlay",
+      "source": "https://bitcoinops.org/en/topics/erlay/",
+      "kind": "topic"
+    },
+    {
+      "term": "escapethetechnocracy",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Evan Kaloudis",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Evan Lin",
+      "source": "https://btcpp.dev/api/v1/conferences/ba24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Evan Lin",
+      "source": "https://btcpp.dev/api/v1/conferences/taipei/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Exfiltration-resistant signing",
+      "source": "https://bitcoinops.org/en/topics/exfiltration-resistant-signing/",
+      "kind": "topic"
+    },
+    {
+      "term": "Exogenous fees",
+      "source": "https://bitcoinops.org/en/topics/fee-sourcing/",
+      "kind": "topic"
+    },
+    {
+      "term": "Expiration floods",
+      "source": "https://bitcoinops.org/en/topics/expiration-floods/",
+      "kind": "topic"
+    },
+    {
+      "term": "Fabian Jahr",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Fabian Jahr",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Fabian Jahr",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Fabian Jahr",
+      "source": "https://btcpp.dev/api/v1/conferences/toronto/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Fabrice Drouin",
+      "source": "https://btcpp.dev/api/v1/conferences/atx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Fabrice Drouin",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Fairgate",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Fairgate",
+      "source": "https://btcpp.dev/api/v1/conferences/ba24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Fairgate",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Fairgate CSO",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Fairgate Labs",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "farscapian",
+      "source": "https://btcpp.dev/api/v1/conferences/ba24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Fathomx",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Fathomx",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Fathomx",
+      "source": "https://btcpp.dev/api/v1/conferences/vegas/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Fedi",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Fedi",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Fedi",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Fedi",
+      "source": "https://btcpp.dev/api/v1/conferences/ba24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Fedi",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Fedi",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Fedi",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Fedi",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa26/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Fedi",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Fedi",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Fedi",
+      "source": "https://btcpp.dev/api/v1/conferences/taipei/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Fedimint",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Fedimint",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin23/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Fedimint",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Fedimint",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Fedimint",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Fedimint",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Fee estimation",
+      "source": "https://bitcoinops.org/en/topics/fee-estimation/",
+      "kind": "topic"
+    },
+    {
+      "term": "Fee sniping",
+      "source": "https://bitcoinops.org/en/topics/fee-sniping/",
+      "kind": "topic"
+    },
+    {
+      "term": "Fee sourcing",
+      "source": "https://bitcoinops.org/en/topics/fee-sourcing/",
+      "kind": "topic"
+    },
+    {
+      "term": "Fee sponsorship",
+      "source": "https://bitcoinops.org/en/topics/fee-sponsorship/",
+      "kind": "topic"
+    },
+    {
+      "term": "Felix Weis",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Femi Longe",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Fernando Ledesma Perez",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Fiamma",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Fidel Otieno",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Fidelity's Bitcoin Mining Team",
+      "source": "https://btcpp.dev/api/v1/conferences/durham/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Filip Baturan",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Flash",
+      "source": "https://btcpp.dev/api/v1/conferences/ba24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Flood and loot",
+      "source": "https://bitcoinops.org/en/topics/expiration-floods/",
+      "kind": "topic"
+    },
+    {
+      "term": "flox",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Flux",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Fold / PlebLab",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Forced expiration spam",
+      "source": "https://bitcoinops.org/en/topics/expiration-floods/",
+      "kind": "topic"
+    },
+    {
+      "term": "Foundry",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Foundry Digital",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Francisco Calderón",
+      "source": "https://btcpp.dev/api/v1/conferences/ba24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Francisco Calderón",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "frankomosh",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Free relay",
+      "source": "https://bitcoinops.org/en/topics/free-relay/",
+      "kind": "topic"
+    },
+    {
+      "term": "Freelancer (QR Snap) - Likely contacted for Mempool.space & MARA",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "FromA2B",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "FromA2B",
+      "source": "https://btcpp.dev/api/v1/conferences/vegas/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "FROSTR",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Frostsnap",
+      "source": "https://btcpp.dev/api/v1/conferences/taipei/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Fuji Labs",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Full-RBF",
+      "source": "https://bitcoinops.org/en/topics/replace-by-fee/",
+      "kind": "topic"
+    },
+    {
+      "term": "Furzy",
+      "source": "https://btcpp.dev/api/v1/conferences/ba24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Gap limits",
+      "source": "https://bitcoinops.org/en/topics/gap-limits/",
+      "kind": "topic"
+    },
+    {
+      "term": "Generic signmessage",
+      "source": "https://bitcoinops.org/en/topics/generic-signmessage/",
+      "kind": "topic"
+    },
+    {
+      "term": "George",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Geyser",
+      "source": "https://btcpp.dev/api/v1/conferences/ba24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "GG",
+      "source": "https://btcpp.dev/api/v1/conferences/taipei/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Gio Galt",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Gio Galt",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "gitgab19",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Gitian",
+      "source": "https://bitcoinops.org/en/topics/reproducible-builds/",
+      "kind": "topic"
+    },
+    {
+      "term": "Glittr",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "glozow",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "glozow",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Godefroid Chapelle",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Gossip (LN)",
+      "source": "https://bitcoinops.org/en/topics/channel-announcements/",
+      "kind": "topic"
+    },
+    {
+      "term": "Grant",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Greg Heartsfield",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Gregory Sanders",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "gudnuf",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Guix",
+      "source": "https://bitcoinops.org/en/topics/reproducible-builds/",
+      "kind": "topic"
+    },
+    {
+      "term": "Gustavo Stingelin",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Hadi Alamdar",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Half aggregation",
+      "source": "https://bitcoinops.org/en/topics/cross-input-signature-aggregation/",
+      "kind": "topic"
+    },
+    {
+      "term": "Hardware wallet interface (HWI)",
+      "source": "https://bitcoinops.org/en/topics/hwi/",
+      "kind": "topic"
+    },
+    {
+      "term": "Hash Time Locked Contract (HTLC)",
+      "source": "https://bitcoinops.org/en/topics/htlc/",
+      "kind": "topic"
+    },
+    {
+      "term": "Hashpool",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "HD key generation",
+      "source": "https://bitcoinops.org/en/topics/hd-key-generation/",
+      "kind": "topic"
+    },
+    {
+      "term": "HD wallets",
+      "source": "https://bitcoinops.org/en/topics/hd-key-generation/",
+      "kind": "topic"
+    },
+    {
+      "term": "Hernan",
+      "source": "https://btcpp.dev/api/v1/conferences/ba24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Hidden destinations",
+      "source": "https://bitcoinops.org/en/topics/rendez-vous-routing/",
+      "kind": "topic"
+    },
+    {
+      "term": "Hiro Systems",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Hold invoices",
+      "source": "https://bitcoinops.org/en/topics/hold-invoices/",
+      "kind": "topic"
+    },
+    {
+      "term": "Hoseki",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "HRF",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "HTLC endorsement",
+      "source": "https://bitcoinops.org/en/topics/htlc-endorsement/",
+      "kind": "topic"
+    },
+    {
+      "term": "Hubertus Hofkirchner",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Hubertus Hofkirchner",
+      "source": "https://btcpp.dev/api/v1/conferences/vienna/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Hunter Beast",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Hunter Beast",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Hynek",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "I2P",
+      "source": "https://bitcoinops.org/en/topics/anonymity-networks/",
+      "kind": "topic"
+    },
+    {
+      "term": "Ilya Evdokimov",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Inbound forwarding fees",
+      "source": "https://bitcoinops.org/en/topics/inbound-forwarding-fees/",
+      "kind": "topic"
+    },
+    {
+      "term": "Independent",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Independent",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Independent",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "independent",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Independent",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Independent",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Independent",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Independent",
+      "source": "https://btcpp.dev/api/v1/conferences/toronto/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Individual",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Interactive funding protocol",
+      "source": "https://bitcoinops.org/en/topics/dual-funding/",
+      "kind": "topic"
+    },
+    {
+      "term": "Invity",
+      "source": "https://btcpp.dev/api/v1/conferences/vienna/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "IPF/Marmot",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "IroncladDev",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Irreducible",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Isabel Foxen Duke",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Isabel Foxen Duke",
+      "source": "https://btcpp.dev/api/v1/conferences/toronto/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Jake",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Jake Hamilton",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "James Pierog",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "James Pierog",
+      "source": "https://btcpp.dev/api/v1/conferences/toronto/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Jameson Lopp",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Janusz",
+      "source": "https://btcpp.dev/api/v1/conferences/vegas/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "jaonoctus",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "jaonoctus",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "jaonoctus",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Jarol",
+      "source": "https://btcpp.dev/api/v1/conferences/atx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Jason Hughes",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Javier Vargas",
+      "source": "https://btcpp.dev/api/v1/conferences/cdmx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Javier ₿astard",
+      "source": "https://btcpp.dev/api/v1/conferences/cdmx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Jay Beddict",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Jeff",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Jeff Czyz",
+      "source": "https://btcpp.dev/api/v1/conferences/atx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Jeff Czyz",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Jeff Czyz",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Jeff Gardner",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Jeff Gardner",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Jeremy Rubin",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Jeremy Rubin",
+      "source": "https://btcpp.dev/api/v1/conferences/vegas/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Jerry Qian",
+      "source": "https://btcpp.dev/api/v1/conferences/toronto/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Jesse Posner",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Jesse Shrader",
+      "source": "https://btcpp.dev/api/v1/conferences/atx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Jesse Shrader",
+      "source": "https://btcpp.dev/api/v1/conferences/ba24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Jesse Shrader",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Jesus Najera",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Jim Posen",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Jimmy Song",
+      "source": "https://btcpp.dev/api/v1/conferences/atx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Jimmy Zhang",
+      "source": "https://btcpp.dev/api/v1/conferences/taipei/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Jin",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Joao Leal",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Jodom",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Jodom",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Joe Miyamoto",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Johan T. Halseth",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "John Cantrell",
+      "source": "https://btcpp.dev/api/v1/conferences/atx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "John Galt",
+      "source": "https://btcpp.dev/api/v1/conferences/taipei/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "John Light",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "John Osezele",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "johnny9",
+      "source": "https://btcpp.dev/api/v1/conferences/durham/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "JoinMarket NG",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Joinpools",
+      "source": "https://bitcoinops.org/en/topics/joinpools/",
+      "kind": "topic"
+    },
+    {
+      "term": "Jonas Nick",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Jonathan Harvey-Buschel",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Jos Lazet",
+      "source": "https://btcpp.dev/api/v1/conferences/vienna/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "joschisan",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "joschisan",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Jose Storopoli",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Jose Storopoli",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Josh Doman",
+      "source": "https://btcpp.dev/api/v1/conferences/durham/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Josh Doman",
+      "source": "https://btcpp.dev/api/v1/conferences/toronto/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Joshua Aruokhai",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Juan Carlos",
+      "source": "https://btcpp.dev/api/v1/conferences/cdmx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Julian Moik",
+      "source": "https://btcpp.dev/api/v1/conferences/toronto/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Julien Urraca",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Julien Urraca",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Julien Urraca",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Junseth",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Just-In-Time (JIT) channels",
+      "source": "https://bitcoinops.org/en/topics/jit-channels/",
+      "kind": "topic"
+    },
+    {
+      "term": "Just-in-time (JIT) routing",
+      "source": "https://bitcoinops.org/en/topics/jit-routing/",
+      "kind": "topic"
+    },
+    {
+      "term": "Justin",
+      "source": "https://btcpp.dev/api/v1/conferences/vegas/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Justin Moeller",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Justin Moeller",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Justin Moon",
+      "source": "https://btcpp.dev/api/v1/conferences/atx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Justin Moon",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Justin Moon",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "KaleidoSwap",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Kelvin Isievwore",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Ken Sedgwick",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Kent Halliburton",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Kevin Loaec",
+      "source": "https://btcpp.dev/api/v1/conferences/taipei/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Keysend",
+      "source": "https://bitcoinops.org/en/topics/spontaneous-payments/",
+      "kind": "topic"
+    },
+    {
+      "term": "Kgothatso Ngako",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "KIM CHANGHAK",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Kindred replace by fee",
+      "source": "https://bitcoinops.org/en/topics/kindred-replace-by-fee/",
+      "kind": "topic"
+    },
+    {
+      "term": "Knut Svanholm",
+      "source": "https://btcpp.dev/api/v1/conferences/vienna/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Kody Low",
+      "source": "https://btcpp.dev/api/v1/conferences/atx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Kody Low",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Kody Low",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Koty Auditore",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Kruw",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Kruw",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Krux",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Kulpreet Singh (jungly)",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Kulpreet Singh (jungly)",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Kulpreet Singh (jungly)",
+      "source": "https://btcpp.dev/api/v1/conferences/vienna/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Kyle Olney",
+      "source": "https://btcpp.dev/api/v1/conferences/vegas/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "La Crypta",
+      "source": "https://btcpp.dev/api/v1/conferences/ba24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Lakshya Singh",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Large channels",
+      "source": "https://bitcoinops.org/en/topics/large-channels/",
+      "kind": "topic"
+    },
+    {
+      "term": "LayerTwo Labs",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Ledger",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Ledger",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Lefteris & Tacio",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "leito",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Lemniscate Media",
+      "source": "https://btcpp.dev/api/v1/conferences/vienna/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Leonardo",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Lexe",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Liam Eagen",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Liam Eagen",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Libminisketch",
+      "source": "https://bitcoinops.org/en/topics/minisketch/",
+      "kind": "topic"
+    },
+    {
+      "term": "libreria de satoshi",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Lightning Addresses",
+      "source": "https://bitcoinops.org/en/topics/lnurl/",
+      "kind": "topic"
+    },
+    {
+      "term": "Lightning Labs",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Lightning Labs",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Lightning Labs",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Lightrider",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Lightspark",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Linky",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Liquidity advertisements",
+      "source": "https://bitcoinops.org/en/topics/liquidity-advertisements/",
+      "kind": "topic"
+    },
+    {
+      "term": "Lloyd Fournier",
+      "source": "https://btcpp.dev/api/v1/conferences/taipei/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "LN Markets",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "LN-Penalty",
+      "source": "https://bitcoinops.org/en/topics/ln-penalty/",
+      "kind": "topic"
+    },
+    {
+      "term": "LN-Symmetry",
+      "source": "https://bitcoinops.org/en/topics/eltoo/",
+      "kind": "topic"
+    },
+    {
+      "term": "lnbits.com nostr.com",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin23/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "LNPlay",
+      "source": "https://btcpp.dev/api/v1/conferences/ba24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "LNURL",
+      "source": "https://bitcoinops.org/en/topics/lnurl/",
+      "kind": "topic"
+    },
+    {
+      "term": "Localhost Research",
+      "source": "https://btcpp.dev/api/v1/conferences/vegas/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "lollerfirst",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Lorenzo Maturano",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Low-r grinding",
+      "source": "https://bitcoinops.org/en/topics/low-r-grinding/",
+      "kind": "topic"
+    },
+    {
+      "term": "Lucas Ferreira",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Luis Chavez Quevedo",
+      "source": "https://btcpp.dev/api/v1/conferences/ba24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Luis Schwab",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Luke Dashjr",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Luke de Wolf",
+      "source": "https://btcpp.dev/api/v1/conferences/vienna/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "LX",
+      "source": "https://btcpp.dev/api/v1/conferences/vegas/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "lx.dev",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "lxdev",
+      "source": "https://btcpp.dev/api/v1/conferences/vienna/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "M Sean Gilligan",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "m0wer",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Machankura",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "MARA",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Marcello Pinsdorf",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Marcello Pinsdorf",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Marco Argentieri (tiero)",
+      "source": "https://btcpp.dev/api/v1/conferences/atx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Marco Argentieri (tiero)",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Marco Argentieri (tiero)",
+      "source": "https://btcpp.dev/api/v1/conferences/vienna/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Marek Feder",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Mariano Perez Rodriguez",
+      "source": "https://btcpp.dev/api/v1/conferences/ba24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Markus Schofnegger",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Markus Schofnegger",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Marmot & White Noise",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa26/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Martin Arts",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Martin Jonas",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Marvin Charles",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Mary Kate Fain",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "MAST",
+      "source": "https://bitcoinops.org/en/topics/mast/",
+      "kind": "topic"
+    },
+    {
+      "term": "Matouš Ledvina",
+      "source": "https://btcpp.dev/api/v1/conferences/vienna/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "MATT",
+      "source": "https://bitcoinops.org/en/topics/matt/",
+      "kind": "topic"
+    },
+    {
+      "term": "Matt Allen",
+      "source": "https://btcpp.dev/api/v1/conferences/durham/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Matt Corallo",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Matt Corallo",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Matthew",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Matthew Croughan",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Matthew Ramsden",
+      "source": "https://btcpp.dev/api/v1/conferences/toronto/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Matthew Vuk",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Matthew Vuk",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Matthew Vuk",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Matthew Vuk",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Matthew Vuk",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Matthew Vuk",
+      "source": "https://btcpp.dev/api/v1/conferences/toronto/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Matthew Vuk",
+      "source": "https://btcpp.dev/api/v1/conferences/vegas/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Matthew Vuk",
+      "source": "https://btcpp.dev/api/v1/conferences/vienna/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Matthew Zipkin",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Maurice Poirrier",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Maurice Poirrier",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Mavapay",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Max Fang",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Max Hillebrand",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Max Hillebrand",
+      "source": "https://btcpp.dev/api/v1/conferences/cdmx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Max Hillebrand",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Max Hillebrand",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Max Hillebrand",
+      "source": "https://btcpp.dev/api/v1/conferences/vienna/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Megasley",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Merkle tree vulnerabilities",
+      "source": "https://bitcoinops.org/en/topics/merkle-tree-vulnerabilities/",
+      "kind": "topic"
+    },
+    {
+      "term": "Micaiah Reid",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Michael Blankenship",
+      "source": "https://btcpp.dev/api/v1/conferences/ba24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Michael Blankenship",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Michael Evans",
+      "source": "https://btcpp.dev/api/v1/conferences/toronto/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Michael Hassard",
+      "source": "https://btcpp.dev/api/v1/conferences/toronto/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Michael Markle",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Michael Zaikin",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Michael1011",
+      "source": "https://btcpp.dev/api/v1/conferences/ba24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Michael1011",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Michael1011",
+      "source": "https://btcpp.dev/api/v1/conferences/vienna/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Mike Tolkachev",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Mikey",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Miniscript",
+      "source": "https://bitcoinops.org/en/topics/miniscript/",
+      "kind": "topic"
+    },
+    {
+      "term": "Minisketch",
+      "source": "https://bitcoinops.org/en/topics/minisketch/",
+      "kind": "topic"
+    },
+    {
+      "term": "Minmo",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Minseok Song",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Misha Komarov",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Misha Komarov",
+      "source": "https://btcpp.dev/api/v1/conferences/vegas/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Mo Harchegani",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Mogashni Naidoo",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Moritz",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Mostro",
+      "source": "https://btcpp.dev/api/v1/conferences/ba24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Mostro",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Mostro",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa26/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Mubarak",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Multipart payments",
+      "source": "https://bitcoinops.org/en/topics/multipath-payments/",
+      "kind": "topic"
+    },
+    {
+      "term": "Multipath payments",
+      "source": "https://bitcoinops.org/en/topics/multipath-payments/",
+      "kind": "topic"
+    },
+    {
+      "term": "Murch",
+      "source": "https://btcpp.dev/api/v1/conferences/atx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "MuSig",
+      "source": "https://bitcoinops.org/en/topics/musig/",
+      "kind": "topic"
+    },
+    {
+      "term": "Mutiny",
+      "source": "https://btcpp.dev/api/v1/conferences/atx22/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Mutiny",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Mykyta Tymko",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Mykyta Tymko",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "N/A",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "nadanada.me",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Nadav Kohen",
+      "source": "https://btcpp.dev/api/v1/conferences/atx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Nadav Kohen",
+      "source": "https://btcpp.dev/api/v1/conferences/toronto/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Naiyoma",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Naiyoma",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Nate",
+      "source": "https://btcpp.dev/api/v1/conferences/atx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Native segwit address",
+      "source": "https://bitcoinops.org/en/topics/bech32/",
+      "kind": "topic"
+    },
+    {
+      "term": "Neutrino protocol",
+      "source": "https://bitcoinops.org/en/topics/compact-block-filters/",
+      "kind": "topic"
+    },
+    {
+      "term": "Ngu Services LLC",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Ngu Services LLC",
+      "source": "https://btcpp.dev/api/v1/conferences/vegas/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "ngx_l402",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Nick Farrow",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Nick Farrow",
+      "source": "https://btcpp.dev/api/v1/conferences/taipei/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Nick Slaney",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Nickolas Goline",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Nickolas Goline",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Nico Preti",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Nico Preti",
+      "source": "https://btcpp.dev/api/v1/conferences/ba24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Nico Preti",
+      "source": "https://btcpp.dev/api/v1/conferences/cdmx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Nicolas Dorier",
+      "source": "https://btcpp.dev/api/v1/conferences/taipei/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "niftynei",
+      "source": "https://btcpp.dev/api/v1/conferences/atx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "niftynei",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "niftynei",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "niftynei",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "niftynei",
+      "source": "https://btcpp.dev/api/v1/conferences/ba24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "niftynei",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "niftynei",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "niftynei",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "niftynei",
+      "source": "https://btcpp.dev/api/v1/conferences/cdmx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "niftynei",
+      "source": "https://btcpp.dev/api/v1/conferences/durham/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "niftynei",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "niftynei",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "niftynei",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "niftynei",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "niftynei",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "niftynei",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "niftynei",
+      "source": "https://btcpp.dev/api/v1/conferences/taipei/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "niftynei",
+      "source": "https://btcpp.dev/api/v1/conferences/toronto/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "niftynei",
+      "source": "https://btcpp.dev/api/v1/conferences/vegas/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "niftynei",
+      "source": "https://btcpp.dev/api/v1/conferences/vienna/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "nix-bitcoin",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin23/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "nix.how",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin23/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "no affiliations",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "NodeMonkes",
+      "source": "https://btcpp.dev/api/v1/conferences/vienna/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "NTT DATA",
+      "source": "https://btcpp.dev/api/v1/conferences/vienna/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Nutmix",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Nym Technologies",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Nymius",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Oblivious shares",
+      "source": "https://bitcoinops.org/en/topics/block-withholding/",
+      "kind": "topic"
+    },
+    {
+      "term": "OCEAN",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Offers",
+      "source": "https://bitcoinops.org/en/topics/offers/",
+      "kind": "topic"
+    },
+    {
+      "term": "Ojok Emmanuel Nsubuga",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Olaoluwa Osuntokun",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Oleg Andreev",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Oleksandr Kurbatov",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Oleksandr Kurbatov",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Onion messages",
+      "source": "https://bitcoinops.org/en/topics/onion-messages/",
+      "kind": "topic"
+    },
+    {
+      "term": "OP_CAT",
+      "source": "https://bitcoinops.org/en/topics/op_cat/",
+      "kind": "topic"
+    },
+    {
+      "term": "OP_CHECKCONTRACTVERIFY",
+      "source": "https://bitcoinops.org/en/topics/matt/",
+      "kind": "topic"
+    },
+    {
+      "term": "OP_CHECKSIGFROMSTACK",
+      "source": "https://bitcoinops.org/en/topics/op_checksigfromstack/",
+      "kind": "topic"
+    },
+    {
+      "term": "OP_CHECKTEMPLATEVERIFY",
+      "source": "https://bitcoinops.org/en/topics/op_checktemplateverify/",
+      "kind": "topic"
+    },
+    {
+      "term": "OP_CODESEPARATOR",
+      "source": "https://bitcoinops.org/en/topics/op_codeseparator/",
+      "kind": "topic"
+    },
+    {
+      "term": "Open Source @ NYDIG",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "OpenSats",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin23/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "OpenSats",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "OpenSats",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "OpenSats",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa26/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "OpenSats",
+      "source": "https://btcpp.dev/api/v1/conferences/taipei/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "OpenTimestamps",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "OpenTimestamps",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "OpenTimestamps",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "OpenTimestamps",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "OpenTimestamps",
+      "source": "https://btcpp.dev/api/v1/conferences/toronto/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "OpenTimestamps",
+      "source": "https://btcpp.dev/api/v1/conferences/vegas/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Opt-in Replace-by-Fee",
+      "source": "https://bitcoinops.org/en/topics/replace-by-fee/",
+      "kind": "topic"
+    },
+    {
+      "term": "OPTN Labs",
+      "source": "https://btcpp.dev/api/v1/conferences/toronto/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Ordinals Project",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Ordo Ordinalium Computationis Formae Fidelis, Concentus Zenla",
+      "source": "https://btcpp.dev/api/v1/conferences/toronto/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Oren Zomer",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Oren Zomer",
+      "source": "https://btcpp.dev/api/v1/conferences/taipei/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Orkun Mahir Kılıç",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Orkun Mahir Kılıç",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Oscar Lafarga",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Oscar Lafarga",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "OSGuild",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Oskar Thorén",
+      "source": "https://btcpp.dev/api/v1/conferences/taipei/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Out-of-band fees",
+      "source": "https://bitcoinops.org/en/topics/out-of-band-fees/",
+      "kind": "topic"
+    },
+    {
+      "term": "Output linking",
+      "source": "https://bitcoinops.org/en/topics/output-linking/",
+      "kind": "topic"
+    },
+    {
+      "term": "Output script descriptors",
+      "source": "https://bitcoinops.org/en/topics/output-script-descriptors/",
+      "kind": "topic"
+    },
+    {
+      "term": "Overt ASICBoost",
+      "source": "https://bitcoinops.org/en/topics/asicboost/",
+      "kind": "topic"
+    },
+    {
+      "term": "P2Poolv2",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Pablo Greco",
+      "source": "https://btcpp.dev/api/v1/conferences/ba24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Pablo Greco",
+      "source": "https://btcpp.dev/api/v1/conferences/toronto/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Package relay",
+      "source": "https://bitcoinops.org/en/topics/package-relay/",
+      "kind": "topic"
+    },
+    {
+      "term": "Pacman",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Pacman",
+      "source": "https://btcpp.dev/api/v1/conferences/toronto/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Parker Worthington",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Partially signed bitcoin transactions",
+      "source": "https://bitcoinops.org/en/topics/psbt/",
+      "kind": "topic"
+    },
+    {
+      "term": "Patricia",
+      "source": "https://btcpp.dev/api/v1/conferences/vegas/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Paul",
+      "source": "https://btcpp.dev/api/v1/conferences/atx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Paul",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Paul Sztorc",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Paul Sztorc",
+      "source": "https://btcpp.dev/api/v1/conferences/toronto/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Pavol Rusnak",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Pay-to-Anchor (P2A)",
+      "source": "https://bitcoinops.org/en/topics/ephemeral-anchors/",
+      "kind": "topic"
+    },
+    {
+      "term": "Pay-to-Contract (P2C) protocols",
+      "source": "https://bitcoinops.org/en/topics/pay-to-contract-outputs/",
+      "kind": "topic"
+    },
+    {
+      "term": "Pay-to-EndPoint",
+      "source": "https://bitcoinops.org/en/topics/payjoin/",
+      "kind": "topic"
+    },
+    {
+      "term": "Payjoin",
+      "source": "https://bitcoinops.org/en/topics/payjoin/",
+      "kind": "topic"
+    },
+    {
+      "term": "Payjoin",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Payjoin Dev Kit",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Payjoin Foundation",
+      "source": "https://btcpp.dev/api/v1/conferences/taipei/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Payment batching",
+      "source": "https://bitcoinops.org/en/topics/payment-batching/",
+      "kind": "topic"
+    },
+    {
+      "term": "Payment pools",
+      "source": "https://bitcoinops.org/en/topics/joinpools/",
+      "kind": "topic"
+    },
+    {
+      "term": "Payment probes",
+      "source": "https://bitcoinops.org/en/topics/payment-probes/",
+      "kind": "topic"
+    },
+    {
+      "term": "Payment secrets",
+      "source": "https://bitcoinops.org/en/topics/payment-secrets/",
+      "kind": "topic"
+    },
+    {
+      "term": "Pedro Prete",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Peer storage",
+      "source": "https://bitcoinops.org/en/topics/peer-storage/",
+      "kind": "topic"
+    },
+    {
+      "term": "Periwinkle Doerfler",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Peter Neuroth",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Peter Neuroth",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Peter Todd",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Peter Todd",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Peter Todd",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Peter Todd",
+      "source": "https://btcpp.dev/api/v1/conferences/cdmx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Peter Todd",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Peter Todd",
+      "source": "https://btcpp.dev/api/v1/conferences/toronto/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Peter Todd",
+      "source": "https://btcpp.dev/api/v1/conferences/vegas/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Piccolo",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Pieter Wuille",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Pim Keer",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Pleb Underground",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "plebhash",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "plebhash",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "plebhash",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Pleblab",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Point Time Locked Contracts (PTLCs)",
+      "source": "https://bitcoinops.org/en/topics/ptlc/",
+      "kind": "topic"
+    },
+    {
+      "term": "Pooled mining",
+      "source": "https://bitcoinops.org/en/topics/pooled-mining/",
+      "kind": "topic"
+    },
+    {
+      "term": "Portal technologies Inc",
+      "source": "https://btcpp.dev/api/v1/conferences/taipei/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "PortlandHODL",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Post-quantum cryptography",
+      "source": "https://bitcoinops.org/en/topics/quantum-resistance/",
+      "kind": "topic"
+    },
+    {
+      "term": "Private channels",
+      "source": "https://bitcoinops.org/en/topics/unannounced-channels/",
+      "kind": "topic"
+    },
+    {
+      "term": "Probabilistic payments",
+      "source": "https://bitcoinops.org/en/topics/probabilistic-payments/",
+      "kind": "topic"
+    },
+    {
+      "term": "Probing",
+      "source": "https://bitcoinops.org/en/topics/payment-probes/",
+      "kind": "topic"
+    },
+    {
+      "term": "Project Eleven",
+      "source": "https://btcpp.dev/api/v1/conferences/vegas/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Proof of payment",
+      "source": "https://bitcoinops.org/en/topics/proof-of-payment/",
+      "kind": "topic"
+    },
+    {
+      "term": "Proof of reserves",
+      "source": "https://bitcoinops.org/en/topics/proof-of-reserves/",
+      "kind": "topic"
+    },
+    {
+      "term": "Proofs of discrete log equivalency (PODLE)",
+      "source": "https://bitcoinops.org/en/topics/discrete-log-equivalency/",
+      "kind": "topic"
+    },
+    {
+      "term": "PSBT",
+      "source": "https://bitcoinops.org/en/topics/psbt/",
+      "kind": "topic"
+    },
+    {
+      "term": "Psifour",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "qlrd",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Quantum resistance",
+      "source": "https://bitcoinops.org/en/topics/quantum-resistance/",
+      "kind": "topic"
+    },
+    {
+      "term": "Rademenez",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Rahim Taghizadegan",
+      "source": "https://btcpp.dev/api/v1/conferences/vienna/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Ramon Amela Milian",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Ramsès Fernàndez",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Randy Naar",
+      "source": "https://btcpp.dev/api/v1/conferences/atx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Randy Naar",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Randy Naar",
+      "source": "https://btcpp.dev/api/v1/conferences/ba24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Randy Naar",
+      "source": "https://btcpp.dev/api/v1/conferences/cdmx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "RaspiBlitz",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Raul Laprida",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Redundant overpayments",
+      "source": "https://bitcoinops.org/en/topics/redundant-overpayments/",
+      "kind": "topic"
+    },
+    {
+      "term": "RegularMarek",
+      "source": "https://btcpp.dev/api/v1/conferences/vienna/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Relai",
+      "source": "https://btcpp.dev/api/v1/conferences/vienna/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "relayk.it",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Rendez-vous routing",
+      "source": "https://bitcoinops.org/en/topics/rendez-vous-routing/",
+      "kind": "topic"
+    },
+    {
+      "term": "Rene Pickhardt",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Rene Pickhardt",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Rene Pickhardt",
+      "source": "https://btcpp.dev/api/v1/conferences/vienna/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Replace-by-fee (RBF)",
+      "source": "https://bitcoinops.org/en/topics/replace-by-fee/",
+      "kind": "topic"
+    },
+    {
+      "term": "Replacement cycling",
+      "source": "https://bitcoinops.org/en/topics/replacement-cycling/",
+      "kind": "topic"
+    },
+    {
+      "term": "Reproducible builds",
+      "source": "https://bitcoinops.org/en/topics/reproducible-builds/",
+      "kind": "topic"
+    },
+    {
+      "term": "Responsible disclosures",
+      "source": "https://bitcoinops.org/en/topics/responsible-disclosures/",
+      "kind": "topic"
+    },
+    {
+      "term": "Reuse avoidance",
+      "source": "https://bitcoinops.org/en/topics/output-linking/",
+      "kind": "topic"
+    },
+    {
+      "term": "RGB",
+      "source": "https://bitcoinops.org/en/topics/client-side-validation/",
+      "kind": "topic"
+    },
+    {
+      "term": "Rigly",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Rigly.io",
+      "source": "https://btcpp.dev/api/v1/conferences/ba24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Rijndael",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Rita Anene",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "RITREK",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "RITREK",
+      "source": "https://btcpp.dev/api/v1/conferences/taipei/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Rob Hamilton",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Rob Hamilton",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Rob Warren",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Robert Netzke",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Robin Linus",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Roland Bewick",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Rootstock",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Rootstock // IOV Labs",
+      "source": "https://btcpp.dev/api/v1/conferences/ba24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Rootstock Labs",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Route blinding",
+      "source": "https://bitcoinops.org/en/topics/rendez-vous-routing/",
+      "kind": "topic"
+    },
+    {
+      "term": "routstr",
+      "source": "https://btcpp.dev/api/v1/conferences/taipei/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Russell O’Connor",
+      "source": "https://btcpp.dev/api/v1/conferences/toronto/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Rusty Russell",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Rusty Russell",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Rusty Russell",
+      "source": "https://btcpp.dev/api/v1/conferences/vienna/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Ryan Kuester",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Ryan Loomba",
+      "source": "https://btcpp.dev/api/v1/conferences/atx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Ryta",
+      "source": "https://btcpp.dev/api/v1/conferences/vegas/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Sabina Waithira Gitau",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Sadiq Rabiu",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Sagun Garg",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Salvatore Ingala",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Salvatore Ingala",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "sam",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "sam",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Sanket Kanjalkar",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "SatoshiLabs",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin23/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Satoshipay.me",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "saunter",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Sazmining",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Schnorr signatures",
+      "source": "https://bitcoinops.org/en/topics/schnorr-signatures/",
+      "kind": "topic"
+    },
+    {
+      "term": "scholarium",
+      "source": "https://btcpp.dev/api/v1/conferences/vienna/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Scott Duke Kominers",
+      "source": "https://btcpp.dev/api/v1/conferences/vienna/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Scriptless multisignatures",
+      "source": "https://bitcoinops.org/en/topics/multisignature/",
+      "kind": "topic"
+    },
+    {
+      "term": "Scriptless scripts",
+      "source": "https://bitcoinops.org/en/topics/adaptor-signatures/",
+      "kind": "topic"
+    },
+    {
+      "term": "Sean Ryan",
+      "source": "https://btcpp.dev/api/v1/conferences/durham/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Second",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Second",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa26/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Second",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Second",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Second",
+      "source": "https://btcpp.dev/api/v1/conferences/toronto/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Second",
+      "source": "https://btcpp.dev/api/v1/conferences/vegas/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Second",
+      "source": "https://btcpp.dev/api/v1/conferences/vienna/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Security Engineer, Brink",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa26/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Segregated witness",
+      "source": "https://bitcoinops.org/en/topics/segregated-witness/",
+      "kind": "topic"
+    },
+    {
+      "term": "Self",
+      "source": "https://btcpp.dev/api/v1/conferences/toronto/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Selfish mining",
+      "source": "https://bitcoinops.org/en/topics/selfish-mining/",
+      "kind": "topic"
+    },
+    {
+      "term": "Sergio Lerner",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Sergio Lerner",
+      "source": "https://btcpp.dev/api/v1/conferences/ba24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Sergio Lerner",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Setor",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "sha2fiddy",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "shantaram",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Shehu",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Shielded CSV",
+      "source": "https://bitcoinops.org/en/topics/client-side-validation/",
+      "kind": "topic"
+    },
+    {
+      "term": "Shinobi",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Shinobi",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Shopstr",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "shroominic",
+      "source": "https://btcpp.dev/api/v1/conferences/taipei/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Sibling eviction",
+      "source": "https://bitcoinops.org/en/topics/kindred-replace-by-fee/",
+      "kind": "topic"
+    },
+    {
+      "term": "Side channels",
+      "source": "https://bitcoinops.org/en/topics/side-channels/",
+      "kind": "topic"
+    },
+    {
+      "term": "Sidechains",
+      "source": "https://bitcoinops.org/en/topics/sidechains/",
+      "kind": "topic"
+    },
+    {
+      "term": "SIGHASH_ANYPREVOUT",
+      "source": "https://bitcoinops.org/en/topics/sighash_anyprevout/",
+      "kind": "topic"
+    },
+    {
+      "term": "SIGHASH_NOINPUT",
+      "source": "https://bitcoinops.org/en/topics/sighash_anyprevout/",
+      "kind": "topic"
+    },
+    {
+      "term": "Signature adaptors",
+      "source": "https://bitcoinops.org/en/topics/adaptor-signatures/",
+      "kind": "topic"
+    },
+    {
+      "term": "Signature grinding",
+      "source": "https://bitcoinops.org/en/topics/low-r-grinding/",
+      "kind": "topic"
+    },
+    {
+      "term": "Signer delegation",
+      "source": "https://bitcoinops.org/en/topics/signer-delegation/",
+      "kind": "topic"
+    },
+    {
+      "term": "Signet",
+      "source": "https://bitcoinops.org/en/topics/signet/",
+      "kind": "topic"
+    },
+    {
+      "term": "Signmessage",
+      "source": "https://bitcoinops.org/en/topics/generic-signmessage/",
+      "kind": "topic"
+    },
+    {
+      "term": "Silent payments",
+      "source": "https://bitcoinops.org/en/topics/silent-payments/",
+      "kind": "topic"
+    },
+    {
+      "term": "Silent Payments",
+      "source": "https://btcpp.dev/api/v1/conferences/taipei/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Simanta Gautam",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Simple Steve",
+      "source": "https://btcpp.dev/api/v1/conferences/durham/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Simple Steve",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Simple taproot channels",
+      "source": "https://bitcoinops.org/en/topics/simple-taproot-channels/",
+      "kind": "topic"
+    },
+    {
+      "term": "Simplicity",
+      "source": "https://bitcoinops.org/en/topics/simplicity/",
+      "kind": "topic"
+    },
+    {
+      "term": "Simplified commitments",
+      "source": "https://bitcoinops.org/en/topics/anchor-outputs/",
+      "kind": "topic"
+    },
+    {
+      "term": "Simplified multipath payments",
+      "source": "https://bitcoinops.org/en/topics/multipath-payments/",
+      "kind": "topic"
+    },
+    {
+      "term": "Sjors Provoost",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Skot",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Skot",
+      "source": "https://btcpp.dev/api/v1/conferences/durham/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Soapbox",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Soapbox",
+      "source": "https://btcpp.dev/api/v1/conferences/taipei/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Soapbox Technology LLC",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Soft fork activation",
+      "source": "https://bitcoinops.org/en/topics/soft-fork-activation/",
+      "kind": "topic"
+    },
+    {
+      "term": "Sonkeng Maldini",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Sovryn",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "spacebear",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "spacebear",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Specter Association",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa26/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Spial",
+      "source": "https://btcpp.dev/api/v1/conferences/vegas/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Spiral",
+      "source": "https://btcpp.dev/api/v1/conferences/atx22/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Spiral",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Spiral",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Spiral",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Spiral",
+      "source": "https://btcpp.dev/api/v1/conferences/ba24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Spiral",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Spiral",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Spiral",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "spiral",
+      "source": "https://btcpp.dev/api/v1/conferences/vienna/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Spiral Grantee (I do not work for them - I am just a grantee)",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Spiral/OpenSats Grantee",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Splicing",
+      "source": "https://bitcoinops.org/en/topics/splicing/",
+      "kind": "topic"
+    },
+    {
+      "term": "Spontaneous payments",
+      "source": "https://bitcoinops.org/en/topics/spontaneous-payments/",
+      "kind": "topic"
+    },
+    {
+      "term": "Stable Channels",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Stable Channels",
+      "source": "https://btcpp.dev/api/v1/conferences/taipei/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Stacker News",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Stark",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Starkware",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Statechains",
+      "source": "https://bitcoinops.org/en/topics/statechains/",
+      "kind": "topic"
+    },
+    {
+      "term": "Stateless invoices",
+      "source": "https://bitcoinops.org/en/topics/stateless-invoices/",
+      "kind": "topic"
+    },
+    {
+      "term": "Static channel backups",
+      "source": "https://bitcoinops.org/en/topics/static-channel-backups/",
+      "kind": "topic"
+    },
+    {
+      "term": "Stefano Pellegrini",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Stelios",
+      "source": "https://btcpp.dev/api/v1/conferences/ba24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Steve Lee",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Steven Roose",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Steven Roose",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Steven Roose",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Steven Roose",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Steven Roose",
+      "source": "https://btcpp.dev/api/v1/conferences/toronto/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Steven Roose",
+      "source": "https://btcpp.dev/api/v1/conferences/vienna/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "stratospher",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Stratum",
+      "source": "https://bitcoinops.org/en/topics/pooled-mining/",
+      "kind": "topic"
+    },
+    {
+      "term": "Stratum Reference Implementation (SRI)",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa26/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Stratum v2",
+      "source": "https://bitcoinops.org/en/topics/pooled-mining/",
+      "kind": "topic"
+    },
+    {
+      "term": "Stratum V2",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Stuckless payments",
+      "source": "https://bitcoinops.org/en/topics/redundant-overpayments/",
+      "kind": "topic"
+    },
+    {
+      "term": "stutxo",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "stutxo",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "stutxo",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Submarine swaps",
+      "source": "https://bitcoinops.org/en/topics/submarine-swaps/",
+      "kind": "topic"
+    },
+    {
+      "term": "Sulaiman Aminu Barkindo",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Super Testnet",
+      "source": "https://btcpp.dev/api/v1/conferences/atx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Super Testnet",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Super Testnet",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Super Testnet",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Super Testnet",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Super Testnet",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Super Testnet",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Super Testnet",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Swap-in Potentiam (SIP)",
+      "source": "https://bitcoinops.org/en/topics/swap-in-potentiam/",
+      "kind": "topic"
+    },
+    {
+      "term": "SwiftSync",
+      "source": "https://bitcoinops.org/en/topics/swiftsync/",
+      "kind": "topic"
+    },
+    {
+      "term": "symbll",
+      "source": "https://bitcoinops.org/en/topics/basic-bitcoin-lisp-language/",
+      "kind": "topic"
+    },
+    {
+      "term": "Sy⚡",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Tadge Dryja",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Tadge Dryja",
+      "source": "https://btcpp.dev/api/v1/conferences/toronto/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Taiwan BitDevs",
+      "source": "https://btcpp.dev/api/v1/conferences/taipei/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "takinbrrrr",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Talip",
+      "source": "https://btcpp.dev/api/v1/conferences/vienna/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Tanari",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Tando LTD",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Tapnob",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Taproot",
+      "source": "https://bitcoinops.org/en/topics/taproot/",
+      "kind": "topic"
+    },
+    {
+      "term": "Taproot Assets",
+      "source": "https://bitcoinops.org/en/topics/client-side-validation/",
+      "kind": "topic"
+    },
+    {
+      "term": "Taproot Wizards",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Tapscript",
+      "source": "https://bitcoinops.org/en/topics/tapscript/",
+      "kind": "topic"
+    },
+    {
+      "term": "Taro",
+      "source": "https://bitcoinops.org/en/topics/client-side-validation/",
+      "kind": "topic"
+    },
+    {
+      "term": "Testnet",
+      "source": "https://bitcoinops.org/en/topics/testnet/",
+      "kind": "topic"
+    },
+    {
+      "term": "Testnet3",
+      "source": "https://bitcoinops.org/en/topics/testnet/",
+      "kind": "topic"
+    },
+    {
+      "term": "Testnet4",
+      "source": "https://bitcoinops.org/en/topics/testnet/",
+      "kind": "topic"
+    },
+    {
+      "term": "Testnet5",
+      "source": "https://bitcoinops.org/en/topics/testnet/",
+      "kind": "topic"
+    },
+    {
+      "term": "Tether",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "thelab31",
+      "source": "https://btcpp.dev/api/v1/conferences/vienna/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "TheMhv",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Theophilus Isah",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "thesimplekid",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "thesimplekid",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Thomas Jeegers",
+      "source": "https://btcpp.dev/api/v1/conferences/vienna/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Thomas Voegtlin",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Threshold signature",
+      "source": "https://bitcoinops.org/en/topics/threshold-signature/",
+      "kind": "topic"
+    },
+    {
+      "term": "thunderbiscuit",
+      "source": "https://btcpp.dev/api/v1/conferences/toronto/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Time warp",
+      "source": "https://bitcoinops.org/en/topics/time-warp/",
+      "kind": "topic"
+    },
+    {
+      "term": "Timelocks",
+      "source": "https://bitcoinops.org/en/topics/timelocks/",
+      "kind": "topic"
+    },
+    {
+      "term": "Timeout trees",
+      "source": "https://bitcoinops.org/en/topics/timeout-trees/",
+      "kind": "topic"
+    },
+    {
+      "term": "Tobses",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Toll Gate",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Tony Cai",
+      "source": "https://btcpp.dev/api/v1/conferences/toronto/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Tony Giorgio",
+      "source": "https://btcpp.dev/api/v1/conferences/cdmx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Tony Klausing",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Tony Klausing",
+      "source": "https://btcpp.dev/api/v1/conferences/taipei/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Topher Scott",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Topher Scott",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Topologically Restricted Until Confirmation (TRUC)",
+      "source": "https://bitcoinops.org/en/topics/version-3-transaction-relay/",
+      "kind": "topic"
+    },
+    {
+      "term": "Tor",
+      "source": "https://bitcoinops.org/en/topics/anonymity-networks/",
+      "kind": "topic"
+    },
+    {
+      "term": "Tor Ekeland Law, PLLC",
+      "source": "https://btcpp.dev/api/v1/conferences/toronto/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Trammell Venture Partners (TVP)",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Trampoline payments",
+      "source": "https://bitcoinops.org/en/topics/trampoline-payments/",
+      "kind": "topic"
+    },
+    {
+      "term": "Transaction bloom filtering",
+      "source": "https://bitcoinops.org/en/topics/transaction-bloom-filtering/",
+      "kind": "topic"
+    },
+    {
+      "term": "Transaction origin privacy",
+      "source": "https://bitcoinops.org/en/topics/transaction-origin-privacy/",
+      "kind": "topic"
+    },
+    {
+      "term": "Transaction pinning",
+      "source": "https://bitcoinops.org/en/topics/transaction-pinning/",
+      "kind": "topic"
+    },
+    {
+      "term": "Transitory soft forks",
+      "source": "https://bitcoinops.org/en/topics/transitory-soft-forks/",
+      "kind": "topic"
+    },
+    {
+      "term": "Trent Fuenmayor",
+      "source": "https://btcpp.dev/api/v1/conferences/atx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Triangle BitDevs",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Triangle BitDevs",
+      "source": "https://btcpp.dev/api/v1/conferences/durham/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Trimmed HTLC",
+      "source": "https://bitcoinops.org/en/topics/trimmed-htlc/",
+      "kind": "topic"
+    },
+    {
+      "term": "Tristan Bietsch",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "TU Wien",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Tuma",
+      "source": "https://btcpp.dev/api/v1/conferences/toronto/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Tuma",
+      "source": "https://btcpp.dev/api/v1/conferences/vienna/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Turbolay",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Turbolay",
+      "source": "https://btcpp.dev/api/v1/conferences/cdmx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Two-Party ECDSA (2pECDSA)",
+      "source": "https://bitcoinops.org/en/topics/multisignature/",
+      "kind": "topic"
+    },
+    {
+      "term": "Tyler Wood",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Unannounced channels",
+      "source": "https://bitcoinops.org/en/topics/unannounced-channels/",
+      "kind": "topic"
+    },
+    {
+      "term": "Unchained Capital",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Uneconomical outputs",
+      "source": "https://bitcoinops.org/en/topics/uneconomical-outputs/",
+      "kind": "topic"
+    },
+    {
+      "term": "Universitat Autònoma de Barcelona",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "University of Brasília",
+      "source": "https://btcpp.dev/api/v1/conferences/toronto/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Urban Hernandez",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Utreexo",
+      "source": "https://bitcoinops.org/en/topics/utreexo/",
+      "kind": "topic"
+    },
+    {
+      "term": "UTXOracle",
+      "source": "https://btcpp.dev/api/v1/conferences/durham/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "UTXOracle",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "V3 commitments",
+      "source": "https://bitcoinops.org/en/topics/v3-commitments/",
+      "kind": "topic"
+    },
+    {
+      "term": "Valentine Wallace",
+      "source": "https://btcpp.dev/api/v1/conferences/ba24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Validating Lightning Signer",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Vaults",
+      "source": "https://bitcoinops.org/en/topics/vaults/",
+      "kind": "topic"
+    },
+    {
+      "term": "Version 2 P2P transport",
+      "source": "https://bitcoinops.org/en/topics/v2-p2p-transport/",
+      "kind": "topic"
+    },
+    {
+      "term": "Version 3 transaction relay",
+      "source": "https://bitcoinops.org/en/topics/version-3-transaction-relay/",
+      "kind": "topic"
+    },
+    {
+      "term": "Vexl",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Vincent",
+      "source": "https://btcpp.dev/api/v1/conferences/ba24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Vinteum",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Vinteum",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Vinteum",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "VInteum",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa26/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Vinteum Fellow",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa26/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Vinteum Grantee",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Vinteum Grantee",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "vinteum grantee",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "vnprc",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "vnprc",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "vnprc",
+      "source": "https://btcpp.dev/api/v1/conferences/durham/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Voltage",
+      "source": "https://btcpp.dev/api/v1/conferences/atx22/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Wallet labels",
+      "source": "https://bitcoinops.org/en/topics/wallet-labels/",
+      "kind": "topic"
+    },
+    {
+      "term": "Walter Maffione",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Walton",
+      "source": "https://btcpp.dev/api/v1/conferences/atx24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Walton",
+      "source": "https://btcpp.dev/api/v1/conferences/atx25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Walton",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin23/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Walton",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin24/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Walton",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Walton",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Walton",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Wandia Mugo",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Wasabi Wallet",
+      "source": "https://btcpp.dev/api/v1/conferences/atx23/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Wasabi Wallet",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Wasabi Wallet",
+      "source": "https://btcpp.dev/api/v1/conferences/seoul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Watchtowers",
+      "source": "https://bitcoinops.org/en/topics/watchtowers/",
+      "kind": "topic"
+    },
+    {
+      "term": "White Noise",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "White Noise",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "White Noise",
+      "source": "https://btcpp.dev/api/v1/conferences/vienna/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "WhiteNoise and Arx",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa26/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Wisdom Nji",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Wizardsardine",
+      "source": "https://btcpp.dev/api/v1/conferences/taipei/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Wumbo",
+      "source": "https://bitcoinops.org/en/topics/large-channels/",
+      "kind": "topic"
+    },
+    {
+      "term": "WUOR BHANG",
+      "source": "https://btcpp.dev/api/v1/conferences/nairobi/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "X-only public keys",
+      "source": "https://bitcoinops.org/en/topics/x-only-public-keys/",
+      "kind": "topic"
+    },
+    {
+      "term": "xrnet",
+      "source": "https://btcpp.dev/api/v1/conferences/vegas/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Yan Pritzker",
+      "source": "https://btcpp.dev/api/v1/conferences/atx22/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Yashraj",
+      "source": "https://btcpp.dev/api/v1/conferences/riga/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Yasser Hayali",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Ying Tong",
+      "source": "https://btcpp.dev/api/v1/conferences/vegas/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "Yovela Luo",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "ZBD",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "ZBD",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "ZBD",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa26/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Zero-conf channels",
+      "source": "https://bitcoinops.org/en/topics/zero-conf-channels/",
+      "kind": "topic"
+    },
+    {
+      "term": "Zero-fee commitments",
+      "source": "https://bitcoinops.org/en/topics/v3-commitments/",
+      "kind": "topic"
+    },
+    {
+      "term": "Zero-Knowledge Contingent Payments (ZKCP)",
+      "source": "https://bitcoinops.org/en/topics/acc/",
+      "kind": "topic"
+    },
+    {
+      "term": "ZeroSync",
+      "source": "https://btcpp.dev/api/v1/conferences/istanbul/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "zeugmaster (Dario)",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin26/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "ZEUS",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "Zoe Faltibà",
+      "source": "https://btcpp.dev/api/v1/conferences/berlin25/agenda",
+      "kind": "speaker"
+    },
+    {
+      "term": "{ ideal }",
+      "source": "https://btcpp.dev/api/v1/conferences/vegas/agenda",
+      "kind": "organization"
+    },
+    {
+      "term": "⁨Niklas Gögge",
+      "source": "https://btcpp.dev/api/v1/conferences/floripa26/agenda",
+      "kind": "speaker"
+    }
+  ],
+  "corrections": [
+    {
+      "id": "bitcoin-core",
+      "pattern": "\\bbitcoin[ -]+core\\b",
+      "to": "Bitcoin Core"
+    },
+    {
+      "id": "bitcoin",
+      "pattern": "\\bbitcoin\\b(?![-_.])",
+      "to": "Bitcoin"
+    },
+    {
+      "id": "fedimint",
+      "pattern": "\\bfedi[ -]?mint\\b",
+      "to": "Fedimint"
+    },
+    {
+      "id": "cashu",
+      "pattern": "\\bcashu\\b",
+      "to": "Cashu"
+    },
+    {
+      "id": "miniscript",
+      "pattern": "\\bmini[ -]script\\b",
+      "to": "Miniscript"
+    },
+    {
+      "id": "libsecp256k1",
+      "pattern": "\\blib[ -]?secp[ -]?256[ -]?k1\\b",
+      "to": "libsecp256k1"
+    },
+    {
+      "id": "bip-number",
+      "pattern": "\\bBIP[ -]?(?=\\d{1,4}\\b)",
+      "to": "BIP"
+    },
+    {
+      "id": "bolt-number",
+      "pattern": "\\bBOLT[ -]?(?=\\d{1,2}\\b)",
+      "to": "BOLT"
+    },
+    {
+      "id": "op-cat",
+      "pattern": "\\bop[ _-]+cat\\b",
+      "to": "OP_CAT"
+    },
+    {
+      "id": "op-checktemplateverify",
+      "pattern": "\\bop[ _-]+checktemplateverify\\b",
+      "to": "OP_CHECKTEMPLATEVERIFY"
+    },
+    {
+      "id": "rust-lightning",
+      "pattern": "\\brest[ -]+lightning\\b",
+      "to": "Rust Lightning",
+      "context": "implementing.lightning|rust|LDK"
+    },
+    {
+      "id": "christian-decker",
+      "pattern": "\\bchristian[ -]+ducker\\b",
+      "to": "Christian Decker",
+      "context": "implementing.lightning|decker"
+    },
+    {
+      "id": "matt-corallo",
+      "pattern": "\\bmatt[ -]+carallo\\b",
+      "to": "Matt Corallo",
+      "context": "implementing.lightning|corallo"
+    },
+    {
+      "id": "schnorr",
+      "pattern": "\\bschnorr\\b",
+      "to": "Schnorr"
+    },
+    {
+      "id": "musig2",
+      "pattern": "\\bmu[ -]?sig[ -]?2\\b",
+      "to": "MuSig2"
+    },
+    {
+      "id": "musig",
+      "pattern": "\\bmu[ -]?sig\\b",
+      "to": "MuSig"
+    },
+    {
+      "id": "bech32m",
+      "pattern": "\\bbech[ -]?32[ -]?m\\b",
+      "to": "Bech32m"
+    },
+    {
+      "id": "bech32",
+      "pattern": "\\bbech[ -]?32\\b",
+      "to": "Bech32"
+    },
+    {
+      "id": "lnurl",
+      "pattern": "\\bln[ -]?url\\b",
+      "to": "LNURL"
+    },
+    {
+      "id": "utxos",
+      "pattern": "\\butxos\\b",
+      "to": "UTXOs"
+    },
+    {
+      "id": "utxo",
+      "pattern": "\\butxo\\b",
+      "to": "UTXO"
+    },
+    {
+      "id": "psbts",
+      "pattern": "\\bpsbts\\b",
+      "to": "PSBTs"
+    },
+    {
+      "id": "psbt",
+      "pattern": "\\bpsbt\\b",
+      "to": "PSBT"
+    },
+    {
+      "id": "htlcs",
+      "pattern": "\\bhtlcs\\b",
+      "to": "HTLCs"
+    },
+    {
+      "id": "htlc",
+      "pattern": "\\bhtlc\\b",
+      "to": "HTLC"
+    },
+    {
+      "id": "ptlcs",
+      "pattern": "\\bptlcs\\b",
+      "to": "PTLCs"
+    },
+    {
+      "id": "ptlc",
+      "pattern": "\\bptlc\\b",
+      "to": "PTLC"
+    },
+    {
+      "id": "ldk",
+      "pattern": "\\bldk\\b",
+      "to": "LDK"
+    },
+    {
+      "id": "lnd",
+      "pattern": "\\blnd\\b",
+      "to": "LND"
+    },
+    {
+      "id": "cln",
+      "pattern": "\\bcln\\b",
+      "to": "CLN"
+    },
+    {
+      "id": "bitvm",
+      "pattern": "\\bbit[ -]?vm(?=\\d|\\b)",
+      "to": "BitVM"
+    },
+    {
+      "id": "utreexo",
+      "pattern": "\\butreexo\\b",
+      "to": "Utreexo"
+    },
+    {
+      "id": "assumeutxo",
+      "pattern": "\\bassume[ -]?utxo\\b",
+      "to": "AssumeUTXO"
+    },
+    {
+      "id": "hmac-sha512",
+      "pattern": "\\bhmac[ -]+(?:shot|shaw|shah)[ -]?512\\b",
+      "to": "HMAC-SHA512",
+      "source": "https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki"
+    },
+    {
+      "id": "hmac-sha256",
+      "pattern": "\\bhmac[ -]+(?:shot|shaw|shah)[ -]?256\\b",
+      "to": "HMAC-SHA256",
+      "source": "https://github.com/bitcoin/bitcoin"
+    },
+    {
+      "id": "script-bips",
+      "pattern": "\\btwo bibs\\b",
+      "to": "two BIPs",
+      "context": "script.restoration",
+      "source": "https://bitcoinops.org/en/topics/op_cat/"
+    },
+    {
+      "id": "script-op-cat",
+      "pattern": "\\bup[ -]?cat\\b",
+      "to": "OP_CAT",
+      "context": "script|opcode|op_cat",
+      "source": "https://bitcoinops.org/en/topics/op_cat/"
+    },
+    {
+      "id": "schnorr-signatures",
+      "pattern": "\\b(?:snore|shnor|shnorr)[ -]+signatures\\b",
+      "to": "Schnorr signatures",
+      "source": "https://bitcoinops.org/en/topics/schnorr-signatures/"
+    },
+    {
+      "id": "discreet-log-contracts",
+      "pattern": "\\b(?:discrete|discreet)[ -]+(?:law|log)[ -]+contracts\\b",
+      "to": "discreet log contracts",
+      "source": "https://bitcoinops.org/en/topics/discreet-log-contracts/"
+    },
+    {
+      "id": "cashu-cashew",
+      "pattern": "\\bcashew\\b",
+      "to": "Cashu",
+      "context": "cashu|ecash|e-cash|graduated.wallets",
+      "source": "https://cashu.space/"
+    }
+  ]
+}
