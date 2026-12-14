@@ -27,6 +27,9 @@ WITH docs AS MATERIALIZED (
    count(*) OVER focus AS hits,max(ordinal) OVER focus AS last
  FROM spoken JOIN docs USING(id)
  WINDOW focus AS (PARTITION BY id ORDER BY start_ms RANGE BETWEEN CURRENT ROW AND 120000 FOLLOWING)
+), spoken_by_talk AS (
+ -- Collect once so each chapter only checks hits from its own recording.
+ SELECT id,array_agg(ordinal) AS ordinals FROM spoken GROUP BY id
 ), chapters AS (
  SELECT d.id,x.first_ordinal AS first,x.last_ordinal AS last,x.title,x.summary,
    4*(to_tsvector('english',fields.title) @@ original)::int
@@ -34,14 +37,15 @@ WITH docs AS MATERIALIZED (
    -- A repeated identifier in closing questions should not outweigh an
    -- equally relevant opening explanation in a dedicated recording.
    + evidence.spoken::int AS hits,'chapter' AS kind
- FROM docs d CROSS JOIN LATERAL jsonb_to_recordset(d.analysis->'sections')
+ FROM docs d LEFT JOIN spoken_by_talk h ON h.id=d.id
+ CROSS JOIN LATERAL jsonb_to_recordset(d.analysis->'sections')
  AS x(first_ordinal int,last_ordinal int,title text,summary text,topics jsonb)
  CROSS JOIN websearch_to_tsquery('english',$7) original
  CROSS JOIN LATERAL (SELECT
    regexp_replace(x.title,'\m(BIP|BOLT)[ -]+([0-9]{1,4})\M','\1\2','gi') AS title,
    regexp_replace(x.topics::text,'\m(BIP|BOLT)[ -]+([0-9]{1,4})\M','\1\2','gi') AS topics) fields
- CROSS JOIN LATERAL (SELECT EXISTS (
-    SELECT FROM spoken s WHERE s.id=d.id AND s.ordinal BETWEEN x.first_ordinal AND x.last_ordinal
+ CROSS JOIN LATERAL (SELECT coalesce(
+    int4range(x.first_ordinal,x.last_ordinal,'[]') @> ANY(h.ordinals),false
  )) AS evidence(spoken)
  WHERE ((d.title_hit OR d.topic_hit) AND evidence.spoken)
     OR to_tsvector('english',concat_ws(' ',fields.title,x.summary,fields.topics)) @@ websearch_to_tsquery('english',$1)
