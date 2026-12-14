@@ -134,7 +134,7 @@ func DiscoverTranscripts(ctx context.Context, app *config.AppContext, q, confere
 	sql := strings.NewReplacer("/* public columns */", transcriptPublicColumns, "/* tables */", publicTranscriptTables).Replace(discoverySQL)
 	// Common terms and rare identifiers need very different index plans.
 	// Replan per search instead of reusing a generic prepared plan.
-	rows, err := app.DB.Query(ctx, sql, pgx.QueryExecModeExec, discoveryQuery(q), conference, language, limit+1, offset, talks)
+	rows, err := app.DB.Query(ctx, sql, pgx.QueryExecModeExec, discoveryQuery(q), conference, language, limit+1, offset, talks, transcripts.NormalizeQuery(q))
 	if err != nil {
 		return nil, err
 	}

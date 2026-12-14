@@ -199,4 +199,18 @@ func TestDatabaseSmokeTranscriptImportAndVisibility(t *testing.T) {
 	find("BIP 32", true, 1)
 	find("BIP324", true, 0)
 	find("HD wallets", true, 1)
+	terms, err := SuggestTranscriptTerms(ctx, app, "BIP3", tag, "en")
+	if err != nil || len(terms) == 0 || terms[0] != "BIP32" {
+		t.Fatalf("numbered terms %v %v", terms, err)
+	}
+	_, err = app.DB.Exec(ctx, `UPDATE recording_transcript_analysis a SET revision=d.revision,input_title=d.title,
+ analysis='{"topics":["BIP 32"],"sections":[{"title":"Overview","first_ordinal":0,"last_ordinal":0,"topics":["key derivation"],"summary":"BIP32 keys"},{"title":"BIP 32 explained","first_ordinal":1,"last_ordinal":1,"topics":["BIP 32"],"summary":"Child keys"}]}'
+ FROM public_transcript_inputs d WHERE a.transcript_id=d.id AND a.language=d.language AND d.id=$1`, channelDoc.Key())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := find("BIP32", true, 1)[0]; got.Kind != "chapter" || got.First != 1 {
+		t.Fatal(got)
+	}
+	find("BIP324", false, 0)
 }

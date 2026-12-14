@@ -2,9 +2,9 @@
 -- segment in the passage index, so filter it out before computing windows.
 WITH docs AS MATERIALIZED (
  SELECT d.id,a.analysis,
-    to_tsvector('english',translate(d.title,'/-','  ')) @@ q AS title_hit,
+    (to_tsvector('english',translate(d.title,'/',' ')) @@ q OR to_tsvector('english',d.title) @@ q) AS title_hit,
     to_tsvector('english',d.description) @@ q AS description_hit,
-    coalesce(to_tsvector('english',a.analysis->>'topics') @@ q,false) AS topic_hit,
+    coalesce(to_tsvector('english',regexp_replace(a.analysis->>'topics', '\m(BIP|BOLT)[ -]+([0-9]{1,4})\M','\1\2','gi')) @@ q,false) AS topic_hit,
     coalesce(to_tsvector('english',concat(a.analysis->>'summary',' ',a.analysis->>'keywords')) @@ q,false) AS detail_hit
  FROM public_transcript_inputs d
  JOIN recording_transcripts t ON t.id=d.id AND t.language=d.language
@@ -29,10 +29,22 @@ WITH docs AS MATERIALIZED (
  WINDOW focus AS (PARTITION BY id ORDER BY start_ms RANGE BETWEEN CURRENT ROW AND 120000 FOLLOWING)
 ), chapters AS (
  SELECT d.id,x.first_ordinal AS first,x.last_ordinal AS last,x.title,x.summary,
-   1 AS hits,'chapter' AS kind
+   4*(to_tsvector('english',fields.title) @@ original)::int
+   + 2*(to_tsvector('english',fields.topics) @@ original)::int
+   -- A repeated identifier in closing questions should not outweigh an
+   -- equally relevant opening explanation in a dedicated recording.
+   + evidence.spoken::int AS hits,'chapter' AS kind
  FROM docs d CROSS JOIN LATERAL jsonb_to_recordset(d.analysis->'sections')
  AS x(first_ordinal int,last_ordinal int,title text,summary text,topics jsonb)
- WHERE to_tsvector('english',concat_ws(' ',x.title,x.summary,x.topics::text)) @@ websearch_to_tsquery('english',$1)
+ CROSS JOIN websearch_to_tsquery('english',$7) original
+ CROSS JOIN LATERAL (SELECT
+   regexp_replace(x.title,'\m(BIP|BOLT)[ -]+([0-9]{1,4})\M','\1\2','gi') AS title,
+   regexp_replace(x.topics::text,'\m(BIP|BOLT)[ -]+([0-9]{1,4})\M','\1\2','gi') AS topics) fields
+ CROSS JOIN LATERAL (SELECT EXISTS (
+    SELECT FROM spoken s WHERE s.id=d.id AND s.ordinal BETWEEN x.first_ordinal AND x.last_ordinal
+ )) AS evidence(spoken)
+ WHERE ((d.title_hit OR d.topic_hit) AND evidence.spoken)
+    OR to_tsvector('english',concat_ws(' ',fields.title,x.summary,fields.topics)) @@ websearch_to_tsquery('english',$1)
 ), peaks AS (
  SELECT DISTINCT ON(id,cluster) id,ordinal AS first,last,'' AS title,'' AS summary,hits,'passage' AS kind
  FROM windows ORDER BY id,cluster,hits DESC,ordinal
@@ -47,7 +59,8 @@ WITH docs AS MATERIALIZED (
 ), scored AS (
  SELECT k.*,d.analysis->>'summary' AS overview,
    (CASE WHEN $6 THEN 12*title_hit::int+10*topic_hit::int+4*description_hit::int+2*detail_hit::int ELSE 0 END
-    + CASE kind WHEN 'chapter' THEN 9 WHEN 'passage' THEN least(hits,6)+1 ELSE 0 END) AS score
+    + CASE kind WHEN 'chapter' THEN 5+hits WHEN 'passage' THEN least(hits,6)+1 ELSE 0 END
+    + CASE WHEN NOT $6 AND title_hit THEN 4 ELSE 0 END) AS score
  FROM candidates k JOIN docs d USING(id)
 ), ranked AS (
  SELECT *,row_number() OVER(PARTITION BY id ORDER BY score DESC,first,kind) AS num FROM scored
