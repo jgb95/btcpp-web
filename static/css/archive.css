@@ -1,0 +1,58 @@
+body.archive-page{margin:0}
+.archive {
+  --ink:#242522;
+  --muted:#64635c;
+  --line:#d8d4ca;
+  --flame:#f47722;
+  --mono: "IBM Plex Mono",ui-monospace,monospace;
+  width:100%;min-width:0;max-width:980px;
+  margin:auto;
+  padding:32px 36px 80px;
+  font:16px/1.45 "IBM Plex Sans",system-ui,sans-serif;
+  color:var(--ink);
+}
+.archive *, .archive {box-sizing:border-box}
+.archive [hidden]{display:none!important}
+.archive :is(h1,h2,p){margin:0}
+.archive :is(button,input){font:inherit;color:inherit;background:none;border:0;margin:0;border-radius:0;min-width:0}
+.archive :is(button,summary){cursor:pointer}
+.archive :is(button,a,summary):focus-visible{outline:3px solid #ad4800;outline-offset:3px}
+.archive-bar,.archive-bar .go{display:flex;align-items:center}
+.archive h1{margin-bottom:22px;font:600 clamp(44px,5vw,72px)/1 Archivo,"IBM Plex Sans",sans-serif;letter-spacing:-.061em;white-space:nowrap}
+.archive-bar{padding:7px 7px 7px 20px;background:#fffefa;border:1.5px solid var(--ink);border-radius:12px;gap:15px;box-shadow:0 3px 0 var(--ink)}
+.archive-bar:focus-within{box-shadow:0 3px 0 var(--flame)}
+.archive-bar input{flex:1;appearance:none;outline:none;font-size:20px;line-height:1.4;padding:6px 0}
+.archive-bar input::-webkit-search-cancel-button{display:none}
+.archive-bar .erase{font-size:25px;color:var(--muted);padding:0 6px}
+.archive-bar .go{gap:16px;padding:14px 21px;background:var(--ink);color:white;border-radius:7px;font-weight:600}
+.archive-bar .go:hover{background:var(--flame);color:var(--ink)}
+.archive summary{font-weight:500;width:fit-content}
+.archive summary:hover,.talk:hover h2{color:#ac4600}
+.archive form{margin-bottom:26px}
+.archive .more{display:block;margin:15px auto;background:#fffefa;border:1px solid var(--line);border-radius:7px;padding:10px 12px;font-size:16px;max-width:100%}
+.archive [role=status],.archive .disclosure{color:var(--muted);margin-bottom:14px}
+.archive .entry{--thumb:194px;--gap:22px;border-top:1px solid var(--line);padding:22px 0;overflow-wrap:anywhere}
+.archive .talk{display:grid;grid-template-columns:var(--thumb) minmax(0,1fr);gap:var(--gap);text-decoration:none;color:inherit}
+.archive .talk img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:var(--line)}
+.archive .talk div{grid-column:2}
+.archive .talk small{font:500 13px/1.3 var(--mono);color:#984009}
+.archive .talk h2{font:600 23px/1.2 Archivo,sans-serif;letter-spacing:-.025em;margin:4px 0 7px}
+.archive .talk p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#53534e}
+.archive .entry details{margin:10px 0 0 calc(var(--thumb) + var(--gap));font-size:15px}
+.archive .entry details p{margin:8px 0}
+.archive .entry details a{color:#984009;text-underline-offset:3px}
+.archive .disclosure{font-size:14px;margin-top:28px}
+@media(max-width:700px){
+  .archive{padding:26px 18px 52px}
+  .archive h1{font-size:38px}
+  .archive-bar{gap:7px;padding:5px 5px 5px 10px}
+  .archive-bar input{font-size:16px;overflow:hidden}
+  .archive-bar>svg{width:18px}
+  .archive-bar .go{padding:10px}
+  .archive .go span{display:none}
+  .archive .entry{--thumb:29%;--gap:12px;padding:17px 0}
+  .archive .talk h2{font-size:18px}
+  .archive .talk small{font-size:12px}
+  .archive .talk p{font-size:14px}
+  .archive .entry details{margin-top:6px;font-size:14px}
+}

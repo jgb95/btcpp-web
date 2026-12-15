@@ -62,7 +62,7 @@
       {{ if and (eq .State "available") .YouTubeEmbed }}
       <details class="watch-transcript" data-transcript="{{ .Recording.ID }}" data-start="{{ .StartSeconds }}" hidden>
         <summary>Read transcript</summary>
-        <p class="transcript-note"><span role="status"></span></p>
+        <p class="transcript-note"><span role="status"></span> <a href="/watch">Search all talks →</a></p>
         <button type="button" class="beginning" hidden>Read from beginning</button>
         <div></div>
         <button type="button" class="more" hidden>Load more</button>

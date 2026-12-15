@@ -1133,6 +1133,9 @@ func Routes(app *config.AppContext) (http.Handler, error) {
 	r.HandleFunc("/organizations/{organizationID}", func(w http.ResponseWriter, r *http.Request) {
 		RenderOrganizationProfile(w, r, app)
 	}).Methods("GET")
+	r.HandleFunc("/watch", func(w http.ResponseWriter, r *http.Request) {
+		RecordingSearch(w, r, app)
+	}).Methods("GET")
 	r.HandleFunc("/watch/{recordingID}", func(w http.ResponseWriter, r *http.Request) {
 		RecordingWatch(w, r, app)
 	}).Methods("GET")

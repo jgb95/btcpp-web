@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {{ template "site_seo" (dict "Title" "Search talks · bitcoin++" "Description" "Search Bitcoin talks by topic and play the moment it comes up." "Path" "/watch" "Image" "/static/img/rebrand/breakthroughs.jpg" "Type" "website") }}
+  {{ template "rebrand_header" . }}
+  <link rel="stylesheet" href="/static/css/archive.css?v=7">
+  <script type="module" src="/static/js/archive.js?v=7"></script>
+</head>
+<body class="btcpp-redesign archive-page">
+{{ template "mainnav" . }}
+<main class="archive" data-site-controls="off">
+  <h1>Talk archive</h1>
+  <form action="/watch" role="search">
+    <div class="archive-bar">
+      <svg viewBox="0 0 24 24" aria-hidden="true" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input type="search" name="q" aria-label="Search talks" value="{{ .Query }}" placeholder="Search by title, topic or phrase" list="suggestions" autocomplete="off" maxlength="200">
+      <button type="button" class="erase" aria-label="Clear search" hidden>×</button>
+      <button type="submit" class="go" aria-label="Search"><span>Search</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+    </div>
+    <datalist id="suggestions"></datalist>
+  </form>
+  <noscript>Enable JavaScript to search. <a href="https://www.youtube.com/@btcplusplus/playlists">Browse recordings on YouTube</a></noscript>
+  <section id="results" aria-label="Search results">
+    <p role="status"></p>
+    <template id="result">
+      <article class="entry">
+        <a class="talk">
+          <img loading="lazy" alt="">
+          <div><small></small><h2></h2><p></p></div>
+        </a>
+        <details>
+          <summary>Match in this talk</summary>
+          <p></p>
+          <a></a>
+        </details>
+      </article>
+    </template>
+    <div class="entries"></div>
+    <button class="more" type="button" hidden>Load more talks</button>
+  </section>
+  <p class="disclosure" hidden>Summaries and chapter titles are AI-generated. Check the recording before quoting.</p>
+</main>
+{{ template "generic_conf_footer" . }}
+</body></html>
