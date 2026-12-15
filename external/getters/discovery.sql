@@ -2,6 +2,8 @@
 -- segment in the passage index, so filter it out before computing windows.
 WITH docs AS MATERIALIZED (
  SELECT d.id,a.analysis,
+    (tsvector_to_array(to_tsvector('english',d.title)) &&
+     tsvector_to_array(to_tsvector('english',$7))) AS title_overlap,
     (to_tsvector('english',translate(d.title,'/',' ')) @@ q OR to_tsvector('english',d.title) @@ q) AS title_hit,
     to_tsvector('english',d.description) @@ q AS description_hit,
     coalesce(to_tsvector('english',regexp_replace(a.analysis->>'topics', '\m(BIP|BOLT)[ -]+([0-9]{1,4})\M','\1\2','gi')) @@ q,false) AS topic_hit,
@@ -68,7 +70,10 @@ WITH docs AS MATERIALIZED (
  SELECT k.*,d.analysis->>'summary' AS overview,
    (CASE WHEN $6 THEN 12*title_hit::int+10*topic_hit::int+4*description_hit::int+2*detail_hit::int ELSE 0 END
     + CASE kind WHEN 'chapter' THEN 5+hits WHEN 'passage' THEN least(hits,6)+1 ELSE 0 END
-    + CASE WHEN int4range(k.first,k.last,'[]') @> ANY(h.phrases) THEN 5 ELSE 0 END
+    + CASE WHEN int4range(k.first,k.last,'[]') @> ANY(h.phrases) THEN
+        -- A phrase heard in a talk on the subject outweighs a passing
+        -- reference in a chapter summary, even with a broader title.
+        5 + 5*title_overlap::int ELSE 0 END
     + CASE WHEN NOT $6 AND title_hit THEN 4 ELSE 0 END) AS score
  FROM candidates k JOIN docs d USING(id) LEFT JOIN spoken_by_talk h USING(id)
 ), ranked AS (
