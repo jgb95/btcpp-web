@@ -10,6 +10,7 @@
     people: ["GET", "/people?limit=20", false, null, "listPeople"],
     person: ["GET", "/people/PERSON_ID", false, null, "getPerson"],
     recordings: ["GET", "/recordings?limit=20", false, null, "listRecordings"],
+    transcripts: ["GET", "/transcripts?limit=20", false, null, "listTranscripts"],
     "transcript-talks": ["GET", "/transcripts/talks?q=BIP32&limit=20", false, null, "discovery"],
     "transcript-sections": ["GET", "/transcripts/sections?q=BIP32&limit=20", false, null, "discovery"],
     "transcript-search": ["GET", "/transcripts/search?q=BIP32&limit=20", false, null, "searchTranscripts"],

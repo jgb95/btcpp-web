@@ -33,10 +33,11 @@ import (
 const publicCacheControl = "public, max-age=60, stale-while-revalidate=300"
 
 type server struct {
+	listTranscripts             func(context.Context, string, string, string, int, int) ([]getters.PublicTranscriptInfo, error)
 	suggest                     func(context.Context, string, string, string) ([]string, error)
 	discover                    func(context.Context, string, string, string, int, int, bool) ([]getters.PublicSection, error)
 	searchTranscriptPassages    func(context.Context, string, string, string, int, int) ([]getters.PublicTranscriptPassage, error)
-	readTranscriptPage          func(context.Context, string, string, int, int) (*getters.PublicTranscriptInfo, []getters.PublicTranscriptPassage, error)
+	readTranscriptPage          func(context.Context, string, string, int, int, getters.TranscriptWindow) (*getters.PublicTranscriptInfo, []getters.PublicTranscriptPassage, error)
 	loadServiceClosure          func(context.Context, string) (*getters.ServiceClosurePlan, error)
 	listVerifiedPGPKeys         func(string) ([]*types.PersonPGPKey, error)
 	app                         *config.AppContext
@@ -96,11 +97,14 @@ func Register(root *mux.Router, app *config.AppContext) {
 		discover: func(ctx context.Context, q, conference, language string, limit, offset int, talks bool) ([]getters.PublicSection, error) {
 			return getters.DiscoverTranscripts(ctx, app, q, conference, language, limit, offset, talks)
 		},
+		listTranscripts: func(ctx context.Context, conf, lang, talkID string, limit, offset int) ([]getters.PublicTranscriptInfo, error) {
+			return getters.ListPublicTranscripts(ctx, app, conf, lang, talkID, limit, offset)
+		},
 		searchTranscriptPassages: func(ctx context.Context, q, conference, language string, limit, offset int) ([]getters.PublicTranscriptPassage, error) {
 			return getters.SearchPublicTranscriptPassages(ctx, app, q, conference, language, limit, offset)
 		},
-		readTranscriptPage: func(ctx context.Context, id, language string, limit, offset int) (*getters.PublicTranscriptInfo, []getters.PublicTranscriptPassage, error) {
-			return getters.ReadPublicTranscriptPage(ctx, app, id, language, limit, offset)
+		readTranscriptPage: func(ctx context.Context, id, language string, limit, offset int, window getters.TranscriptWindow) (*getters.PublicTranscriptInfo, []getters.PublicTranscriptPassage, error) {
+			return getters.ReadPublicTranscriptPage(ctx, app, id, language, limit, offset, window)
 		},
 		loadServiceClosure: func(ctx context.Context, service string) (*getters.ServiceClosurePlan, error) {
 			return getters.GetServiceClosurePlan(ctx, app, service)
@@ -241,13 +245,13 @@ func (s *server) register(r *mux.Router) {
 	r.HandleFunc("/badge-grants/{grantID}/accepted", s.badgeGrantAccepted).Methods(http.MethodPost)
 	r.HandleFunc("/badge-grants/{grantID}/revoked", s.badgeGrantRevoked).Methods(http.MethodPost)
 	r.HandleFunc("/recordings", s.recordings).Methods(http.MethodGet)
-	for _, kind := range []string{"talks", "sections", "suggest"} {
+	r.HandleFunc("/transcripts", transcriptCORS(s.searchTranscripts)).Methods(http.MethodGet, http.MethodOptions)
+	r.HandleFunc("/transcripts", s.transcriptMethodNotAllowed)
+	for _, kind := range []string{"talks", "sections", "suggest", "search"} {
 		path := "/transcripts/" + kind
 		r.HandleFunc(path, transcriptCORS(s.searchTranscripts)).Methods(http.MethodGet, http.MethodOptions)
 		r.HandleFunc(path, s.transcriptMethodNotAllowed)
 	}
-	r.HandleFunc("/transcripts/search", transcriptCORS(s.searchTranscripts)).Methods(http.MethodGet, http.MethodOptions)
-	r.HandleFunc("/transcripts/search", s.transcriptMethodNotAllowed)
 	r.HandleFunc("/transcripts/{transcriptID}", transcriptCORS(s.transcript)).Methods(http.MethodGet, http.MethodOptions)
 	r.HandleFunc("/transcripts/{transcriptID}", s.transcriptMethodNotAllowed)
 	r.HandleFunc("/recordings/{recordingID}", s.recording).Methods(http.MethodGet)
@@ -493,10 +497,10 @@ func profileBadgeContains(tags nostr.Tags, grant *types.OrganizationBadgeGrant) 
 func (s *server) middleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		// Public transcript clients also need readable rate-limit and negotiation
-		// errors. Scope this to the two read routes, never the account APIs.
+		// errors. Scope this to public transcript reads, never the account APIs.
 		if (r.Method == http.MethodGet || r.Method == http.MethodOptions) && mux.CurrentRoute(r) != nil {
 			path, _ := mux.CurrentRoute(r).GetPathTemplate()
-			if path == "/api/v1/transcripts/suggest" || path == "/api/v1/transcripts/talks" || path == "/api/v1/transcripts/sections" || path == "/api/v1/transcripts/search" || path == "/api/v1/transcripts/{transcriptID}" {
+			if path == "/api/v1/transcripts" || path == "/api/v1/transcripts/suggest" || path == "/api/v1/transcripts/talks" || path == "/api/v1/transcripts/sections" || path == "/api/v1/transcripts/search" || path == "/api/v1/transcripts/{transcriptID}" {
 				transcriptCORSHeaders(w)
 			}
 		}
@@ -616,6 +620,7 @@ func (s *server) bootstrap(w http.ResponseWriter, r *http.Request) {
 			"conferences":               "/api/v1/conferences",
 			"people":                    "/api/v1/people",
 			"recordings":                "/api/v1/recordings",
+			"transcripts":               "/api/v1/transcripts",
 			"transcript_suggest":        "/api/v1/transcripts/suggest",
 			"transcript_talks":          "/api/v1/transcripts/talks",
 			"transcript_sections":       "/api/v1/transcripts/sections",

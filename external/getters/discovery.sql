@@ -1,12 +1,14 @@
--- Only spoken hits count towards concentration. Metadata is repeated on every
--- segment in the passage index, so filter it out before computing windows.
+-- Metadata contributes to talk discovery only. Count spoken hits for concentration.
 WITH docs AS MATERIALIZED (
  SELECT d.id,a.analysis,
     (tsvector_to_array(to_tsvector('english',d.title)) &&
      tsvector_to_array(to_tsvector('english',$7))) AS title_overlap,
-    (to_tsvector('english',translate(d.title,'/',' ')) @@ q OR to_tsvector('english',d.title) @@ q) AS title_hit,
-    to_tsvector('english',d.description) @@ q AS description_hit,
-    coalesce(to_tsvector('english',regexp_replace(a.analysis->>'topics', '\m(BIP|BOLT)[ -]+([0-9]{1,4})\M','\1\2','gi')) @@ q,false) AS topic_hit,
+    (to_tsvector('english',translate(transcript_terms(d.title),'/',' ')) @@ q OR to_tsvector('english',d.title) @@ q) AS title_hit,
+    (to_tsvector('english',d.description) @@ q OR EXISTS (
+      SELECT FROM recording_transcript_segments m WHERE m.transcript_id=d.id AND m.language=d.language
+      AND m.ordinal=0 AND to_tsvector('english',transcript_terms(m.metadata)) @@ q
+    )) AS description_hit,
+    coalesce(to_tsvector('english',transcript_terms(a.analysis->>'topics')) @@ q,false) AS topic_hit,
     coalesce(to_tsvector('english',concat(a.analysis->>'summary',' ',a.analysis->>'keywords')) @@ q,false) AS detail_hit
  FROM public_transcript_inputs d
  JOIN recording_transcripts t ON t.id=d.id AND t.language=d.language
@@ -15,18 +17,17 @@ WITH docs AS MATERIALIZED (
  LEFT JOIN conferences c ON c.id=ct.conference_id
  LEFT JOIN recording_transcript_analysis a ON a.transcript_id=d.id AND a.language=d.language
    AND a.revision=d.revision AND a.input_title=d.title AND a.input_description=d.description
- CROSS JOIN websearch_to_tsquery('english',$1) q
+ CROSS JOIN websearch_to_tsquery('english',transcript_terms($1)) q
  WHERE d.language=$3 AND ($2='' OR coalesce(c.tag,t.event_tag)=$2)
 ), spoken AS MATERIALIZED (
  SELECT s.transcript_id id,s.ordinal,s.start_ms,
    -- Prefer adjacent spoken words over a loose match within a segment.
    -- Never reinterpret web-search operators or single-term aliases.
    ($7 ~ '^[[:alnum:]]+( [[:alnum:]]+)+$' AND $7 !~* '\mor\M'
-    AND ts_filter(s.search_document,'{B}') @@ phraseto_tsquery('english',$7)) AS phrase,
+    AND s.search_document @@ phraseto_tsquery('english',transcript_terms($7))) AS phrase,
    lag(s.start_ms) OVER (PARTITION BY s.transcript_id ORDER BY s.ordinal) AS previous
  FROM recording_transcript_segments s
- WHERE s.language=$3 AND s.search_document @@ websearch_to_tsquery('english',$1)
- AND ts_filter(s.search_document,'{B}') @@ websearch_to_tsquery('english',$1)
+ WHERE s.language=$3 AND s.search_document @@ websearch_to_tsquery('english',transcript_terms($1))
 ), windows AS (
  SELECT id,ordinal,phrase,
    sum((previous IS NULL OR start_ms-previous>60000)::int) OVER (PARTITION BY id ORDER BY ordinal) AS cluster,
@@ -46,15 +47,15 @@ WITH docs AS MATERIALIZED (
  FROM docs d LEFT JOIN spoken_by_talk h ON h.id=d.id
  CROSS JOIN LATERAL jsonb_to_recordset(d.analysis->'sections')
  AS x(first_ordinal int,last_ordinal int,title text,summary text,topics jsonb)
- CROSS JOIN websearch_to_tsquery('english',$7) original
+ CROSS JOIN websearch_to_tsquery('english',transcript_terms($7)) original
  CROSS JOIN LATERAL (SELECT
-   regexp_replace(x.title,'\m(BIP|BOLT)[ -]+([0-9]{1,4})\M','\1\2','gi') AS title,
-   regexp_replace(x.topics::text,'\m(BIP|BOLT)[ -]+([0-9]{1,4})\M','\1\2','gi') AS topics) fields
+   transcript_terms(x.title) AS title,
+   transcript_terms(x.topics::text) AS topics) fields
  CROSS JOIN LATERAL (SELECT coalesce(
     int4range(x.first_ordinal,x.last_ordinal,'[]') @> ANY(h.ordinals),false
  )) AS evidence(spoken)
  WHERE ((d.title_hit OR d.topic_hit) AND evidence.spoken)
-    OR to_tsvector('english',concat_ws(' ',fields.title,x.summary,fields.topics)) @@ websearch_to_tsquery('english',$1)
+    OR to_tsvector('english',concat_ws(' ',fields.title,x.summary,fields.topics)) @@ websearch_to_tsquery('english',transcript_terms($1))
 ), peaks AS (
  SELECT DISTINCT ON(id,cluster) id,ordinal AS first,last,'' AS title,'' AS summary,hits,'passage' AS kind
  FROM windows ORDER BY id,cluster,phrase DESC,hits DESC,ordinal

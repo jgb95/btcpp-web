@@ -988,7 +988,7 @@ func TestOpenAPIContractListsEveryV1Route(t *testing.T) {
 		"/organizations/{organization_id}",
 		"/recordings",
 		"/recordings/{recording_id}",
-		"/transcripts/search", "/transcripts/talks", "/transcripts/sections",
+		"/transcripts", "/transcripts/search", "/transcripts/talks", "/transcripts/sections",
 		"/transcripts/{transcript_id}",
 		"/hackathons/{competition_id}",
 		"/hackathons/{competition_id}/projects",

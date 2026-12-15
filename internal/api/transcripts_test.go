@@ -102,15 +102,15 @@ func TestTranscriptReadPaginationRevisionAndStandalone(t *testing.T) {
 	info.ID = "youtube:NCVA8N8JL9U"
 	info.RecordingID = ""
 	info.TalkID = ""
-	s := &server{readTranscriptPage: func(_ context.Context, id, lang string, limit, offset int) (*getters.PublicTranscriptInfo, []getters.PublicTranscriptPassage, error) {
-		if id != info.ID || lang != "en" || limit != 1 {
+	s := &server{readTranscriptPage: func(_ context.Context, id, lang string, limit, offset int, window getters.TranscriptWindow) (*getters.PublicTranscriptInfo, []getters.PublicTranscriptPassage, error) {
+		if id != info.ID || lang != "en" || limit != 1 || window.StartMS != 11000 || (window.EndMS != 13000 && window.EndMS != 14000) {
 			t.Fatal("wrong read parameters")
 		}
 		rows := []getters.PublicTranscriptPassage{{Transcript: info, Ordinal: 0, Text: "One", StartMS: 10000, EndMS: 12000}, {Transcript: info, Ordinal: 1, Text: "Two", StartMS: 12000, EndMS: 14000}}
 		return &info, rows[offset:], nil
 	}}
 	router := transcriptTestRouter(s)
-	path := "/api/v1/transcripts/youtube:NCVA8N8JL9U?limit=1"
+	path := "/api/v1/transcripts/youtube:NCVA8N8JL9U?limit=1&start_ms=11000&end_ms=13000"
 	w := transcriptRequest(router, path)
 	var page struct {
 		Data transcriptPageDTO `json:"data"`
@@ -127,12 +127,17 @@ func TestTranscriptReadPaginationRevisionAndStandalone(t *testing.T) {
 	if w.Code != 200 {
 		t.Fatal(w.Code, w.Body.String())
 	}
+	for _, bad := range []string{"start_ms=-1", "end_ms=0", "start_ms=1&end_ms=1", "start_ms=0&start_ms=1", "end_ms=604800001", "start_ms=11000&end_ms=14000&cursor=" + cursor} {
+		if w := transcriptRequest(router, "/api/v1/transcripts/"+info.ID+"?limit=1&"+bad); w.Code != 400 {
+			t.Fatal(w.Code, bad)
+		}
+	}
 	info.Revision = strings.Repeat("b", 64)
 	w = transcriptRequest(router, path+"&cursor="+cursor)
 	if w.Code != 400 {
 		t.Fatal("stale revision accepted")
 	}
-	s.readTranscriptPage = func(context.Context, string, string, int, int) (*getters.PublicTranscriptInfo, []getters.PublicTranscriptPassage, error) {
+	s.readTranscriptPage = func(context.Context, string, string, int, int, getters.TranscriptWindow) (*getters.PublicTranscriptInfo, []getters.PublicTranscriptPassage, error) {
 		return nil, nil, nil
 	}
 	w = transcriptRequest(router, path)
@@ -242,6 +247,36 @@ func TestTranscriptSuggestions(t *testing.T) {
 		w := transcriptRequest(router, "/api/v1/transcripts/suggest?conference=atx22&q="+q)
 		if w.Code != 200 || !strings.Contains(w.Body.String(), want) || w.Header().Get("Access-Control-Allow-Origin") != "*" {
 			t.Fatal(w.Body.String())
+		}
+	}
+}
+
+func TestTranscriptCatalog(t *testing.T) {
+	info := transcriptFixture()
+	s := &server{listTranscripts: func(ctx context.Context, conf, lang, talk string, limit, offset int) ([]getters.PublicTranscriptInfo, error) {
+		if conf != "example" || lang != "en" || talk != info.TalkID || limit != 1 {
+			t.Fatal("catalog filters lost")
+		}
+		return []getters.PublicTranscriptInfo{info, info}[offset:], nil
+	}}
+	router := transcriptTestRouter(s)
+	path := "/api/v1/transcripts?conference=example&limit=1&talk_id=" + info.TalkID
+	w := transcriptRequest(router, path)
+	var page struct {
+		Data struct {
+			Transcripts []transcriptDTO `json:"transcripts"`
+		} `json:"data"`
+		Meta responseMeta `json:"meta"`
+	}
+	if err := json.Unmarshal(w.Body.Bytes(), &page); err != nil || w.Code != 200 || w.Header().Get("Access-Control-Allow-Origin") != "*" || len(page.Data.Transcripts) != 1 || page.Data.Transcripts[0].ID != info.ID || page.Meta.NextCursor == "" {
+		t.Fatal(w.Code, w.Body.String())
+	}
+	if w = transcriptRequest(router, path+"&cursor="+page.Meta.NextCursor); w.Code != 200 || strings.Contains(w.Body.String(), "next_cursor") {
+		t.Fatal(w.Code, w.Body.String())
+	}
+	for _, bad := range []string{"?talk_id=no", "?q=a", "?cursor=" + page.Meta.NextCursor} {
+		if w := transcriptRequest(router, "/api/v1/transcripts"+bad); w.Code != 400 {
+			t.Fatal(w.Code, bad)
 		}
 	}
 }

@@ -160,8 +160,8 @@ This will put all the files necessary to serve the site into `target/`
 
 ## Recording autopublisher
 
-Public transcript search and paginated timed-text retrieval are available at
-`/api/v1/transcripts/search` and `/api/v1/transcripts/{transcript_id}`. See
+Browse `/api/v1/transcripts`, search spoken text with `/api/v1/transcripts/search`
+or follow `transcript_url` for timed text and available analysis. See
 [the transcript API and ingestion guide](docs/transcripts.md) for examples,
 terminology correction, import commands, and review limits.
 

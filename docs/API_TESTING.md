@@ -19,10 +19,10 @@ Public endpoints such as `/api/v1/conferences`, `/api/v1/people`, and
 `/api/v1/recordings` do not require a token. List endpoints accept `limit` and
 the opaque `cursor` returned as `meta.next_cursor`.
 
-Public transcript reads use `/api/v1/transcripts/search?q=BIP32` and the returned
-`transcript_url`. Follow cursors to read additional matching passages or the full
+Browse `/api/v1/transcripts` or try `/api/v1/transcripts/search?q=BIP32`. Follow the returned
+`transcript_url` with optional `start_ms` and `end_ms`. Use cursors to read additional matching passages or the full
 transcript. See [the transcript guide](transcripts.md) for filters and revision
-semantics. These two public read endpoints also support anonymous browser CORS.
+semantics. Public transcript endpoints also support anonymous browser CORS.
 
 ## OAuth authorization code with PKCE
 

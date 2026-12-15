@@ -7,13 +7,34 @@ This branch adds no search UI or external search service.
 
 ## Read endpoints
 
+`GET /api/v1/transcripts?limit=20` lists public transcripts alphabetically
+in `data.transcripts`. Filter by `conference`, `language` (default English)
+or `talk_id` (website talk UUID). Follow each `transcript_url`. A talk can
+have different recordings. Standalone channel videos have no talk ID.
+
+The detail response includes optional `data.analysis` for the whole talk
+with summary, topics, keywords and sections, even on a partial page.
+Each chapter includes its title, summary, topics, inclusive ordinal range
+and video-clock milliseconds. This is a view of the analysis for the
+specific transcript revision, title and description. It is omitted if
+missing or stale. Never carry timestamps to a different recording.
+
+For a clip candidate, choose a section and request the transcript with
+`start_ms` and/or `end_ms`. For example, append
+`&start_ms=450000&end_ms=510000` to the returned URL for context around
+8 minutes. Complete segments overlapping the half-open interval are returned
+in order, including segments straddling a boundary. A gap returns an empty
+list. Keep the bounds fixed when paging and verify the revision and audio.
+
 `GET /api/v1/transcripts/search?q=BIP32&conference=berlin24&language=en&limit=20`
 returns matching **passages**, including multiple matches from the same talk.
 The optional conference filter is an exact tag; language defaults to `en`.
 English web-search syntax supports quoted phrases, exclusions, and `OR`.
-Search covers passage text, titles, and speaker names. `BIP 32` and `BOLT-12`
-normalize to the canonical numbered terms. Current backfill coverage is English.
-Passage-text matches rank ahead of metadata-only matches.
+Search matches corrected segment text only. Use `/transcripts/talks` for
+titles, speaker names and inferred topics. Migration 192 rebuilds the search
+index with spelling normalization for BIP, BOLT, secp256k1 and libsecp256k1.
+Search can match “secp 256 K1” while returning the existing caption verbatim.
+The index preserves transcript text and revisions. Current coverage is English.
 
 Each match contains public transcript metadata and a segment with `ordinal`,
 `start_ms`, `end_ms`, corrected plain `text`, and a playable YouTube
@@ -32,7 +53,7 @@ Use `(id, language, revision, ordinal)` to identify a particular passage version
 text is not a promise of human verification. Original recognition text,
 correction logs, local source paths, and credentials are never returned.
 
-Both routes use the existing `{data, meta}` response envelope, request IDs,
+These routes use the existing `{data, meta}` response envelope, request IDs,
 ETags, public cache policy, error envelope, and public rate limits. No API key
 is required. Browser GETs support anonymous CORS, including ETag preflights;
 this exception does not extend to account or mutation endpoints.

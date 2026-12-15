@@ -18,6 +18,7 @@ type PublicTranscriptInfo struct {
 	ID, RecordingID, TalkID, Title, ConferenceTag, EventName string
 	Language, Status, VideoURL, Source, Revision             string
 	UpdatedAt                                                time.Time
+	Analysis                                                 *TranscriptAnalysis
 }
 
 type PublicTranscriptPassage struct {
@@ -41,6 +42,31 @@ func validTranscriptPage(limit, offset int) bool {
 	return limit >= 1 && limit <= 100 && offset >= 0 && offset <= 100000
 }
 
+// ListPublicTranscripts uses the same visibility checks as individual reads.
+func ListPublicTranscripts(ctx context.Context, app *config.AppContext, conference, language, talkID string, limit, offset int) ([]PublicTranscriptInfo, error) {
+	if !validTranscriptPage(limit, offset) {
+		return nil, fmt.Errorf("invalid transcript page")
+	}
+	rows, err := app.DB.Query(ctx, `SELECT `+transcriptPublicColumns+`
+ FROM recording_transcripts t `+publicTranscriptTables+publicTranscriptWhere+`
+ AND t.language=$1 AND ($2='' OR coalesce(c.tag,t.event_tag)=$2)
+ AND ($3='' OR ct.id::text=$3)
+ ORDER BY lower(coalesce(nullif(r.talk_name,''),p.title,t.title)),t.id LIMIT $4 OFFSET $5`, language, conference, talkID, limit+1, offset)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []PublicTranscriptInfo
+	for rows.Next() {
+		var t PublicTranscriptInfo
+		if err := scanTranscriptInfo(rows, &t); err != nil {
+			return nil, err
+		}
+		items = append(items, t)
+	}
+	return items, rows.Err()
+}
+
 // SearchPublicTranscriptPassages returns limit+1 rows so callers can paginate
 // without loading the corpus. Multiple matching passages from one talk are useful
 // to both ordinary search clients and retrieval systems.
@@ -52,9 +78,8 @@ func SearchPublicTranscriptPassages(ctx context.Context, app *config.AppContext,
 	rows, err := app.DB.Query(ctx, `SELECT `+transcriptPublicColumns+`,s.ordinal,s.start_ms,s.end_ms,s.text
  FROM recording_transcript_segments s `+publicTranscriptJoins+`
  AND s.language=$3 AND ($2='' OR coalesce(c.tag,t.event_tag)=$2)
- AND s.search_document @@ websearch_to_tsquery('english',$1)
- ORDER BY ts_rank_cd(ts_filter(s.search_document,'{B}'),websearch_to_tsquery('english',$1)) DESC,
- ts_rank_cd(s.search_document,websearch_to_tsquery('english',$1)) DESC,t.id,s.ordinal
+ AND s.search_document @@ websearch_to_tsquery('english',transcript_terms($1))
+ ORDER BY ts_rank_cd(s.search_document,websearch_to_tsquery('english',transcript_terms($1))) DESC,t.id,s.ordinal
  LIMIT $4 OFFSET $5`, query, strings.TrimSpace(conference), language, limit+1, offset)
 	if err != nil {
 		return nil, err
@@ -71,18 +96,52 @@ func SearchPublicTranscriptPassages(ctx context.Context, app *config.AppContext,
 	return out, rows.Err()
 }
 
+// TranscriptWindow selects overlapping segments. Zero EndMS means unbounded.
+type TranscriptWindow struct{ StartMS, EndMS int }
+
+// Explicit public fields keep model inputs and provider metadata private.
+type TranscriptAnalysis struct {
+	Summary  string              `json:"summary"`
+	Topics   []string            `json:"topics"`
+	Keywords []string            `json:"keywords"`
+	Sections []TranscriptChapter `json:"sections"`
+}
+type TranscriptChapter struct {
+	Title   string   `json:"title"`
+	Summary string   `json:"summary"`
+	Topics  []string `json:"topics"`
+	First   int      `json:"first_ordinal"`
+	Last    int      `json:"last_ordinal"`
+	StartMS int      `json:"start_ms"`
+	EndMS   int      `json:"end_ms"`
+}
+
 // ReadPublicTranscriptPage uses one SQL statement so metadata, revision, and
 // passages come from the same database snapshot, even during a reimport.
 // A missing or nonpublic transcript returns nil with no distinguishing detail.
-func ReadPublicTranscriptPage(ctx context.Context, app *config.AppContext, id, language string, limit, offset int) (*PublicTranscriptInfo, []PublicTranscriptPassage, error) {
+func ReadPublicTranscriptPage(ctx context.Context, app *config.AppContext, id, language string, limit, offset int, window TranscriptWindow) (*PublicTranscriptInfo, []PublicTranscriptPassage, error) {
 	if !validTranscriptPage(limit, offset) {
 		return nil, nil, fmt.Errorf("invalid transcript page")
 	}
-	rows, err := app.DB.Query(ctx, `SELECT `+transcriptPublicColumns+`,s.ordinal,s.start_ms,s.end_ms,s.text
+	rows, err := app.DB.Query(ctx, `SELECT `+transcriptPublicColumns+`,s.ordinal,s.start_ms,s.end_ms,s.text,
+ CASE WHEN row_number() OVER (ORDER BY s.ordinal)=1 THEN (
+   SELECT a.analysis || jsonb_build_object('sections',coalesce((
+     SELECT jsonb_agg(ch || jsonb_build_object('start_ms',b.start_ms,'end_ms',e.end_ms) ORDER BY b.ordinal)
+     FROM jsonb_array_elements(a.analysis->'sections') ch
+     JOIN recording_transcript_segments b ON b.transcript_id=t.id AND b.language=t.language AND b.ordinal=(ch->>'first_ordinal')::int
+     JOIN recording_transcript_segments e ON e.transcript_id=t.id AND e.language=t.language AND e.ordinal=(ch->>'last_ordinal')::int
+   ),'[]'::jsonb))
+   FROM recording_transcript_analysis a
+   WHERE a.transcript_id=t.id AND a.language=t.language AND a.revision=t.content_sha256
+    AND a.input_title=coalesce(nullif(r.talk_name,''),p.title,t.title)
+    AND a.input_description=coalesce(p.description,'')
+ ) END
  FROM recording_transcripts t `+publicTranscriptTables+`
  LEFT JOIN LATERAL (SELECT ordinal,start_ms,end_ms,text FROM recording_transcript_segments
- WHERE transcript_id=t.id AND language=t.language ORDER BY ordinal LIMIT $3 OFFSET $4) s ON true
- `+publicTranscriptWhere+` AND t.id=$1 AND t.language=$2 ORDER BY s.ordinal`, id, language, limit+1, offset)
+ WHERE transcript_id=t.id AND language=t.language
+ AND end_ms>$5 AND ($6::int=0 OR start_ms<$6)
+ ORDER BY ordinal LIMIT $3 OFFSET $4) s ON true
+ `+publicTranscriptWhere+` AND t.id=$1 AND t.language=$2 ORDER BY s.ordinal`, id, language, limit+1, offset, window.StartMS, window.EndMS)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -93,10 +152,12 @@ func ReadPublicTranscriptPage(ctx context.Context, app *config.AppContext, id, l
 		var t PublicTranscriptInfo
 		var ordinal, start, end *int
 		var body *string
-		if err := scanTranscriptInfo(rows, &t, &ordinal, &start, &end, &body); err != nil {
+		if err := scanTranscriptInfo(rows, &t, &ordinal, &start, &end, &body, &t.Analysis); err != nil {
 			return nil, nil, err
 		}
-		info = &t
+		if info == nil {
+			info = &t
+		}
 		if ordinal != nil {
 			out = append(out, PublicTranscriptPassage{Transcript: t, Ordinal: *ordinal, StartMS: *start, EndMS: *end, Text: *body})
 		}

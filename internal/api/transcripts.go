@@ -53,8 +53,9 @@ type transcriptSearchDTO struct {
 	Matches    []transcriptMatchDTO `json:"matches"`
 }
 type transcriptPageDTO struct {
-	Transcript transcriptDTO          `json:"transcript"`
-	Segments   []transcriptSegmentDTO `json:"segments"`
+	Analysis   *getters.TranscriptAnalysis `json:"analysis,omitempty"`
+	Transcript transcriptDTO               `json:"transcript"`
+	Segments   []transcriptSegmentDTO      `json:"segments"`
 }
 
 func transcriptFromPublic(t getters.PublicTranscriptInfo) transcriptDTO {
@@ -142,11 +143,33 @@ func transcriptReadLanguage(r *http.Request) (string, bool) {
 	return language, transcriptLanguage.MatchString(language) && len(language) <= 32
 }
 
+func transcriptPage[T any](rows []T, limit, offset int, scope string) ([]T, responseMeta) {
+	meta := responseMeta{Limit: limit}
+	if len(rows) > limit {
+		rows = rows[:limit]
+		if offset+limit <= 100000 {
+			meta.NextCursor = nextTranscriptCursor(offset+limit, scope)
+		}
+	}
+	return rows, meta
+}
+
 func (s *server) searchTranscripts(w http.ResponseWriter, r *http.Request) {
 	q, conference := transcripts.NormalizeQuery(r.URL.Query().Get("q")), strings.TrimSpace(r.URL.Query().Get("conference"))
 	language, validLanguage := transcriptReadLanguage(r)
-	if len([]rune(q)) == 0 || len([]rune(q)) > 200 || len(conference) > 100 || strings.ContainsRune(q+conference, 0) || !validLanguage {
-		s.writeError(w, r, 400, "invalid_query", "q is required (maximum 200 characters); use a valid language and conference tag.")
+	kind := r.URL.Path[strings.LastIndex(r.URL.Path, "/")+1:]
+	talkID := r.URL.Query().Get("talk_id")
+	if talkID != "" {
+		parsed, err := uuid.Parse(talkID)
+		if err != nil || kind != "transcripts" {
+			s.writeError(w, r, 400, "invalid_query", "Use a talk UUID on the transcript catalog.")
+			return
+		}
+		talkID = parsed.String()
+	}
+	catalog := kind == "transcripts"
+	if (catalog && q != "") || (!catalog && q == "") || len([]rune(q)) > 200 || len(conference) > 100 || strings.ContainsRune(q+conference, 0) || !validLanguage {
+		s.writeError(w, r, 400, "invalid_query", "Use q only for searches (1–200 characters) and valid language and conference filters.")
 		return
 	}
 	limit, err := pageLimit(r)
@@ -154,8 +177,7 @@ func (s *server) searchTranscripts(w http.ResponseWriter, r *http.Request) {
 		s.writeError(w, r, 400, "invalid_pagination", err.Error())
 		return
 	}
-	kind := r.URL.Path[strings.LastIndex(r.URL.Path, "/")+1:]
-	scope := transcriptScope(kind, q, conference, language)
+	scope := transcriptScope(kind, q, conference, language, talkID)
 	offset, err := transcriptPageOffset(r, scope)
 	if err != nil {
 		s.writeError(w, r, 400, "invalid_pagination", err.Error())
@@ -163,6 +185,24 @@ func (s *server) searchTranscripts(w http.ResponseWriter, r *http.Request) {
 	}
 	ctx, cancel := context.WithTimeout(r.Context(), 5*time.Second)
 	defer cancel()
+	if catalog {
+		if s.listTranscripts == nil {
+			s.writeError(w, r, 503, "unavailable", "Transcript catalog is temporarily unavailable.")
+			return
+		}
+		rows, err := s.listTranscripts(ctx, conference, language, talkID, limit, offset)
+		if err != nil {
+			s.internalError(w, r, "list transcripts", err)
+			return
+		}
+		rows, meta := transcriptPage(rows, limit, offset, scope)
+		items := make([]transcriptDTO, 0, len(rows))
+		for _, t := range rows {
+			items = append(items, transcriptFromPublic(t))
+		}
+		s.writePublicWithMeta(w, r, 200, map[string][]transcriptDTO{"transcripts": items}, meta)
+		return
+	}
 	if kind == "suggest" {
 		if s.suggest == nil {
 			s.writeError(w, r, 503, "unavailable", "Suggestions unavailable.")
@@ -192,13 +232,7 @@ func (s *server) searchTranscripts(w http.ResponseWriter, r *http.Request) {
 			s.internalError(w, r, "discover transcripts", err)
 			return
 		}
-		meta := responseMeta{Limit: limit}
-		if len(rows) > limit {
-			rows = rows[:limit]
-			if offset+limit <= 100000 {
-				meta.NextCursor = nextTranscriptCursor(offset+limit, scope)
-			}
-		}
+		rows, meta := transcriptPage(rows, limit, offset, scope)
 		data := discoveryDTO{q, conference, language, make([]discoveryMatch, 0, len(rows))}
 		for _, x := range rows {
 			t := transcriptFromPublic(x.Transcript)
@@ -218,13 +252,7 @@ func (s *server) searchTranscripts(w http.ResponseWriter, r *http.Request) {
 		s.internalError(w, r, "search transcript passages", err)
 		return
 	}
-	meta := responseMeta{Limit: limit}
-	if len(rows) > limit {
-		rows = rows[:limit]
-		if offset+limit <= 100000 {
-			meta.NextCursor = nextTranscriptCursor(offset+limit, scope)
-		}
-	}
+	rows, meta := transcriptPage(rows, limit, offset, scope)
 	data := transcriptSearchDTO{Query: q, Conference: conference, Language: language, Matches: make([]transcriptMatchDTO, 0, len(rows))}
 	for _, row := range rows {
 		data.Matches = append(data.Matches, transcriptMatchDTO{transcriptFromPublic(row.Transcript), transcriptSegmentFromPublic(row)})
@@ -250,6 +278,22 @@ func (s *server) transcript(w http.ResponseWriter, r *http.Request) {
 		s.writeError(w, r, 400, "invalid_pagination", err.Error())
 		return
 	}
+	var window getters.TranscriptWindow
+	params := r.URL.Query()
+	for name, dest := range map[string]*int{"start_ms": &window.StartMS, "end_ms": &window.EndMS} {
+		if params.Has(name) {
+			ms, err := strconv.ParseUint(params.Get(name), 10, 32)
+			if err != nil || ms > 604800000 || len(params[name]) != 1 {
+				s.writeError(w, r, 400, "invalid_query", "Time bounds must be integer milliseconds between 0 and 604800000.")
+				return
+			}
+			*dest = int(ms)
+		}
+	}
+	if params.Has("end_ms") && window.EndMS <= window.StartMS {
+		s.writeError(w, r, 400, "invalid_query", "end_ms must be greater than start_ms.")
+		return
+	}
 	// The initial read supplies the current revision; continuations must match it.
 	ctx, cancel := context.WithTimeout(r.Context(), 5*time.Second)
 	defer cancel()
@@ -273,7 +317,7 @@ func (s *server) transcript(w http.ResponseWriter, r *http.Request) {
 		}
 		offset = c.Offset
 	}
-	info, rows, err := s.readTranscriptPage(ctx, id, language, limit, offset)
+	info, rows, err := s.readTranscriptPage(ctx, id, language, limit, offset, window)
 	if err != nil {
 		s.internalError(w, r, "read transcript", err)
 		return
@@ -282,19 +326,13 @@ func (s *server) transcript(w http.ResponseWriter, r *http.Request) {
 		s.writeError(w, r, 404, "not_found", "Transcript not found.")
 		return
 	}
-	scope := transcriptScope("transcript", id, language, info.Revision)
+	scope := transcriptScope("transcript", id, language, info.Revision, strconv.Itoa(window.StartMS), strconv.Itoa(window.EndMS))
 	if _, err := transcriptPageOffset(r, scope); err != nil {
 		s.writeError(w, r, 400, "invalid_pagination", err.Error())
 		return
 	}
-	meta := responseMeta{Limit: limit}
-	if len(rows) > limit {
-		rows = rows[:limit]
-		if offset+limit <= 100000 {
-			meta.NextCursor = nextTranscriptCursor(offset+limit, scope)
-		}
-	}
-	data := transcriptPageDTO{Transcript: transcriptFromPublic(*info), Segments: make([]transcriptSegmentDTO, 0, len(rows))}
+	rows, meta := transcriptPage(rows, limit, offset, scope)
+	data := transcriptPageDTO{Analysis: info.Analysis, Transcript: transcriptFromPublic(*info), Segments: make([]transcriptSegmentDTO, 0, len(rows))}
 	for _, row := range rows {
 		data.Segments = append(data.Segments, transcriptSegmentFromPublic(row))
 	}

@@ -11,6 +11,90 @@
     }
   ],
   "paths": {
+    "/transcripts": {
+      "get": {
+        "operationId": "listTranscripts",
+        "summary": "Browse published transcripts",
+        "description": "One entry per public transcript in the requested language, ordered by title then ID. Follow transcript_url for timed text and available analysis.",
+        "security": [],
+        "parameters": [
+          {
+            "name": "talk_id",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Only transcripts linked to this website talk."
+          },
+          {
+            "name": "conference",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "description": "Exact conference tag, e.g. berlin24."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 50,
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Opaque continuation from meta.next_cursor; keep query and filters unchanged."
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "en",
+              "maxLength": 32
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Transcript catalog",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TranscriptCatalogResponse"
+                },
+                "examples": {
+                  "default": {
+                    "$ref": "#/components/examples/listTranscripts"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid query, language, page size, or mismatched/stale cursor"
+          },
+          "429": {
+            "description": "Public API rate limit exceeded"
+          },
+          "500": {
+            "description": "Database or internal error"
+          },
+          "503": {
+            "description": "Transcript service unavailable"
+          }
+        }
+      }
+    },
     "/transcripts/suggest": {
       "get": {
         "operationId": "suggestTranscriptTerms",
@@ -304,7 +388,7 @@
       "get": {
         "operationId": "searchTranscripts",
         "summary": "Search timed transcript passages",
-        "description": "Anonymous read-only access. CORS permits browser GETs without credentials. Original recognition and local provenance are excluded. Pagination is capped at offset 100000. Search ordering is deterministic within an unchanged index; restart if the corpus changes. Transcript continuation cursors reject changed revisions.",
+        "description": "Matches corrected segment text only, with English stemming and technical identifier normalization. Use /transcripts/talks for title, speaker and topic matches. Verify machine captions against audio before quoting.",
         "security": [],
         "parameters": [
           {
@@ -384,23 +468,13 @@
             "description": "Transcript service unavailable"
           }
         }
-      },
-      "options": {
-        "operationId": "searchTranscriptsPreflight",
-        "summary": "Public read CORS preflight",
-        "security": [],
-        "responses": {
-          "204": {
-            "description": "Read-only CORS headers; no credentials permitted"
-          }
-        }
       }
     },
     "/transcripts/{transcript_id}": {
       "get": {
         "operationId": "getTranscript",
         "summary": "Retrieve a public transcript in pages",
-        "description": "Anonymous read-only access. CORS permits browser GETs without credentials. Original recognition and local provenance are excluded. Pagination is capped at offset 100000. Search ordering is deterministic within an unchanged index; restart if the corpus changes. Transcript continuation cursors reject changed revisions.",
+        "description": "Return complete segments overlapping [start_ms, end_ms) on the video clock. Either bound may be omitted. Keep both fixed while paging. Optional analysis describes the entire current talk revision, even for a time window.",
         "security": [],
         "parameters": [
           {
@@ -438,6 +512,26 @@
               "default": "en",
               "maxLength": 32
             }
+          },
+          {
+            "name": "start_ms",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 604800000
+            },
+            "description": "Inclusive lower bound."
+          },
+          {
+            "name": "end_ms",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 604800000
+            },
+            "description": "Exclusive upper bound, greater than start_ms."
           }
         ],
         "responses": {
@@ -470,16 +564,6 @@
           },
           "404": {
             "description": "Transcript missing or not public, without distinguishing private records"
-          }
-        }
-      },
-      "options": {
-        "operationId": "getTranscriptPreflight",
-        "summary": "Public read CORS preflight",
-        "security": [],
-        "responses": {
-          "204": {
-            "description": "Read-only CORS headers; no credentials permitted"
           }
         }
       }
@@ -1287,6 +1371,34 @@
           }
         }
       },
+      "listTranscripts": {
+        "summary": "Synthetic public transcript example",
+        "value": {
+          "data": {
+            "transcripts": [
+              {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "recording_id": "00000000-0000-4000-8000-000000000001",
+                "talk_id": "00000000-0000-4000-8000-000000000002",
+                "title": "Transcript API example",
+                "conference_tag": "example",
+                "event_name": "Example conference",
+                "language": "en",
+                "status": "machine_corrected",
+                "source": "youtube_captions",
+                "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "updated_at": "2026-12-14T12:00:00Z",
+                "video_url": "https://youtu.be/NCVA8N8JL9U",
+                "transcript_url": "/api/v1/transcripts/00000000-0000-4000-8000-000000000001?language=en"
+              }
+            ]
+          },
+          "meta": {
+            "request_id": "example-request",
+            "limit": 50
+          }
+        }
+      },
       "getTranscript": {
         "summary": "Synthetic public transcript example",
         "value": {
@@ -1785,6 +1897,80 @@
           }
         }
       },
+      "TranscriptChapter": {
+        "type": "object",
+        "required": [
+          "title",
+          "summary",
+          "topics",
+          "first_ordinal",
+          "last_ordinal",
+          "start_ms",
+          "end_ms"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "topics": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "first_ordinal": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "last_ordinal": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "start_ms": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "end_ms": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "TranscriptAnalysis": {
+        "type": "object",
+        "required": [
+          "summary",
+          "topics",
+          "keywords",
+          "sections"
+        ],
+        "properties": {
+          "summary": {
+            "type": "string"
+          },
+          "topics": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TranscriptChapter"
+            }
+          }
+        }
+      },
       "TranscriptPage": {
         "type": "object",
         "additionalProperties": false,
@@ -1801,6 +1987,9 @@
             "items": {
               "$ref": "#/components/schemas/TranscriptSegment"
             }
+          },
+          "analysis": {
+            "$ref": "#/components/schemas/TranscriptAnalysis"
           }
         }
       },
@@ -1814,6 +2003,32 @@
         "properties": {
           "data": {
             "$ref": "#/components/schemas/TranscriptSearch"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        }
+      },
+      "TranscriptCatalogResponse": {
+        "type": "object",
+        "required": [
+          "data",
+          "meta"
+        ],
+        "properties": {
+          "data": {
+            "type": "object",
+            "required": [
+              "transcripts"
+            ],
+            "properties": {
+              "transcripts": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Transcript"
+                }
+              }
+            }
           },
           "meta": {
             "$ref": "#/components/schemas/Meta"
