@@ -6,6 +6,7 @@ import (
 	"html/template"
 	"net/http"
 	"net/url"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -14,6 +15,7 @@ import (
 	"btcpp-web/external/spaces"
 	"btcpp-web/internal/config"
 	"btcpp-web/internal/helpers"
+	"btcpp-web/internal/transcripts"
 	"btcpp-web/internal/types"
 
 	"github.com/gorilla/mux"
@@ -31,6 +33,7 @@ type RecordingWatchPage struct {
 	SocialImage    string
 	YouTubeURL     string
 	YouTubeEmbed   template.URL
+	StartSeconds   int
 	HLSURL         template.URL
 	XBroadcastURL  string
 	State          string
@@ -243,6 +246,10 @@ func RecordingWatch(w http.ResponseWriter, r *http.Request, ctx *config.AppConte
 	}
 	if videoID := youtubeVideoID(rec.YTLink); videoID != "" {
 		page.YouTubeEmbed = template.URL("https://www.youtube-nocookie.com/embed/" + url.PathEscape(videoID) + "?playsinline=1")
+		page.StartSeconds = playbackStart(rec.YTLink, r.URL.Query().Get("t"))
+		if page.StartSeconds > 0 {
+			page.YouTubeEmbed += template.URL("&start=" + strconv.Itoa(page.StartSeconds))
+		}
 	}
 	if rec.PublishAt != nil {
 		loc := conf.Loc()
@@ -342,4 +349,13 @@ func loadLiveStatus(ctx *config.AppContext, now time.Time) (liveStatusResponse, 
 		response.Speakers = liveTickerSpeakerLinks(recordingSpeakersForProposal(confTalk.Proposal, ctx))
 	}
 	return response, nil
+}
+
+// A shared timestamp uses the published video clock, including livestreams.
+func playbackStart(videoURL, timestamp string) int {
+	if seconds, err := strconv.Atoi(timestamp); err == nil && seconds >= 0 && seconds <= 7*24*60*60 {
+		return seconds
+	}
+	seconds, _ := transcripts.VideoStartSeconds(videoURL)
+	return seconds
 }

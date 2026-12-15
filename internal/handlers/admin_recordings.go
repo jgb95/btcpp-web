@@ -1168,7 +1168,7 @@ func youtubeVideoID(raw string) string {
 			return id
 		}
 		parts := strings.Split(strings.Trim(u.Path, "/"), "/")
-		if len(parts) >= 2 && (parts[0] == "shorts" || parts[0] == "embed") {
+		if len(parts) >= 2 && (parts[0] == "shorts" || parts[0] == "embed" || parts[0] == "live") {
 			return parts[1]
 		}
 	}

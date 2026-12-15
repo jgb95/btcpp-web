@@ -3,7 +3,7 @@
   <head>
     {{ template "site_seo" (dict "Title" (printf "%s · bitcoin++" .Title) "Description" .Description "Path" .Path "Image" .SocialImage "ImageType" "image/png" "ImageWidth" 1920 "ImageHeight" 1080 "Type" "video.other") }}
     {{ template "rebrand_header" . }}
-    <link rel="stylesheet" href="/static/css/watch.css?v=20261121-no-eyebrows">
+    <link rel="stylesheet" href="/static/css/watch.css?v=20261214-reader">
     <link rel="icon" href="/favicon.ico">
   </head>
   <body class="btcpp-redesign btcpp-watch-page">
@@ -59,6 +59,16 @@
           <a href="/{{ .Conf.Tag }}/agenda">View event agenda →</a>
         </div>
       </section>
+      {{ if and (eq .State "available") .YouTubeEmbed }}
+      <details class="watch-transcript" data-transcript="{{ .Recording.ID }}" data-start="{{ .StartSeconds }}" hidden>
+        <summary>Read transcript</summary>
+        <p class="transcript-note"><span role="status"></span></p>
+        <button type="button" class="beginning" hidden>Read from beginning</button>
+        <div></div>
+        <button type="button" class="more" hidden>Load more</button>
+      </details>
+      <script type="module" src="/static/js/transcripts.js?v=1"></script>
+      {{ end }}
     </main>
 
     {{ template "generic_conf_footer" . }}

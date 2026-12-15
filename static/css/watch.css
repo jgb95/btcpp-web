@@ -144,3 +144,11 @@
   background: #fffdf8;
   color: #343638;
 }
+
+.watch-transcript { margin: 2rem 0; line-height: 1.65; }
+.watch-transcript summary { font-size: 1.3rem; font-weight: 700; cursor: pointer; }
+.watch-transcript a { color: inherit; text-underline-offset: .18em; }
+.watch-transcript button { font: inherit; padding: .5rem 1rem; background: transparent; border: 1px solid; cursor: pointer; }
+.watch-transcript [aria-current] { border-left: 3px solid var(--rebrand-accent); padding-left: 1rem; }
+.watch-transcript .transcript-note { font-size: .9rem; color: #555; }
+.watch-transcript .transcript-time { font-variant-numeric: tabular-nums; white-space: nowrap; margin-right: .6rem; }
