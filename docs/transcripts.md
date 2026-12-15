@@ -2,8 +2,26 @@
 
 Public transcript search lives in API v1 and uses PostgreSQL full-text search.
 Website clients, independent interfaces, and retrieval systems use the same
-read-only contract. The earlier HTML search is parked on `feature/transcript-search`.
-This branch adds no search UI or external search service.
+read-only contract.
+
+## Website
+
+The archive at `/watch`
+uses `talks` for ranked results and `suggest` for native autocomplete.
+Try `/watch?q=secp256k1`. Titles open the whole recording. Expand a match
+to jump to its discussion. Standalone recordings open on YouTube.
+
+On a recording page, `?t=548` starts the player at 9:08. The reader uses
+the same video clock and requests `start_ms=533000` for 15 seconds of
+context. It follows the returned cursor only when the reader selects
+**Load more**. **Read from beginning** resets the transcript without
+moving the player. Unavailable transcripts stay hidden.
+
+The client requires JavaScript. All searches use the same-origin API.
+To smoke-test locally, search for a topic, load another page and open a
+title. Then expand a match and follow its time link. Check the player
+offset and the highlighted passage under **Read transcript**. On a long
+talk, verify a late jump needs just one transcript request before scrolling.
 
 ## Read endpoints
 

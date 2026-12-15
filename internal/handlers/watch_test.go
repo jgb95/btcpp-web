@@ -30,6 +30,8 @@ func TestRecordingWatchState(t *testing.T) {
 	}{
 		{name: "scheduled", rec: &types.Recording{YTLink: "https://youtu.be/abcdefghijk", PublishAt: &future}, want: "scheduled"},
 		{name: "available", rec: &types.Recording{YTLink: "https://youtu.be/abcdefghijk"}, want: "available"},
+		{name: "livestream replay", rec: &types.Recording{YTLink: "https://www.youtube.com/live/abcdefghijk?t=14201s"}, want: "available"},
+		{name: "scheduled livestream replay", rec: &types.Recording{YTLink: "https://www.youtube.com/live/abcdefghijk?t=14201s", PublishAt: &future}, want: "scheduled"},
 		{name: "processing", rec: &types.Recording{}, want: "processing"},
 	}
 	for _, tt := range tests {
