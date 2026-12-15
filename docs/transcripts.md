@@ -249,6 +249,8 @@ Validate before importing, using the same model and scope flags throughout.
     python3 tools/transcripts/analyze.py --results artifacts/analysis/results.jsonl
     python3 tools/transcripts/analyze.py --results artifacts/analysis/results.jsonl --apply
 
+For standard Responses results in the same JSONL envelope, pass
+`--standard` with `--results` to skip the Batch discount in the estimate.
 Check the Batch error file separately. The usage estimate covers completed
 responses in the supplied file only. Check the provider bill before retrying.
 Review section boundaries against playback, especially nonce reuse in House
@@ -257,6 +259,10 @@ the BIP324 negative control. Compare top-five results for the same queries
 before and after import. Only expand to `--all` after review and verifying
 the eligible public English dataset. Generated results, request files and
 keys must stay outside version control. Search never calls a model.
+
+Plain multiword searches give extra weight to adjacent spoken terms
+within a segment. Separated matches remain eligible. Quoted searches,
+OR and exclusions retain PostgreSQL web search semantics.
 
 ## Autocomplete
 

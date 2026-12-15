@@ -17,19 +17,23 @@ WITH docs AS MATERIALIZED (
  WHERE d.language=$3 AND ($2='' OR coalesce(c.tag,t.event_tag)=$2)
 ), spoken AS MATERIALIZED (
  SELECT s.transcript_id id,s.ordinal,s.start_ms,
+   -- Prefer adjacent spoken words over a loose match within a segment.
+   -- Never reinterpret web-search operators or single-term aliases.
+   ($7 ~ '^[[:alnum:]]+( [[:alnum:]]+)+$' AND $7 !~* '\mor\M'
+    AND ts_filter(s.search_document,'{B}') @@ phraseto_tsquery('english',$7)) AS phrase,
    lag(s.start_ms) OVER (PARTITION BY s.transcript_id ORDER BY s.ordinal) AS previous
  FROM recording_transcript_segments s
  WHERE s.language=$3 AND s.search_document @@ websearch_to_tsquery('english',$1)
  AND ts_filter(s.search_document,'{B}') @@ websearch_to_tsquery('english',$1)
 ), windows AS (
- SELECT id,ordinal,
+ SELECT id,ordinal,phrase,
    sum((previous IS NULL OR start_ms-previous>60000)::int) OVER (PARTITION BY id ORDER BY ordinal) AS cluster,
    count(*) OVER focus AS hits,max(ordinal) OVER focus AS last
  FROM spoken JOIN docs USING(id)
  WINDOW focus AS (PARTITION BY id ORDER BY start_ms RANGE BETWEEN CURRENT ROW AND 120000 FOLLOWING)
 ), spoken_by_talk AS (
  -- Collect once so each chapter only checks hits from its own recording.
- SELECT id,array_agg(ordinal) AS ordinals FROM spoken GROUP BY id
+ SELECT id,array_agg(ordinal) AS ordinals,array_agg(ordinal) FILTER (WHERE phrase) AS phrases FROM spoken GROUP BY id
 ), chapters AS (
  SELECT d.id,x.first_ordinal AS first,x.last_ordinal AS last,x.title,x.summary,
    4*(to_tsvector('english',fields.title) @@ original)::int
@@ -51,7 +55,7 @@ WITH docs AS MATERIALIZED (
     OR to_tsvector('english',concat_ws(' ',fields.title,x.summary,fields.topics)) @@ websearch_to_tsquery('english',$1)
 ), peaks AS (
  SELECT DISTINCT ON(id,cluster) id,ordinal AS first,last,'' AS title,'' AS summary,hits,'passage' AS kind
- FROM windows ORDER BY id,cluster,hits DESC,ordinal
+ FROM windows ORDER BY id,cluster,phrase DESC,hits DESC,ordinal
 ), candidates AS (
  SELECT * FROM chapters
  UNION ALL
@@ -64,8 +68,9 @@ WITH docs AS MATERIALIZED (
  SELECT k.*,d.analysis->>'summary' AS overview,
    (CASE WHEN $6 THEN 12*title_hit::int+10*topic_hit::int+4*description_hit::int+2*detail_hit::int ELSE 0 END
     + CASE kind WHEN 'chapter' THEN 5+hits WHEN 'passage' THEN least(hits,6)+1 ELSE 0 END
+    + CASE WHEN int4range(k.first,k.last,'[]') @> ANY(h.phrases) THEN 5 ELSE 0 END
     + CASE WHEN NOT $6 AND title_hit THEN 4 ELSE 0 END) AS score
- FROM candidates k JOIN docs d USING(id)
+ FROM candidates k JOIN docs d USING(id) LEFT JOIN spoken_by_talk h USING(id)
 ), ranked AS (
  SELECT *,row_number() OVER(PARTITION BY id ORDER BY score DESC,first,kind) AS num FROM scored
 ), page AS MATERIALIZED (

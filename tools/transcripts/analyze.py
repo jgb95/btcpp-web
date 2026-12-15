@@ -137,13 +137,21 @@ def apply(records):
         raise RuntimeError('stale inputs skipped, regenerate pending requests')
 
 
+def usage_cost(usage, rates, standard):
+    total = usage['input_tokens'] * rates[0] + usage['output_tokens'] * rates[1]
+    return total / (1e6 if standard else 2e6)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--model', choices=RATES, default='gpt-6-luna')
     parser.add_argument('--all', action='store_true', help='expand beyond the 20-talk pilot')
     parser.add_argument('--results', type=pathlib.Path)
     parser.add_argument('--apply', action='store_true')
+    parser.add_argument('--standard', action='store_true', help='price imported responses at standard rates')
     args = parser.parse_args()
+    if args.standard and not args.results:
+        parser.error('--standard requires --results')
     if args.apply and not args.results:
         parser.error('--apply requires reviewed --results')
     if not os.getenv('PGDATABASE'):
@@ -184,14 +192,15 @@ def main():
         if body['status'] != 'completed' or not body['model'].startswith(args.model):
             raise ValueError('failed request or wrong model')
         usage = body['usage']
-        cost += (usage['input_tokens']*rates[0]+usage['output_tokens']*rates[1])/2e6
+        cost += usage_cost(usage, rates, args.standard)
         result, = [c['text'] for m in body['output'] if m['type']=='message'
                    for c in m['content'] if c['type']=='output_text']
         analysis = json.loads(result)
         validate(analysis, schema, len(doc['segments']))
         del doc['segments'], doc['cached']
         records.append(dict(doc, analysis=analysis, model=body['model'], input_hash=key))
-    print(f'{len(records)} validated, {len(pending)} outstanding, Batch usage ${cost:.4f}')
+    tier = 'Standard' if args.standard else 'Batch'
+    print(f'{len(records)} validated, {len(pending)} outstanding, {tier} usage ${cost:.4f}')
     if args.apply and records:
         apply(records)
 

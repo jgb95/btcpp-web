@@ -5,6 +5,11 @@ import analyze
 
 
 class AnalysisTest(unittest.TestCase):
+    def test_usage_cost(self):
+        usage = dict(input_tokens=1000000, output_tokens=1000000)
+        self.assertEqual(analyze.usage_cost(usage, (2, 10), True), 12)
+        self.assertEqual(analyze.usage_cost(usage, (2, 10), False), 6)
+
     def test_request_identity_and_privacy(self):
         doc = dict(id="test", title="Test", revision="a", language="en",
                    description="A talk", segments=["Example"], original_text="SECRET")

@@ -156,8 +156,8 @@ func TestDatabaseSmokeTranscriptImportAndVisibility(t *testing.T) {
 	}
 	channelDoc.Title = "UniqueTranscriptRankingToken"
 	channelDoc.Segments = []transcripts.Segment{
-		{StartMS: 1000, EndMS: 2000, Text: "Opening metadata match only", OriginalText: "Opening metadata match only"},
-		{StartMS: 3000, EndMS: 4000, Text: "UniqueTranscriptRankingToken", OriginalText: "UniqueTranscriptRankingToken"},
+		{StartMS: 1000, EndMS: 2000, Text: "Opening metadata match only home wireless mining", OriginalText: "Opening metadata match only home wireless mining"},
+		{StartMS: 3000, EndMS: 4000, Text: "UniqueTranscriptRankingToken home mining", OriginalText: "UniqueTranscriptRankingToken home mining"},
 	}
 	if err := ImportTranscript(ctx, app, channelDoc, false); err != nil {
 		t.Fatal(err)
@@ -174,6 +174,9 @@ func TestDatabaseSmokeTranscriptImportAndVisibility(t *testing.T) {
 			t.Fatalf("%s: %v %v", query, rows, err)
 		}
 		return rows
+	}
+	if got := find("home mining", true, 1)[0]; got.First != 1 {
+		t.Fatalf("adjacent phrase should lead: %+v", got)
 	}
 	if find(channelDoc.Title, true, 1)[0].StartMS != 3000 {
 		t.Fatal("expected spoken match")
